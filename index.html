@@ -220,6 +220,31 @@
   .resumo-checkout{font-size:14px; line-height:1.6; color:var(--text);}
   .resumo-checkout p{margin:0 0 8px;}
   .resumo-checkout .letra-miuda{font-size:12.5px; color:var(--text-soft);}
+  .sim-modos{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:26px;}
+  .sim-modo{background:var(--paper); border:1px solid var(--line); border-radius:4px; padding:20px; display:flex; flex-direction:column; gap:8px;}
+  .sim-modo.destaque{border:2px solid var(--gold-bright);}
+  .sim-modo h2{font-family:var(--serif); font-size:19px; margin:0; color:var(--ink-2);}
+  .sim-modo p{font-size:13.5px; color:var(--text-soft); margin:0; line-height:1.55; flex:1;}
+  .prova-topo{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px; position:sticky; top:76px; background:var(--parchment); padding:8px 0; z-index:3;}
+  .prova-topo .timer-pill{display:inline-flex; margin-left:auto;}
+  .prova-nav{display:grid; grid-template-columns:repeat(auto-fill, minmax(44px,1fr)); gap:6px; margin:18px 0;}
+  .prova-nav button{min-height:44px; border:1px solid var(--line); background:var(--paper); border-radius:4px; font-family:var(--sans); font-size:13px; cursor:pointer;}
+  .prova-nav button.respondida{background:var(--parchment-2); border-color:var(--gold);}
+  .prova-nav button.atual{outline:2px solid var(--ink-2);}
+  .q-opt.marcada{border-color:var(--ink-2); background:#E9EDF4;}
+  .prova-acoes{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+  .prova-acoes .direita{margin-left:auto;}
+  .res-tabela{width:100%; border-collapse:collapse; background:var(--paper); border:1px solid var(--line); font-size:13.5px;}
+  .res-tabela th,.res-tabela td{padding:8px 12px; border-bottom:1px solid var(--line); text-align:left;}
+  .res-tabela td.num{text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums;}
+  .res-barra{height:8px; background:var(--parchment-2); border-radius:4px; overflow:hidden; min-width:80px;}
+  .res-barra span{display:block; height:100%; background:var(--gold-bright);}
+  .res-barra span.baixo{background:var(--burgundy);}
+  .res-corte{font-size:15px; margin-top:10px;}
+  .res-corte.ok{color:#43602F;} .res-corte.nao{color:var(--burgundy);}
+  .res-borrado{filter:blur(5px); pointer-events:none; user-select:none;}
+  .res-cadeado{position:relative;}
+  .res-cadeado .bloqueio{position:absolute; inset:20px; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; background:rgba(255,254,251,0.94);}
   .modal-fundo{position:fixed; inset:0; background:rgba(16,24,38,0.55); z-index:200; display:flex; align-items:center; justify-content:center; padding:16px;}
   .modal-fundo[hidden]{display:none;}
   .modal{background:var(--paper); border-radius:6px; padding:24px; max-width:440px; width:100%; box-shadow:0 10px 40px rgba(0,0,0,0.3);}
@@ -332,7 +357,9 @@
 
     .view{padding:20px 16px 24px;}
     .site-foot{padding:16px 16px 90px;}
-    .planos-cards{grid-template-columns:1fr;}
+    .planos-cards, .sim-modos{grid-template-columns:1fr;}
+    .prova-topo{top:118px;}
+    .prova-acoes .direita{margin-left:0;}
     .modal-acoes .btn{flex:1 1 100%;}
     .auth-links button{min-height:44px;}
     .landing-legal{padding:0 22px 24px;}
@@ -1154,7 +1181,7 @@ async function carregarDadosDoUsuario(){
 
   const { data: resultados } = await supabaseClient
     .from("resultados_simulado").select("*").eq("user_id", state.usuario.id)
-    .order("created_at", { ascending:false }).limit(5);
+    .order("created_at", { ascending:false }).limit(10);
   if(resultados) state.ultimosResultados = resultados;
 
   await carregarAssinatura();
@@ -1265,11 +1292,16 @@ async function salvarQuestaoImportada(q){
   });
 }
 
-async function salvarResultadoSimulado(acertos, total, tempo){
+async function salvarResultadoSimulado(acertos, total, tempo, extra){
   if(!state.usuario) return;
-  await supabaseClient.from("resultados_simulado").insert({
-    user_id: state.usuario.id, acertos, total, tempo_segundos: tempo
-  });
+  const linha = { user_id: state.usuario.id, acertos, total, tempo_segundos: tempo, ...(extra || {}) };
+  try{
+    let { error } = await supabaseClient.from("resultados_simulado").insert(linha);
+    if(error && /modo|por_materia|questoes|column/i.test(error.message || "")){
+      ({ error } = await supabaseClient.from("resultados_simulado").insert({ user_id: linha.user_id, acertos, total, tempo_segundos: tempo }));
+    }
+    if(!error) state.ultimosResultados = [{...linha, created_at: new Date().toISOString()}, ...state.ultimosResultados].slice(0,10);
+  }catch(e){ /* sem rede: o resultado fica só na tela */ }
 }
 
 /* Sessão: estado inicial, login por link/Google e retorno do e-mail de redefinição de senha */
@@ -1450,10 +1482,11 @@ function attachDashboardEvents(){
   });
 }
 function renderHistoricoSimulados(){
+  const ROT = { oab:"Simulado OAB", demo:"Demonstração", erros:"Refazendo erros", treino:"Treino" };
   if(!state.ultimosResultados.length) return `<p style="font-size:13px; color:var(--text-soft); margin-bottom:10px;">Você ainda não fez nenhum simulado salvo.</p>`;
   return state.ultimosResultados.map(r=>`
-    <div class="agenda-item"><span class="agenda-tag">${r.acertos}/${r.total}</span> Simulado em ${new Date(r.created_at).toLocaleDateString('pt-BR')}</div>
-  `).join("");
+    <div class="agenda-item"><span class="agenda-tag">${r.acertos}/${r.total}</span> ${ROT[r.modo] || "Simulado"} em ${new Date(r.created_at).toLocaleDateString('pt-BR')}</div>
+  `).slice(0,5).join("");
 }
 
 /* ============================= ACERVO (NEON) ============================= */
@@ -2452,9 +2485,298 @@ function embaralhar(lista){
   }
   return copia;
 }
+/* ============================= SIMULADO NO FORMATO OFICIAL ============================= */
+/* Distribuição das 80 questões da 1ª fase, na ordem da prova. A FGV não publica esta tabela no edital:
+   confira a cada exame (caderno de prova) e ajuste aqui. A soma precisa dar 80. */
+const DISTRIBUICAO_OAB = [
+  { materia:"Ética Profissional", n:8 },
+  { materia:"Filosofia do Direito", n:2 },
+  { materia:"Direito Constitucional", n:6 },
+  { materia:"Direito Eleitoral", n:2 },
+  { materia:"Direitos Humanos", n:2 },
+  { materia:"Direito Internacional", n:2 },
+  { materia:"Direito Financeiro", n:2 },
+  { materia:"Direito Tributário", n:5 },
+  { materia:"Direito Administrativo", n:5 },
+  { materia:"Direito Ambiental", n:2 },
+  { materia:"Direito Civil", n:6 },
+  { materia:"Direito da Criança e do Adolescente", n:2 },
+  { materia:"Direito do Consumidor", n:2 },
+  { materia:"Direito Empresarial", n:4 },
+  { materia:"Direito Processual Civil", n:6 },
+  { materia:"Direito Penal", n:6 },
+  { materia:"Direito Processual Penal", n:6 },
+  { materia:"Direito Previdenciário", n:2 },
+  { materia:"Direito do Trabalho", n:5 },
+  { materia:"Direito Processual do Trabalho", n:5 }
+];
+const CORTE_OAB = 40;                 // acertos mínimos para passar à 2ª fase (50% de 80)
+const DURACAO_OAB = 5 * 3600;         // 5 horas
+const DISTRIBUICAO_DEMO = DISTRIBUICAO_OAB.map(d=>({ materia:d.materia, n:1 })); // 20 questões, 1 por disciplina
+const MODOS_SIMULADO = {
+  oab:  { nome:"Simulado OAB", distribuicao: DISTRIBUICAO_OAB, duracao: DURACAO_OAB },
+  demo: { nome:"Simulado de demonstração", distribuicao: DISTRIBUICAO_DEMO, duracao: Math.round(DURACAO_OAB * 20 / 80) }
+};
+const so = { ativo:false, modo:null, questoes:[], respostas:[], atual:0, inicio:0, duracao:0, timer:null, resultado:null, faltas:[], mostrarErros:false, aviso:null };
+
+function chaveQuestao(q){ return q.id || String(q.enunciado).slice(0,80); }
+/* Sorteia por matéria, na ordem da prova, preferindo questões que o usuário não viu nos últimos simulados. */
+function sortearSimulado(banco, distribuicao, vistos){
+  const vist = vistos || new Set();
+  const questoes = [], faltas = [];
+  distribuicao.forEach(({materia, n})=>{
+    const doMat = banco.filter(q=>q.materia===materia && Array.isArray(q.alternativas) && q.alternativas.length===4);
+    const novas = embaralhar(doMat.filter(q=>!vist.has(chaveQuestao(q))));
+    const repetidas = embaralhar(doMat.filter(q=>vist.has(chaveQuestao(q))));
+    const escolhidas = novas.concat(repetidas).slice(0, n);
+    if(escolhidas.length < n) faltas.push({ materia, faltam: n - escolhidas.length });
+    questoes.push(...escolhidas);
+  });
+  return { questoes, faltas };
+}
+function questoesVistasRecentemente(){
+  const vistos = new Set();
+  (state.ultimosResultados || []).slice(0,5).forEach(r=> (r.questoes || []).forEach(id=>vistos.add(id)));
+  try{ JSON.parse(localStorage.getItem("lexunum.vistosSimulado") || "[]").forEach(id=>vistos.add(id)); }catch(e){}
+  return vistos;
+}
+function lembrarVistas(ids){
+  try{
+    const antigos = JSON.parse(localStorage.getItem("lexunum.vistosSimulado") || "[]");
+    localStorage.setItem("lexunum.vistosSimulado", JSON.stringify(ids.concat(antigos).slice(0, 400)));
+  }catch(e){}
+}
+function demoJaFeita(){
+  if(state.usuario && (state.ultimosResultados||[]).some(r=>r.modo==="demo")) return true;
+  try{ return localStorage.getItem("lexunum.demoFeita") === "1"; }catch(e){ return false; }
+}
+function formatarTempo(seg){
+  seg = Math.max(0, Math.round(seg));
+  const h = Math.floor(seg/3600), m = Math.floor(seg%3600/60), s = seg%60;
+  return (h ? h+":"+String(m).padStart(2,"0") : String(m).padStart(2,"0")) + ":" + String(s).padStart(2,"0");
+}
+function segundosRestantes(){ return so.duracao - (Date.now() - so.inicio)/1000; }
+function guardarProva(){
+  try{
+    if(!so.ativo){ localStorage.removeItem("lexunum.simuladoEmAndamento"); return; }
+    localStorage.setItem("lexunum.simuladoEmAndamento", JSON.stringify({ modo:so.modo, questoes:so.questoes, respostas:so.respostas, atual:so.atual, inicio:so.inicio, duracao:so.duracao, faltas:so.faltas, usuario: state.usuario ? state.usuario.id : null }));
+  }catch(e){}
+}
+function retomarProva(){
+  try{
+    const p = JSON.parse(localStorage.getItem("lexunum.simuladoEmAndamento") || "null");
+    if(!p || !p.questoes || !p.questoes.length) return false;
+    Object.assign(so, p, { ativo:true, resultado:null, mostrarErros:false });
+    ligarCronometro();
+    return true;
+  }catch(e){ return false; }
+}
+function ligarCronometro(){
+  clearInterval(so.timer);
+  so.timer = setInterval(()=>{
+    const r = segundosRestantes();
+    const lbl = document.getElementById("provaTempo");
+    if(lbl) lbl.textContent = formatarTempo(r);
+    if(r <= 0) finalizarProva(true);
+  }, 1000);
+}
+async function iniciarSimuladoOficial(modo, questoesFixas){
+  so.aviso = null;
+  if(modo === "oab"){
+    if(!state.usuario){ so.aviso = "Crie sua conta e assine um plano para fazer o simulado oficial de 80 questões. Experimente antes o simulado de demonstração."; render(); return; }
+    const c = await consumirCota("simulado_oficial");
+    if(!c.permitido){
+      so.aviso = planoAtual()==="estudante" ? "Você já fez o simulado oficial deste mês, que é o limite do plano Estudante. O plano OAB tem simulados ilimitados." : null;
+      mostrarLimite("simulado_oficial"); render(); return;
+    }
+  }
+  if(modo === "demo" && demoJaFeita() && !planoPago()){
+    so.aviso = "Você já fez o simulado de demonstração. Para treinar com a prova completa de 80 questões, conheça os planos.";
+    render(); return;
+  }
+  await garantirQuestoes();
+  let questoes, faltas = [];
+  if(questoesFixas){ questoes = questoesFixas; }
+  else ({ questoes, faltas } = sortearSimulado(todasObjetivas(), MODOS_SIMULADO[modo].distribuicao, questoesVistasRecentemente()));
+  if(!questoes.length){ so.aviso = "Não há questões disponíveis para montar o simulado agora."; render(); return; }
+  const duracao = modo==="erros" ? Math.max(300, Math.round(questoes.length * DURACAO_OAB / 80)) : MODOS_SIMULADO[modo].duracao;
+  Object.assign(so, { ativo:true, modo, questoes, respostas: questoes.map(()=>null), atual:0, inicio:Date.now(), duracao, resultado:null, faltas, mostrarErros:false });
+  if(modo === "demo"){ try{ localStorage.setItem("lexunum.demoFeita", "1"); }catch(e){} }
+  lembrarVistas(questoes.map(chaveQuestao));
+  rastrear("simulado_iniciado", { modo, questoes: questoes.length });
+  guardarProva(); ligarCronometro();
+  render();
+}
+function calcularResultado(questoes, respostas){
+  const porMateria = {};
+  let acertos = 0;
+  questoes.forEach((q,i)=>{
+    const m = porMateria[q.materia] = porMateria[q.materia] || { acertos:0, total:0 };
+    m.total++;
+    if(respostas[i] === q.correta){ m.acertos++; acertos++; }
+  });
+  return { acertos, total: questoes.length, porMateria, emBranco: respostas.filter(r=>r===null).length };
+}
+function finalizarProva(porTempo){
+  if(!so.ativo) return;
+  clearInterval(so.timer);
+  const tempo = Math.min(so.duracao, Math.round((Date.now() - so.inicio)/1000));
+  const r = calcularResultado(so.questoes, so.respostas);
+  so.resultado = { ...r, tempo, porTempo: !!porTempo, modo: so.modo };
+  so.ativo = false;
+  guardarProva();
+  so.questoes.forEach((q,i)=>{ if(so.respostas[i] !== null) registrarResposta(q.materia, q.enunciado, so.respostas[i]===q.correta); });
+  rastrear("simulado_concluido", { modo: so.modo, acertos: r.acertos, total: r.total, tempo });
+  salvarResultadoSimulado(r.acertos, r.total, tempo, { modo: so.modo, por_materia: r.porMateria, questoes: so.questoes.map(chaveQuestao) });
+  render();
+}
+function renderProva(){
+  const q = so.questoes[so.atual];
+  const respondidas = so.respostas.filter(r=>r!==null).length;
+  return `
+    <div class="prova-topo">
+      <strong>${esc(MODOS_SIMULADO[so.modo] ? MODOS_SIMULADO[so.modo].nome : "Refazendo erros")}</strong>
+      <span style="font-size:13px; color:var(--text-soft);">Questão ${so.atual+1} de ${so.questoes.length} · ${respondidas} respondidas</span>
+      <div class="timer-pill" title="Tempo restante">⏱ <span id="provaTempo">${formatarTempo(segundosRestantes())}</span></div>
+    </div>
+    ${so.faltas && so.faltas.length ? `<div class="notice">O banco ainda não tem questões suficientes de: ${so.faltas.map(f=>esc(f.materia)+" (faltam "+f.faltam+")").join(", ")}. O simulado ficou com ${so.questoes.length} questões.</div>` : ""}
+    <div class="q-card">
+      <div class="q-meta">${esc(q.materia)} · QUESTÃO ${so.atual+1}</div>
+      <div class="q-stmt">${q.enunciado}</div>
+      ${q.alternativas.map((alt,i)=>`
+        <div class="q-opt ${so.respostas[so.atual]===i?"marcada":""}" data-marcar="${i}" role="button" tabindex="0">
+          <span class="letter">${String.fromCharCode(65+i)}</span><span>${alt}</span>
+        </div>`).join("")}
+    </div>
+    <div class="prova-acoes">
+      <button class="btn ghost" id="provaAnterior" ${so.atual===0?"disabled":""}>← Anterior</button>
+      <button class="btn primary" id="provaProxima" ${so.atual===so.questoes.length-1?"disabled":""}>Próxima →</button>
+      <button class="btn ghost direita" id="provaFinalizar">Finalizar simulado</button>
+    </div>
+    <div class="prova-nav" aria-label="Ir para a questão">${so.questoes.map((_,i)=>`<button type="button" data-ir-questao="${i}" class="${so.respostas[i]!==null?"respondida":""} ${i===so.atual?"atual":""}" aria-label="Questão ${i+1}">${i+1}</button>`).join("")}</div>
+    <div class="auth-msg" id="provaMsg"></div>`;
+}
+function renderTabelaMaterias(r){
+  const linhas = Object.entries(r.porMateria);
+  return `<table class="res-tabela"><thead><tr><th>Matéria</th><th class="num">Acertos</th><th style="width:35%">Desempenho</th></tr></thead><tbody>
+    ${linhas.map(([m,x])=>{ const pct = x.total ? Math.round(100*x.acertos/x.total) : 0;
+      return `<tr><td>${esc(m)}</td><td class="num">${x.acertos}/${x.total}</td><td><div class="res-barra" role="img" aria-label="${pct}% de acerto"><span class="${pct<50?"baixo":""}" style="width:${pct}%"></span></div></td></tr>`; }).join("")}
+  </tbody></table>`;
+}
+function renderResultadoProva(){
+  const r = so.resultado;
+  const oficial = r.modo === "oab";
+  const proporcional = Math.ceil(CORTE_OAB * r.total / 80);
+  const atingiu = r.acertos >= (oficial ? CORTE_OAB : proporcional);
+  const erradas = so.questoes.map((q,i)=>({q, i})).filter(x=> so.respostas[x.i] !== x.q.correta);
+  const detalhe = renderTabelaMaterias(r);
+  return `
+    <div class="result-panel">
+      <div class="score">${r.acertos}/${r.total}</div>
+      <div class="score-label">acertos · tempo gasto ${formatarTempo(r.tempo)}${r.porTempo ? " (tempo esgotado)" : ""}${r.emBranco ? ` · ${r.emBranco} em branco` : ""}</div>
+      <div class="res-corte ${atingiu?"ok":"nao"}">${oficial
+        ? (atingiu ? `Você atingiu a nota de corte de ${CORTE_OAB} acertos.` : `Faltaram ${CORTE_OAB - r.acertos} acertos para a nota de corte de ${CORTE_OAB}.`)
+        : `Na prova real, a nota de corte é ${CORTE_OAB} de 80 (50%). Proporcionalmente, aqui seriam ${proporcional} de ${r.total}.`}</div>
+      <div style="margin-top:18px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        ${erradas.length ? `<button class="btn primary" id="resRevisar">Revisar erros (${erradas.length})</button><button class="btn ghost" id="resRefazer">Refazer só os erros</button>` : ""}
+        <button class="btn ghost" id="resNovo">Voltar aos simulados</button>
+      </div>
+    </div>
+    <h2 class="dt-h2">Acertos por matéria</h2>
+    ${r.modo==="demo" && !state.usuario
+      ? `<div class="res-cadeado"><div class="res-borrado" aria-hidden="true">${detalhe}</div>${blocoCadastro()}</div>`
+      : detalhe}
+    ${r.modo==="demo" && !planoPago() ? blocoPlanos("Pronto para a prova completa?", "O simulado oficial tem 80 questões na distribuição da FGV e 5 horas de prova, com desempenho por matéria e revisão dos erros.") : ""}
+    <div id="revisaoErros">${so.mostrarErros ? renderRevisaoErros(erradas) : ""}</div>`;
+}
+function blocoCadastro(){
+  return `<div class="bloqueio"><h3>Veja seu desempenho por matéria</h3><p>Crie sua conta grátis para ver em quais matérias você acertou e errou e salvar seu histórico.</p>
+    <div class="acoes"><button class="btn primary" id="resCadastrar">Criar conta grátis</button></div></div>`;
+}
+function renderRevisaoErros(erradas){
+  return `<h2 class="dt-h2">Revisão dos erros</h2>` + erradas.map(({q, i})=>`
+    <div class="q-card">
+      <div class="q-meta">${esc(q.materia)} · QUESTÃO ${i+1}${so.respostas[i]===null ? " · EM BRANCO" : ""}</div>
+      <div class="q-stmt">${q.enunciado}</div>
+      ${q.alternativas.map((alt,k)=>`
+        <div class="q-opt ${k===q.correta?"correct":(k===so.respostas[i]?"wrong":"")}"><span class="letter">${String.fromCharCode(65+k)}</span><span>${alt}</span></div>
+        ${(q.explicacoes && q.explicacoes[k]) ? `<div class="q-opt-explain show ${k===q.correta?"correct-expl":"wrong-expl"}">${q.explicacoes[k]}</div>` : ""}`).join("")}
+      <div class="q-comment show"><strong>Comentário geral:</strong> ${q.comentario || ""}</div>
+    </div>`).join("");
+}
+function attachProvaEvents(){
+  document.querySelectorAll("[data-marcar]").forEach(el=>{
+    const marcar = ()=>{
+      so.respostas[so.atual] = Number(el.dataset.marcar);
+      guardarProva();
+      render();
+    };
+    el.addEventListener("click", marcar);
+    el.addEventListener("keydown", e=>{ if(e.key==="Enter" || e.key===" "){ e.preventDefault(); marcar(); } });
+  });
+  const ir = (i)=>{ so.atual = Math.max(0, Math.min(so.questoes.length-1, i)); guardarProva(); render(); };
+  const ant = document.getElementById("provaAnterior"); if(ant) ant.addEventListener("click", ()=> ir(so.atual-1));
+  const prox = document.getElementById("provaProxima"); if(prox) prox.addEventListener("click", ()=> ir(so.atual+1));
+  document.querySelectorAll("[data-ir-questao]").forEach(b=> b.addEventListener("click", ()=> ir(Number(b.dataset.irQuestao))));
+  const fim = document.getElementById("provaFinalizar");
+  if(fim) fim.addEventListener("click", ()=>{
+    const embranco = so.respostas.filter(r=>r===null).length;
+    if(fim.dataset.confirmar !== "1"){
+      fim.dataset.confirmar = "1"; fim.textContent = "Confirmar e finalizar";
+      const m = document.getElementById("provaMsg"); m.className = "auth-msg err";
+      m.textContent = embranco ? `Você deixou ${embranco} ${embranco===1?"questão":"questões"} em branco. Clique de novo para finalizar.` : "Clique de novo para finalizar.";
+      return;
+    }
+    finalizarProva(false);
+  });
+}
+function attachResultadoEvents(){
+  const r = so.resultado;
+  const erradas = so.questoes.filter((q,i)=> so.respostas[i] !== q.correta);
+  const rev = document.getElementById("resRevisar");
+  if(rev) rev.addEventListener("click", ()=>{ so.mostrarErros = true; render(); const el = document.getElementById("revisaoErros"); if(el && el.scrollIntoView) el.scrollIntoView({behavior:"smooth"}); });
+  const ref = document.getElementById("resRefazer");
+  if(ref) ref.addEventListener("click", ()=> iniciarSimuladoOficial("erros", embaralhar(erradas)));
+  const novo = document.getElementById("resNovo");
+  if(novo) novo.addEventListener("click", ()=>{ so.resultado = null; so.mostrarErros = false; render(); });
+  const cad = document.getElementById("resCadastrar");
+  if(cad) cad.addEventListener("click", ()=> setTimeout(()=> abrirPainelAuth("cadastrar"), 0));
+}
+function renderEscolhaSimulado(){
+  const podeOficial = planoPago();
+  const demoFeita = demoJaFeita() && !planoPago();
+  return `
+    <h1>Simulado OAB</h1>
+    <p class="lede">Treine no formato da 1ª fase: 80 questões na distribuição da FGV, 5 horas de prova e nota de corte de ${CORTE_OAB} acertos. As questões são autorais, no estilo da prova.</p>
+    ${so.aviso ? `<div class="notice">${esc(so.aviso)}</div>` : ""}
+    <div class="sim-modos">
+      <div class="sim-modo destaque">
+        <h2>Simulado OAB</h2>
+        <p>80 questões, 5 horas, na ordem e na distribuição da prova. Resultado com acertos por matéria e revisão dos erros.${planoAtual()==="estudante" ? " Plano Estudante: 1 por mês." : ""}</p>
+        ${podeOficial ? `<button class="btn primary" id="simOficial">Começar simulado (80 questões)</button>`
+          : `<button class="btn primary" data-assinar="oab_mensal" data-teste="1">Experimentar 7 dias grátis do OAB</button><button class="btn ghost" data-ir="planos">Ver planos</button>`}
+      </div>
+      <div class="sim-modo">
+        <h2>Demonstração</h2>
+        <p>20 questões, uma de cada disciplina da prova, com ${Math.round(MODOS_SIMULADO.demo.duracao/60)} minutos. Sem precisar de conta.</p>
+        <button class="btn ${podeOficial?"ghost":"primary"}" id="simDemo" ${demoFeita?"disabled":""}>${demoFeita ? "Demonstração já feita" : "Fazer o simulado grátis"}</button>
+      </div>
+      <div class="sim-modo">
+        <h2>Treino por nível</h2>
+        <p>Questões do banco por nível de dificuldade, com o tempo correndo e sugestão do próximo nível.</p>
+        <button class="btn ghost" id="simTreino">Treinar por nível</button>
+      </div>
+    </div>
+    ${state.simuladoTreino ? renderTreinoConfig() : ""}`;
+}
 function renderSimulado(){
   if(state.simuladoAtivo) return renderSimuladoAtivo();
+  if(so.ativo) return renderProva();
+  if(so.resultado) return renderResultadoProva();
   if(!conteudo.questoes){ garantirQuestoes(); return telaCarregando("Simulado OAB", "questoes"); }
+  return renderEscolhaSimulado();
+}
+function renderTreinoConfig(){
   const niveis = [
     {id:"todos", nome:"Todos os níveis"},
     {id:"facil", nome:"Fácil"},
@@ -2463,8 +2785,7 @@ function renderSimulado(){
   ];
   const filtradas = questoesPorNivel(state.simuladoNivel);
   return `
-    <h1>Simulado OAB</h1>
-    <p class="lede">Simule a 1ª fase com tempo cronometrado, usando o banco de questões autorais (e as que você importar). Escolha o nível de dificuldade das questões.</p>
+    <h2 class="dt-h2" id="treinoTitulo">Treino por nível</h2>
     <div class="code-tabs">
       ${niveis.map(n=>`<button class="code-tab ${state.simuladoNivel===n.id?'active':''}" data-nivel="${n.id}">${n.nome}</button>`).join("")}
     </div>
@@ -2502,7 +2823,7 @@ function renderResultadoSimulado(){
   const min = Math.floor(state.simuladoTempo/60), sec = state.simuladoTempo%60;
   if(state.usuario && !state._resultadoSalvo){
     state._resultadoSalvo = true;
-    salvarResultadoSimulado(acertos, total, state.simuladoTempo);
+    salvarResultadoSimulado(acertos, total, state.simuladoTempo, { modo:"treino" });
   }
   return `
     <div class="result-panel">
@@ -2540,7 +2861,12 @@ function renderSugestaoAdaptativa(acertos, total){
   `;
 }
 function attachSimuladoEvents(){
+  if(so.ativo && !state.simuladoAtivo){ attachProvaEvents(); return; }
+  if(so.resultado && !state.simuladoAtivo){ attachResultadoEvents(); return; }
   if(!state.simuladoAtivo && !conteudo.questoes) return;
+  const bOf = document.getElementById("simOficial"); if(bOf) bOf.addEventListener("click", ()=> iniciarSimuladoOficial("oab"));
+  const bDemo = document.getElementById("simDemo"); if(bDemo) bDemo.addEventListener("click", ()=> iniciarSimuladoOficial("demo"));
+  const bTr = document.getElementById("simTreino"); if(bTr) bTr.addEventListener("click", ()=>{ state.simuladoTreino = true; render(); const t = document.getElementById("treinoTitulo"); if(t && t.scrollIntoView) t.scrollIntoView({behavior:"smooth"}); });
   document.querySelectorAll("[data-nivel]").forEach(btn=>{
     btn.addEventListener("click", ()=>{
       state.simuladoNivel = btn.dataset.nivel;
@@ -2556,6 +2882,7 @@ function attachSimuladoEvents(){
     state.simuladoRespostas = [];
     state.simuladoTempo = 0;
     state._resultadoSalvo = false;
+    rastrear("simulado_iniciado", { modo:"treino", nivel, questoes: state.simuladoQuestoes.length });
     render();
     state.simuladoTimerId = setInterval(()=>{
       state.simuladoTempo++;
@@ -2922,6 +3249,7 @@ function attachNoticiasEvents(){
 })();
 
 modoAuth("entrar");
+retomarProva();
 render();
 </script>
 </body>

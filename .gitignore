@@ -9,3 +9,4 @@ __pycache__/
 
 # conteúdo completo gerado pelos build.py (publicado no Supabase, não no site)
 scripts/**/saida/
+deno.lock

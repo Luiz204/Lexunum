@@ -154,6 +154,9 @@ function criarSupabaseFalso(cfg) {
 }
 
 /* ---------- Carregar o app ---------- */
+// Fecha as janelas ao fim de cada arquivo de teste (cronômetros do simulado mantêm o processo vivo).
+const JANELAS = [];
+try { require("node:test").after(() => JANELAS.forEach((w) => { try { w.close(); } catch (e) {} })); } catch (e) {}
 function carregarApp(op = {}) {
   const neonLog = [];
   const outrosFetch = [];
@@ -189,6 +192,7 @@ function carregarApp(op = {}) {
     },
   });
   const w = dom.window;
+  JANELAS.push(w);
   const erros = [];
   w.addEventListener("error", (e) => erros.push(e.message));
   return { dom, w, doc: w.document, supa, neonLog, outrosFetch, erros, db: cfgSupa.db };

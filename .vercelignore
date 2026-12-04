@@ -3,3 +3,6 @@ tests/
 node_modules/
 supabase/
 docs/
+deno.lock
+package.json
+package-lock.json
