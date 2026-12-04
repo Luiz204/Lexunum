@@ -3208,36 +3208,16 @@ function renderOficiais(){
 }
 
 /* ============================= NOTÍCIAS DO DIREITO ============================= */
-const NOTICIAS_FONTES = [
-  { nome:"Migalhas", query:"site:migalhas.com.br" },
-  { nome:"Conjur", query:"site:conjur.com.br" },
-  { nome:"JOTA", query:"site:jota.info" },
-  { nome:"STF", query:"site:stf.jus.br" },
-  { nome:"STJ", query:"site:stj.jus.br" }
-];
-
-function googleNewsRssUrl(query){
-  return "https://news.google.com/rss/search?q="+encodeURIComponent(query+" when:3d")+"&hl=pt-BR&gl=BR&ceid=BR:pt-419";
-}
-
+/* Manchetes vêm da função /api/noticias (RSS do Google Notícias com cache de 30 minutos na Vercel). */
 async function carregarNoticias(){
   state.noticiasCarregando = true;
   render();
-  const todas = [];
-  for(const fonte of NOTICIAS_FONTES){
-    try{
-      const rssUrl = googleNewsRssUrl(fonte.query);
-      const proxyUrl = "https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(rssUrl);
-      const resp = await fetch(proxyUrl);
-      const data = await resp.json();
-      if(data && data.items){
-        data.items.slice(0,6).forEach(item=>{
-          todas.push({ titulo: item.title, link: item.link, data: item.pubDate, fonte: fonte.nome });
-        });
-      }
-    }catch(e){ /* fonte indisponível, segue para a próxima */ }
-  }
-  todas.sort((a,b)=> new Date(b.data) - new Date(a.data));
+  let todas = [];
+  try{
+    const resp = await fetch("/api/noticias");
+    const data = await resp.json();
+    todas = Array.isArray(data.itens) ? data.itens : [];
+  }catch(e){ /* mostra o aviso de indisponibilidade */ }
   state.noticias = todas;
   state.noticiasCarregando = false;
   state.noticiasCarregadas = true;
@@ -3257,7 +3237,7 @@ function renderNoticias(){
   if(!state.noticias || state.noticias.length===0){
     return `
       <h1>Notícias do Direito</h1>
-      <div class="notice">Não foi possível carregar as notícias agora — pode ser bloqueio de rede ou limite do serviço gratuito usado para buscar as manchetes. Tente atualizar, ou acesse direto: <a href="https://www.migalhas.com.br" target="_blank" rel="noopener">Migalhas</a>, <a href="https://www.conjur.com.br" target="_blank" rel="noopener">Conjur</a>, <a href="https://www.jota.info" target="_blank" rel="noopener">JOTA</a>.</div>
+      <div class="notice">Não foi possível carregar as notícias agora — as fontes podem estar fora do ar ou sua conexão pode ter caído. Tente atualizar, ou acesse direto: <a href="https://www.migalhas.com.br" target="_blank" rel="noopener">Migalhas</a>, <a href="https://www.conjur.com.br" target="_blank" rel="noopener">Conjur</a>, <a href="https://www.jota.info" target="_blank" rel="noopener">JOTA</a>.</div>
       <button class="btn primary" id="atualizarNoticias">Tentar novamente</button>
     `;
   }
@@ -3267,8 +3247,8 @@ function renderNoticias(){
     <button class="btn ghost" id="atualizarNoticias" style="margin-bottom:18px;">Atualizar notícias</button>
     ${state.noticias.map(n=>`
       <div class="sumula-card">
-        <span class="sumula-tribunal">${n.fonte}</span>
-        <div class="sumula-text" style="font-size:15px;"><a href="${n.link}" target="_blank" rel="noopener" style="color:var(--ink-2); text-decoration:none;">${n.titulo}</a></div>
+        <span class="sumula-tribunal">${esc(n.fonte)}</span>
+        <div class="sumula-text" style="font-size:15px;"><a href="${urlSegura(n.link)}" target="_blank" rel="noopener" style="color:var(--ink-2); text-decoration:none;">${esc(n.titulo)}</a></div>
         <div class="sumula-comment">${n.data ? new Date(n.data).toLocaleDateString('pt-BR', {day:'2-digit', month:'long', year:'numeric'}) : ""}</div>
       </div>
     `).join("")}
