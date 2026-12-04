@@ -1,6 +1,6 @@
 import json, sys, re, importlib, collections, unicodedata
 MODS = ["etica","constitucional_civil","pc_penal","ppenal_trabalho","adm_trib_emp","demais","extras"]
-d = json.load(open(sys.argv[1]))
+d = json.load(open(sys.argv[1], encoding="utf-8"))
 disp = {(x["lei_codigo"], x["numero"]) for x in d["dispositivos"]}
 leis = {x["codigo"] for x in d["leis"]}
 html = open(sys.argv[2], encoding="utf-8").read()

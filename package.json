@@ -1,0 +1,11 @@
+{
+  "name": "lexunum",
+  "private": true,
+  "description": "Lex Unum — plataforma de estudos jurídicos (site estático + funções serverless)",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "devDependencies": {
+    "jsdom": "^24.1.3"
+  }
+}
