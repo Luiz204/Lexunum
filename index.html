@@ -549,7 +549,7 @@
   <button type="button" data-view="vademecum"><span class="bb-ico">§</span>Vade Mecum</button>
 </nav>
 
-<script type="application/json" id="contagens">{"doutrinas": 86, "materias_doutrina": 18, "materias_questoes": 18, "pecas": 88, "questoes": 395, "questoes_por_materia": {"Direito Administrativo": 25, "Direito Ambiental": 10, "Direito Civil": 32, "Direito Constitucional": 31, "Direito Empresarial": 26, "Direito Internacional": 10, "Direito Penal": 31, "Direito Previdenciário": 11, "Direito Processual Civil": 31, "Direito Processual Penal": 29, "Direito Processual do Trabalho": 20, "Direito Tributário": 26, "Direito da Criança e do Adolescente": 12, "Direito do Consumidor": 13, "Direito do Trabalho": 26, "Direitos Humanos": 15, "Filosofia do Direito": 8, "Ética Profissional": 39}}</script>
+<script type="application/json" id="contagens">{"doutrinas": 94, "materias_doutrina": 20, "materias_questoes": 20, "pecas": 88, "questoes": 455, "questoes_por_materia": {"Direito Administrativo": 25, "Direito Ambiental": 10, "Direito Civil": 32, "Direito Constitucional": 31, "Direito Eleitoral": 30, "Direito Empresarial": 26, "Direito Financeiro": 30, "Direito Internacional": 10, "Direito Penal": 31, "Direito Previdenciário": 11, "Direito Processual Civil": 31, "Direito Processual Penal": 29, "Direito Processual do Trabalho": 20, "Direito Tributário": 26, "Direito da Criança e do Adolescente": 12, "Direito do Consumidor": 13, "Direito do Trabalho": 26, "Direitos Humanos": 15, "Filosofia do Direito": 8, "Ética Profissional": 39}}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -728,6 +728,12 @@ const MATERIAS = [
   {id:"internacional", nome:"Direito Internacional", desc:"Tratados, direitos humanos, direito internacional privado.",
     subtemas:["Tratados Internacionais","Direitos Humanos","Direito Internacional Privado"],
     texto:`<p>Trata das relações entre Estados e organismos internacionais, com destaque para a incorporação de tratados ao ordenamento interno.</p>`},
+  {id:"eleitoral", nome:"Direito Eleitoral", desc:"Direitos políticos, inelegibilidades, partidos, propaganda e ações eleitorais.",
+    subtemas:["Direitos Políticos e Condições de Elegibilidade","Inelegibilidades","Partidos Políticos, Convenções e Registro","Propaganda, Ilícitos Eleitorais e Ações"],
+    texto:`<p>Disciplina o exercício da soberania popular: quem vota, quem pode ser votado e como se disputam as eleições. As bases estão nos arts. 14 a 17 da CF, no Código Eleitoral (Lei 4.737/1965), na Lei das Eleições (Lei 9.504/1997), na Lei dos Partidos (Lei 9.096/1995) e na LC 64/1990 (inelegibilidades).</p><p>Na prova, caem principalmente condições de elegibilidade, inelegibilidade reflexa, calendário eleitoral, propaganda e as ações (AIJE, AIME, impugnação de registro).</p>`},
+  {id:"financeiro", nome:"Direito Financeiro", desc:"Orçamento público, receita e despesa, créditos adicionais e Lei de Responsabilidade Fiscal.",
+    subtemas:["Orçamento Público: Leis e Princípios","Receita e Despesa Pública","Créditos Adicionais e Vedações Orçamentárias","Lei de Responsabilidade Fiscal"],
+    texto:`<p>Trata da atividade financeira do Estado: como se planeja, arrecada, gasta e controla o dinheiro público. As bases são os arts. 163 a 169 da CF, a Lei 4.320/1964 (normas gerais de direito financeiro) e a LC 101/2000 (Lei de Responsabilidade Fiscal).</p><p>Na prova, caem o sistema PPA/LDO/LOA, os princípios orçamentários, os estágios da despesa, os créditos adicionais e os limites da LRF.</p>`},
   {id:"etica", nome:"Ética Profissional", desc:"Estatuto da OAB, Código de Ética e Disciplina, deveres do advogado.",
     subtemas:["Estatuto da Advocacia","Código de Ética e Disciplina","Sigilo Profissional","Honorários","Infrações Disciplinares"],
     texto:`<p>Matéria obrigatória e certa em toda prova da OAB, regida pela Lei 8.906/94 e pelo Código de Ética e Disciplina.</p><p>O advogado é indispensável à administração da justiça e deve manter independência técnica, sigilo profissional e evitar condutas incompatíveis com a advocacia.</p>`},

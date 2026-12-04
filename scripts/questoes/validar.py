@@ -1,9 +1,9 @@
 import json, sys, re, importlib, collections, unicodedata
-MODS = ["etica","constitucional_civil","pc_penal","ppenal_trabalho","adm_trib_emp","demais","extras"]
+MODS = ["etica","constitucional_civil","pc_penal","ppenal_trabalho","adm_trib_emp","demais","extras","eleitoral_financeiro"]
 d = json.load(open(sys.argv[1], encoding="utf-8"))
 disp = {(x["lei_codigo"], x["numero"]) for x in d["dispositivos"]}
 leis = {x["codigo"] for x in d["leis"]}
-html = open(sys.argv[2], encoding="utf-8").read()
+html = open(sys.argv[2], encoding="utf-8").read() if len(sys.argv) > 2 else ""
 def norm(s): return re.sub(r"\W+"," ",unicodedata.normalize("NFKD",s).encode("ascii","ignore").decode().lower()).strip()
 existentes = {norm(m)[:80] for m in re.findall(r'enunciado:\s*"([^"]+)"', html)}
 todas=[]; erros=[]
