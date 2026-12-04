@@ -1,0 +1,31 @@
+import json, sys, re, importlib, collections, unicodedata
+MODS = ["etica","constitucional_civil","pc_penal","ppenal_trabalho","adm_trib_emp","demais","extras"]
+d = json.load(open(sys.argv[1]))
+disp = {(x["lei_codigo"], x["numero"]) for x in d["dispositivos"]}
+leis = {x["codigo"] for x in d["leis"]}
+html = open(sys.argv[2], encoding="utf-8").read()
+def norm(s): return re.sub(r"\W+"," ",unicodedata.normalize("NFKD",s).encode("ascii","ignore").decode().lower()).strip()
+existentes = {norm(m)[:80] for m in re.findall(r'enunciado:\s*"([^"]+)"', html)}
+todas=[]; erros=[]
+for m in MODS:
+    for q in importlib.import_module(m).QUESTOES:
+        q["_mod"]=m; todas.append(q)
+vistos=set()
+for q in todas:
+    e=q["enunciado"][:60]
+    if len(q["alternativas"])!=4 or len(q["explicacoes"])!=4: erros.append(("4alt",e))
+    if not 0<=q["correta"]<=3: erros.append(("correta",e))
+    if not q["explicacoes"][q["correta"]].startswith("Correta"): erros.append(("gabarito≠Correta",e))
+    for i,x in enumerate(q["explicacoes"]):
+        if i!=q["correta"] and not x.startswith("Errada"): erros.append(("expl",e,x[:40]))
+    k=norm(q["enunciado"])[:80]+"|"+norm(q["alternativas"][q["correta"]])[:40]
+    if k in vistos: erros.append(("dup",e))
+    vistos.add(k)
+    if norm(q["enunciado"])[:80] in existentes and len(norm(q["enunciado"]))>50: erros.append(("dup-existente",e))
+    for r in q["refs"]:
+        lei,num=r.split(":")
+        if lei not in leis: erros.append(("lei?",r,e))
+        elif (lei,num) not in disp: erros.append(("art?",r,e))
+print(len(todas), collections.Counter(q["materia"] for q in todas))
+print(collections.Counter(q["nivel"] for q in todas))
+for x in erros: print(x)

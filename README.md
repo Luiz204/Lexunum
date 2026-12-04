@@ -8,7 +8,7 @@ Lex Unum reúne em um só lugar:
 - **Doutrinas por matéria** — resumos das principais disciplinas do Direito e da prova da OAB.
 - **Jurisprudência** — 33 mil precedentes do STF e do STJ (súmulas, temas, teses, informativos e acórdãos uniformizadores), com busca e link para a fonte oficial.
 - **Peças processuais** — 88 modelos de todas as áreas (cível, família, penal, trabalho, tributário, constitucional, administrativo e empresarial), com cabimento, prazo, fundamento, requisitos, dicas e assistente de IA.
-- **Banco de questões** — questões autorais de 1ª fase (com comentário em cada alternativa) e de 2ª fase (discursivas com gabarito), além de importação por PDF ou JSON.
+- **Banco de questões** — 385 questões autorais de 1ª fase em 18 matérias, com filtro por matéria e nível e comentário em cada alternativa, e de 2ª fase (discursivas com gabarito), além de importação por PDF ou JSON.
 - **Simulado OAB** — simulados cronometrados por nível (fácil, médio, difícil) com sugestão adaptativa.
 - **Provas oficiais** — links para os canais oficiais da OAB/FGV.
 - **Notícias do Direito** — manchetes recentes de Migalhas, Conjur, JOTA, STF e STJ.
@@ -63,7 +63,8 @@ Desenvolvido por [Feito em Código](https://github.com/Luiz204).
 
 ## Conteúdo editorial
 
-- `scripts/doutrinas/` — textos dos 78 tópicos de doutrina. Depois de editar, rode `python scripts/doutrinas/build.py`.
+- `scripts/doutrinas/` — textos dos 86 tópicos de doutrina. Depois de editar, rode `python scripts/doutrinas/build.py`.
 - `scripts/pecas/` — os 77 modelos de peças adicionados. Depois de editar, rode `python scripts/pecas/build.py`.
+- `scripts/questoes/` — as 313 questões objetivas do banco ampliado (mais as 72 originais do `index.html`). Cada questão usa `Q(matéria, nível, enunciado, [(alternativa, explicação) ×4], índice_correto, comentário, refs)`. Depois de editar, rode `python scripts/questoes/validar.py <dados.json> index.html` (confere estrutura, gabarito e artigos citados) e `python scripts/questoes/build.py`.
 
-Os dois scripts embutem o conteúdo no `index.html`.
+Os scripts embutem o conteúdo no `index.html`.
