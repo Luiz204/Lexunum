@@ -173,6 +173,7 @@ function carregarApp(op = {}) {
       w.HTMLElement.prototype.scrollIntoView = function () {};
       w.matchMedia = w.matchMedia || ((q) => ({ matches: !!(op.larguraCelular && /max-width/.test(q)), media: q, addEventListener() {}, removeEventListener() {} }));
       Object.defineProperty(w.navigator, "clipboard", { value: { writeText: async (t) => { w.__copiado = t; } }, configurable: true });
+      if (op.antes) op.antes(w);
       if (op.localStorage) Object.entries(op.localStorage).forEach(([k, v]) => w.localStorage.setItem(k, v));
       w.fetch = async (url, opcoes = {}) => {
         const s = String(url);
