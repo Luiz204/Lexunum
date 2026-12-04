@@ -34,6 +34,17 @@
   .nav-item:hover{background:rgba(237,231,214,0.07); color:#F4EFE1;}
   .nav-item.active{background:rgba(182,143,59,0.16); color:#F4EFE1; box-shadow: inset 3px 0 0 var(--gold-bright);}
   .sidebar-foot{padding:14px 22px 0; border-top:1px solid rgba(237,231,214,0.14); font-size:12px; color:#8B826C;}
+  .foot-link{background:none; border:none; padding:0; color:var(--gold-bright); font:inherit; cursor:pointer; text-decoration:underline;}
+  .streak-pill[hidden]{display:none;}
+  .tabela-rolagem{overflow-x:auto; margin-bottom:22px;}
+  .tabela-planos{border-collapse:collapse; width:100%; background:var(--paper); border:1px solid var(--line); font-size:13.5px;}
+  .tabela-planos th,.tabela-planos td{padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top;}
+  .tabela-planos th{font-family:var(--serif); font-size:16px; color:var(--ink-2);}
+  .tabela-planos th.atual{background:var(--parchment-2);}
+  .agenda-item .btn{margin-left:auto; font-size:12.5px; padding:6px 12px; white-space:nowrap;}
+  .agenda-item .agenda-txt{flex:1; min-width:0;}
+  .agenda-data{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:6px;}
+  .agenda-data input{font-family:var(--sans); font-size:13px; padding:6px 8px; border:1px solid var(--line); border-radius:4px;}
 
   main.content{padding:0; min-width:0;}
   .topbar{display:flex; align-items:center; gap:18px; padding:18px 34px; background:var(--paper); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5;}
@@ -342,7 +353,7 @@
       <button class="nav-item" data-view="oficiais"><span class="ico">⇩</span> Provas oficiais (FGV)</button>
       <button class="nav-item" data-view="noticias"><span class="ico">📰</span> Notícias do Direito</button>
     </nav>
-    <div class="sidebar-foot">Protótipo — Lex Unum v0.3</div>
+    <div class="sidebar-foot"><span id="planoRotulo">Plano gratuito</span> · <button type="button" class="foot-link" id="verPlanos">Ver planos</button></div>
   </aside>
 
   <main class="content">
@@ -352,7 +363,7 @@
         <input id="globalSearch" type="text" placeholder="Buscar no Vade Mecum: artigo ou palavras-chave (ex.: art. 927, legítima defesa)">
       </div>
       <div class="topbar-right">
-        <div class="streak-pill">🔥 <span id="streakCount">6</span> dias de estudo seguidos</div>
+        <div class="streak-pill" id="streakPill" hidden>🔥 <span id="streakCount">0</span> <span id="streakRotulo">dias de estudo seguidos</span></div>
         <div class="auth-wrap">
           <button class="auth-btn" id="authToggle">Entrar</button>
           <div class="auth-panel" id="authPanel">
@@ -1233,6 +1244,9 @@ const state = {
   usuario: null,
   ultimosResultados: [],
   respostasPorMateria: {},
+  respostas: [],
+  quizSoErradas: false,
+  assinatura: null,
   simuladoNivel: "todos",
   noticias: [],
   noticiasCarregando: false,
@@ -1280,6 +1294,7 @@ document.getElementById("authSignOut").addEventListener("click", async ()=>{
   state.usuario = null;
   state.questoesImportadas = [];
   state.ultimosResultados = [];
+  state.respostas = []; state.respostasPorMateria = {}; state.assinatura = null;
   authToggle.textContent = "Entrar";
   document.getElementById("authLoggedOut").style.display = "block";
   document.getElementById("authLoggedIn").style.display = "none";
@@ -1310,12 +1325,61 @@ async function carregarDadosDoUsuario(){
   if(resultados) state.ultimosResultados = resultados;
 
   const { data: respostas } = await supabaseClient
-    .from("respostas_usuario").select("materia,enunciado").eq("user_id", state.usuario.id);
+    .from("respostas_usuario").select("*").eq("user_id", state.usuario.id);
+  state.respostas = (respostas || []).map(r=>({materia:r.materia, enunciado:r.enunciado, acertou: r.acertou, created_at:r.created_at}));
   state.respostasPorMateria = {};
-  (respostas || []).forEach(r=>{
+  state.respostas.forEach(r=>{
     if(!state.respostasPorMateria[r.materia]) state.respostasPorMateria[r.materia] = new Set();
     state.respostasPorMateria[r.materia].add(r.enunciado);
   });
+}
+
+/* ---------- Desempenho: sequência de estudo, taxa de acerto e erros a revisar ---------- */
+function diaLocal(d){ const x = new Date(d); return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0"); }
+/* Dias seguidos com ao menos uma resposta, terminando hoje (ou ontem, se hoje ainda não estudou). */
+function calcularSequencia(datas, agora){
+  const dias = new Set((datas||[]).filter(Boolean).map(diaLocal));
+  const cursor = new Date(agora || Date.now());
+  if(!dias.has(diaLocal(cursor))) cursor.setDate(cursor.getDate()-1);
+  let n = 0;
+  while(dias.has(diaLocal(cursor))){ n++; cursor.setDate(cursor.getDate()-1); }
+  return n;
+}
+/* Taxa de acerto por matéria, só com respostas que registraram acerto/erro. */
+function desempenhoPorMateria(){
+  const m = {};
+  state.respostas.forEach(r=>{
+    if(typeof r.acertou !== "boolean") return;
+    const x = m[r.materia] = m[r.materia] || {materia:r.materia, total:0, acertos:0};
+    x.total++; if(r.acertou) x.acertos++;
+  });
+  return Object.values(m).map(x=>({...x, taxa: x.acertos/x.total}));
+}
+/* Enunciados cuja resposta mais recente foi errada. */
+function enunciadosErrados(){
+  const ultima = {};
+  [...state.respostas].sort((a,b)=> String(a.created_at||"").localeCompare(String(b.created_at||""))).forEach(r=>{
+    if(typeof r.acertou === "boolean") ultima[r.enunciado] = r.acertou;
+  });
+  return new Set(Object.keys(ultima).filter(e=>ultima[e]===false));
+}
+const NOME_PLANO = { gratuito:"Plano gratuito", estudante:"Plano Estudante", oab:"Plano OAB" };
+function planoAtual(){
+  const a = state.assinatura;
+  if(!a || !a.plano) return "gratuito";
+  const ativo = (a.status==="ativa" || a.status==="teste" || a.status==="cancelada") && (!a.periodo_fim || new Date(a.periodo_fim) > new Date());
+  return ativo ? a.plano : "gratuito";
+}
+function atualizarSelos(){
+  const pill = document.getElementById("streakPill");
+  if(pill){
+    const n = state.usuario ? calcularSequencia(state.respostas.map(r=>r.created_at)) : 0;
+    pill.hidden = n === 0;
+    document.getElementById("streakCount").textContent = n;
+    document.getElementById("streakRotulo").textContent = n===1 ? "dia de estudo seguido" : "dias de estudo seguidos";
+  }
+  const pl = document.getElementById("planoRotulo");
+  if(pl) pl.textContent = NOME_PLANO[planoAtual()] || "Plano gratuito";
 }
 
 function totalQuestoesPorMateria(nomeMateria){
@@ -1328,16 +1392,18 @@ function progressoPercentual(nomeMateria){
   const respondidas = state.respostasPorMateria[nomeMateria] ? state.respostasPorMateria[nomeMateria].size : 0;
   return Math.min(100, Math.round((respondidas/total)*100));
 }
-async function registrarResposta(nomeMateria, enunciado){
+async function registrarResposta(nomeMateria, enunciado, acertou){
   if(!state.usuario) return;
   if(!state.respostasPorMateria[nomeMateria]) state.respostasPorMateria[nomeMateria] = new Set();
-  if(state.respostasPorMateria[nomeMateria].has(enunciado)) return;
   state.respostasPorMateria[nomeMateria].add(enunciado);
+  state.respostas.push({materia:nomeMateria, enunciado, acertou, created_at:new Date().toISOString()});
+  atualizarSelos();
   try{
-    await supabaseClient.from("respostas_usuario").insert({
-      user_id: state.usuario.id, materia: nomeMateria, enunciado: enunciado
-    });
-  }catch(e){ /* ignora duplicata */ }
+    const linha = { user_id: state.usuario.id, materia: nomeMateria, enunciado: enunciado };
+    if(typeof acertou === "boolean") linha.acertou = acertou;
+    const { error } = await supabaseClient.from("respostas_usuario").insert(linha);
+    if(error && /acertou/.test(error.message||"")){ delete linha.acertou; await supabaseClient.from("respostas_usuario").insert(linha); }
+  }catch(e){ /* sem rede: a resposta fica só nesta sessão */ }
 }
 
 async function salvarQuestaoImportada(q){
@@ -1371,6 +1437,8 @@ document.getElementById("primaryNav").addEventListener("click", (e)=>{
   render();
 });
 
+document.getElementById("verPlanos").addEventListener("click", ()=> goToView("planos"));
+
 document.getElementById("globalSearch").addEventListener("keydown",(e)=>{
   if(e.key === "Enter"){
     const q = e.target.value.trim();
@@ -1387,9 +1455,10 @@ function goToView(v){
 
 /* ============================= RENDER ROOT ============================= */
 function render(){
+  atualizarSelos();
   const root = document.getElementById("viewRoot");
   switch(state.view){
-    case "dashboard": root.innerHTML = renderDashboard(); break;
+    case "dashboard": root.innerHTML = renderDashboard(); attachDashboardEvents(); break;
     case "vademecum": root.innerHTML = renderVademecum(); attachVademecumEvents(); break;
     case "doutrinas": root.innerHTML = renderDoutrinas(); attachDoutrinasEvents(); break;
     case "jurisprudencia": root.innerHTML = renderJurisprudencia(); attachJurisprudenciaEvents(); break;
@@ -1398,6 +1467,7 @@ function render(){
     case "simulado": root.innerHTML = renderSimulado(); attachSimuladoEvents(); break;
     case "oficiais": root.innerHTML = renderOficiais(); break;
     case "noticias": root.innerHTML = renderNoticias(); attachNoticiasEvents(); break;
+    case "planos": root.innerHTML = renderPlanos(); attachPlanosEvents(); break;
   }
 }
 
@@ -1432,14 +1502,54 @@ function renderDashboard(){
       </div>
       <div class="panel">
         <h2>Próximos passos</h2>
-        ${state.usuario ? renderHistoricoSimulados() : `<p style="font-size:13px; color:var(--text-soft);">Entre na sua conta (canto superior direito) para salvar seu progresso, questões importadas e histórico de simulados entre sessões.</p>`}
-        <div class="agenda-item"><span class="agenda-tag">Simulado</span> Fazer um simulado de 1ª fase com questões mistas</div>
-        <div class="agenda-item"><span class="agenda-tag">2ª fase</span> Responder uma questão discursiva de Direito Civil</div>
-        <div class="agenda-item"><span class="agenda-tag">Vade Mecum</span> Revisar os artigos sobre responsabilidade civil</div>
-        <div class="agenda-item"><span class="agenda-tag">Oficial</span> Baixar a última prova aplicada no site da OAB/FGV</div>
+        ${renderProximosPassos()}
+        ${state.usuario ? `<h2 style="margin-top:22px;">Últimos simulados</h2>`+renderHistoricoSimulados() : `<p style="font-size:13px; color:var(--text-soft);">Entre na sua conta (canto superior direito) para salvar seu progresso, questões importadas e histórico de simulados entre sessões.</p>`}
       </div>
     </div>
   `;
+}
+/* Próximos passos gerados a partir do desempenho real do usuário. */
+function lerDataProva(){ try{ return localStorage.getItem("lexunum.dataProva") || ""; }catch(e){ return ""; } }
+function diasAte(dataISO, agora){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(dataISO||"")) return null;
+  const [a,m,d] = dataISO.split("-").map(Number);
+  const hoje = new Date(agora || Date.now()); hoje.setHours(0,0,0,0);
+  return Math.round((new Date(a, m-1, d) - hoje) / 86400000);
+}
+function proximosPassos(){
+  if(!state.usuario) return [{tag:"Simulado", texto:"Faça o simulado grátis de demonstração e descubra em quais matérias você precisa focar.", acao:"simulado", botao:"Fazer o simulado grátis"}];
+  const itens = [];
+  desempenhoPorMateria().filter(x=>x.total>=5).sort((a,b)=>a.taxa-b.taxa || b.total-a.total).slice(0,2).forEach(x=>{
+    itens.push({tag:"Reforço", texto:`${x.materia}: ${Math.round(x.taxa*100)}% de acerto em ${x.total} respostas.`, acao:"materia", valor:x.materia, botao:"Praticar"});
+  });
+  const erradas = enunciadosErrados().size;
+  if(erradas) itens.push({tag:"Revisão", texto:`${erradas} ${erradas===1?"questão errada":"questões erradas"} para revisar.`, acao:"erradas", botao:"Revisar erros"});
+  const ultimo = state.ultimosResultados[0];
+  const diasDesde = ultimo ? (Date.now() - new Date(ultimo.created_at)) / 86400000 : Infinity;
+  if(diasDesde > 7) itens.push({tag:"Simulado", texto: ultimo ? `Seu último simulado foi há ${Math.floor(diasDesde)} dias. Hora de medir de novo.` : "Você ainda não fez um simulado. Faça o primeiro para ter sua linha de base.", acao:"simulado", botao:"Fazer simulado"});
+  const dias = diasAte(lerDataProva());
+  itens.push({tag:"Prova", data:true, texto: dias===null ? "Informe a data da sua prova para acompanhar a contagem regressiva." : dias>0 ? `Faltam ${dias} ${dias===1?"dia":"dias"} para a sua prova.` : dias===0 ? "Sua prova é hoje. Boa prova!" : "A data informada já passou. Atualize a data da próxima prova."});
+  return itens;
+}
+function renderProximosPassos(){
+  return proximosPassos().map(p=>`
+    <div class="agenda-item"><span class="agenda-tag">${esc(p.tag)}</span><div class="agenda-txt">${esc(p.texto)}
+      ${p.data ? `<div class="agenda-data"><input type="date" id="dataProva" value="${esc(lerDataProva())}" aria-label="Data da prova"><button class="btn ghost" id="salvarDataProva">Salvar</button></div>` : ""}</div>
+      ${p.acao ? `<button class="btn ghost" data-passo="${esc(p.acao)}" data-valor="${esc(p.valor||"")}">${esc(p.botao)}</button>` : ""}
+    </div>`).join("");
+}
+function attachDashboardEvents(){
+  document.querySelectorAll("[data-passo]").forEach(b=> b.addEventListener("click", ()=>{
+    const a = b.dataset.passo;
+    if(a==="materia"){ state.quizFase="objetivas"; state.quizMateria=b.dataset.valor; state.quizNivel="todos"; state.quizSoErradas=false; state.quizLimite=20; goToView("questoes"); }
+    else if(a==="erradas"){ state.quizFase="objetivas"; state.quizMateria="todas"; state.quizNivel="todos"; state.quizSoErradas=true; state.quizLimite=20; goToView("questoes"); }
+    else goToView(a);
+  }));
+  const salvar = document.getElementById("salvarDataProva");
+  if(salvar) salvar.addEventListener("click", ()=>{
+    try{ localStorage.setItem("lexunum.dataProva", document.getElementById("dataProva").value); }catch(e){}
+    render();
+  });
 }
 function renderHistoricoSimulados(){
   if(!state.ultimosResultados.length) return `<p style="font-size:13px; color:var(--text-soft); margin-bottom:10px;">Você ainda não fez nenhum simulado salvo.</p>`;
@@ -2136,7 +2246,8 @@ function attachPecasEvents(){
 /* ============================= BANCO DE QUESTÕES ============================= */
 function todasObjetivas(){ return [...QUESTOES, ...state.questoesImportadas]; }
 function questoesFiltradas(){
-  return todasObjetivas().filter(q=>(state.quizMateria==="todas" || q.materia===state.quizMateria) && (state.quizNivel==="todos" || q.nivel===state.quizNivel));
+  const erradas = state.quizSoErradas ? enunciadosErrados() : null;
+  return todasObjetivas().filter(q=>(state.quizMateria==="todas" || q.materia===state.quizMateria) && (state.quizNivel==="todos" || q.nivel===state.quizNivel) && (!erradas || erradas.has(q.enunciado)));
 }
 
 function renderQuestoes(){
@@ -2202,6 +2313,7 @@ function renderQuestoes(){
       <select id="filtroNivel">
         ${[["todos","Todos os níveis"],["facil","Fácil"],["medio","Médio"],["dificil","Difícil"]].map(([v,r])=>`<option value="${v}" ${v===state.quizNivel?'selected':''}>${r}</option>`).join("")}
       </select>
+      ${state.usuario ? `<label class="vm-check"><input type="checkbox" id="filtroErradas" ${state.quizSoErradas?"checked":""}> só as que errei</label>` : ""}
       <span style="font-size:12.5px; color:var(--text-soft);" id="contagemQuestoes">${filtradas.length} questões nesta seleção</span>
     </div>
     <div id="listaQuestoes">${renderListaQuestoes(visiveis)}</div>
@@ -2326,6 +2438,8 @@ function attachQuestoesEvents(){
   filtro.addEventListener("change",(e)=>{ state.quizMateria = e.target.value; state.quizLimite = 20; render(); });
   const fNivel = document.getElementById("filtroNivel");
   if(fNivel) fNivel.addEventListener("change",(e)=>{ state.quizNivel = e.target.value; state.quizLimite = 20; render(); });
+  const fErr = document.getElementById("filtroErradas");
+  if(fErr) fErr.addEventListener("change",(e)=>{ state.quizSoErradas = e.target.checked; state.quizLimite = 20; render(); });
   const mais = document.getElementById("btnMaisQuestoes");
   if(mais) mais.addEventListener("click",()=>{
     const filtradas = questoesFiltradas();
@@ -2391,7 +2505,7 @@ function bindQuestionCards(){
           el.classList.add("show", i===q.correta ? "correct-expl" : "wrong-expl");
         });
         card.querySelector(".q-comment").classList.add("show");
-        registrarResposta(q.materia, q.enunciado);
+        registrarResposta(q.materia, q.enunciado, idx===q.correta);
       });
     });
   });
@@ -2539,7 +2653,7 @@ function attachSimuladoEvents(){
       const idx = Number(opt.dataset.idx);
       const q = state.simuladoQuestoes[state.simuladoIndex];
       state.simuladoRespostas.push({materia:q.materia, correta: idx===q.correta, escolhida: idx, gabarito:q.correta, enunciado:q.enunciado, alternativas:q.alternativas, comentario:q.comentario, explicacoes:q.explicacoes || []});
-      registrarResposta(q.materia, q.enunciado);
+      registrarResposta(q.materia, q.enunciado, idx===q.correta);
       state.simuladoIndex++;
       render();
     });
@@ -2565,6 +2679,39 @@ function attachSimuladoEvents(){
   const novo = document.getElementById("novoSimulado");
   if(novo) novo.addEventListener("click", ()=>{ state.simuladoAtivo = false; render(); });
 }
+
+/* ============================= PLANOS ============================= */
+/* Preços A CONFIRMAR com o dono antes de divulgar — edite só aqui. */
+const PRECOS_A_CONFIRMAR = true;
+const PLANOS = [
+  {id:"gratuito", nome:"Gratuito", precos:[], destaque:false},
+  {id:"estudante", nome:"Estudante", precos:[{id:"estudante_mensal", rotulo:"R$ 19,90/mês", valor:19.90, meses:1}, {id:"estudante_anual", rotulo:"R$ 149/ano", valor:149, meses:12}], destaque:false},
+  {id:"oab", nome:"OAB", precos:[{id:"oab_mensal", rotulo:"R$ 39,90/mês", valor:39.90, meses:1}, {id:"oab_semestral", rotulo:"R$ 119 por 6 meses", valor:119, meses:6}], destaque:true}
+];
+const RECURSOS_PLANOS = [
+  ["Vade Mecum e busca", "livre", "livre", "livre"],
+  ["Jurisprudência", "20 consultas/dia", "ilimitada", "ilimitada"],
+  ["Doutrinas", "1º tópico de cada matéria", "todas", "todas"],
+  ["Questões de 1ª fase", "10/dia", "ilimitadas", "ilimitadas"],
+  ["Simulado oficial (80 questões)", "1 de demonstração", "1/mês", "ilimitados"],
+  ["Peças processuais", "ver o modelo", "ver e copiar", "ver e copiar"],
+  ["Correção de peça por IA", "—", "—", "em breve (10/mês)"],
+  ["Plano de estudo", "—", "—", "em breve"]
+];
+function renderPlanos(){
+  const atual = planoAtual();
+  return `
+    <h1>Planos</h1>
+    <p class="lede">Comece grátis e assine quando quiser mais. Você é ${esc(NOME_PLANO[atual].toLowerCase().replace("plano ","do plano "))}.</p>
+    ${PRECOS_A_CONFIRMAR ? `<div class="notice">Preços em revisão: os valores abaixo ainda podem mudar antes do lançamento.</div>` : ""}
+    <div class="tabela-rolagem"><table class="tabela-planos">
+      <thead><tr><th>Recurso</th>${PLANOS.map(p=>`<th class="${p.id===atual?"atual":""}">${esc(p.nome)}${p.id===atual?" <span class='chip-n'>seu plano</span>":""}</th>`).join("")}</tr></thead>
+      <tbody>${RECURSOS_PLANOS.map(r=>`<tr><td>${esc(r[0])}</td>${r.slice(1).map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}
+      <tr><td>Preço</td>${PLANOS.map(p=>`<td>${p.precos.length ? p.precos.map(x=>esc(x.rotulo)).join("<br>ou ") : "R$ 0"}</td>`).join("")}</tr></tbody>
+    </table></div>
+  `;
+}
+function attachPlanosEvents(){}
 
 /* ============================= PROVAS OFICIAIS ============================= */
 const OFICIAIS = [
