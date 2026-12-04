@@ -2,3 +2,4 @@ scripts/
 tests/
 node_modules/
 supabase/
+docs/

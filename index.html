@@ -190,6 +190,14 @@
   .auth-msg{font-size:12px; margin-top:6px; min-height:14px;}
   .auth-msg.err{color:var(--burgundy);}
   .auth-msg.ok{color:#43602F;}
+  .auth-titulo{font-family:var(--serif); font-size:17px; font-weight:600; color:var(--ink-2); margin-bottom:12px;}
+  .google-btn{gap:8px; align-items:center; background:#fff;}
+  .auth-ou{display:flex; align-items:center; gap:8px; font-size:11.5px; color:var(--text-soft); margin:6px 0 10px;}
+  .auth-ou::before,.auth-ou::after{content:""; flex:1; height:1px; background:var(--line);}
+  .auth-ou[hidden]{display:none;}
+  .auth-links{display:flex; flex-direction:column; gap:4px; margin-top:8px;}
+  .auth-links button{background:none; border:none; padding:4px 0; font-family:var(--sans); font-size:12.5px; color:var(--ink-2); text-decoration:underline; cursor:pointer; text-align:left;}
+  .auth-msg button{background:none; border:none; padding:0; font:inherit; color:var(--ink-2); text-decoration:underline; cursor:pointer;}
   .auth-user{font-size:12.5px; color:var(--text-soft); margin-bottom:10px; word-break:break-all;}
 
 
@@ -415,11 +423,16 @@
           <button class="auth-btn" id="authToggle">Entrar</button>
           <div class="auth-panel" id="authPanel">
             <div id="authLoggedOut">
-              <input type="email" id="authEmail" placeholder="E-mail">
-              <input type="password" id="authPassword" placeholder="Senha">
-              <button class="btn primary" id="authSignIn">Entrar</button>
-              <button class="btn ghost" id="authSignUp">Criar conta</button>
-              <div class="auth-msg" id="authMsg"></div>
+              <div class="auth-titulo" id="authTitulo">Entrar</div>
+              <button class="btn google-btn" id="authGoogle" type="button"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg> Continuar com Google</button>
+              <div class="auth-ou" id="authOu"><span>ou</span></div>
+              <input type="email" id="authEmail" placeholder="E-mail" autocomplete="email">
+              <input type="password" id="authPassword" placeholder="Senha" autocomplete="current-password">
+              <input type="password" id="authPassword2" placeholder="Repita a senha" autocomplete="new-password" hidden>
+              <div id="authTermosWrap" hidden></div>
+              <button class="btn primary" id="authAcao" type="button">Entrar</button>
+              <div class="auth-msg" id="authMsg" role="status" aria-live="polite"></div>
+              <div class="auth-links" id="authLinks"></div>
             </div>
             <div id="authLoggedIn" style="display:none;">
               <div class="auth-user" id="authUserEmail"></div>
@@ -1307,6 +1320,9 @@ const state = {
   iaChat: { tipoPeca: "", mensagens: [], carregando: false }
 };
 
+/* ============================= MEDIÇÃO ============================= */
+function rastrear(evento, props){ /* substituído na etapa de análise (PostHog) */ }
+
 /* ============================= AUTENTICAÇÃO (SUPABASE) ============================= */
 const authToggle = document.getElementById("authToggle");
 const authPanel = document.getElementById("authPanel");
@@ -1321,30 +1337,127 @@ function setAuthMsg(text, ok){
   el.className = "auth-msg " + (ok ? "ok" : "err");
 }
 
-document.getElementById("authSignIn").addEventListener("click", async ()=>{
-  const email = document.getElementById("authEmail").value.trim();
-  const password = document.getElementById("authPassword").value;
-  if(!email || !password){ setAuthMsg("Preencha e-mail e senha.", false); return; }
-  const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-  if(error){ setAuthMsg(error.message, false); return; }
-  setAuthMsg("Login realizado!", true);
-  await onAuthChanged(data.user);
-});
+/* Mensagens de erro do Supabase Auth traduzidas para o usuário */
+function traduzirErroAuth(err){
+  const m = String((err && (err.message || err.error_description)) || err || "");
+  const code = err && err.code;
+  if(code==="invalid_credentials" || /invalid login credentials/i.test(m)) return "E-mail ou senha incorretos.";
+  if(code==="email_not_confirmed" || /email not confirmed/i.test(m)) return "Confirme seu e-mail antes de entrar.";
+  if(code==="user_already_exists" || /already registered|already exists/i.test(m)) return "Já existe uma conta com este e-mail. Entre ou recupere sua senha.";
+  if(code==="weak_password" || /password should be|at least \d+ char/i.test(m)) return "A senha precisa ter ao menos 6 caracteres.";
+  if(code==="same_password" || /different from the old/i.test(m)) return "A nova senha precisa ser diferente da anterior.";
+  if(code==="email_address_invalid" || /invalid format|valid email|email address .* is invalid/i.test(m)) return "Este e-mail não é válido.";
+  if(code==="over_email_send_rate_limit" || code==="over_request_rate_limit" || /rate limit|too many/i.test(m)) return "Muitas tentativas seguidas. Aguarde alguns minutos e tente de novo.";
+  if(code==="signup_disabled" || /signups? not allowed/i.test(m)) return "O cadastro está temporariamente indisponível.";
+  if(/expired|invalid.*(token|link)|otp/i.test(m)) return "Este link expirou ou já foi usado. Peça um novo.";
+  if(/provider is not enabled|unsupported provider/i.test(m)) return "O login com Google ainda não está disponível. Use e-mail e senha.";
+  if(/failed to fetch|network|load failed/i.test(m)) return "Sem conexão. Verifique sua internet e tente de novo.";
+  console.warn("Erro de autenticação:", m);
+  return "Não foi possível concluir agora. Tente novamente em instantes.";
+}
 
-document.getElementById("authSignUp").addEventListener("click", async ()=>{
-  const email = document.getElementById("authEmail").value.trim();
-  const password = document.getElementById("authPassword").value;
-  if(!email || !password){ setAuthMsg("Preencha e-mail e senha.", false); return; }
-  if(password.length < 6){ setAuthMsg("A senha precisa ter ao menos 6 caracteres.", false); return; }
-  const { data, error } = await supabaseClient.auth.signUp({ email, password });
-  if(error){ setAuthMsg(error.message, false); return; }
-  setAuthMsg("Conta criada! Verifique seu e-mail se a confirmação estiver ativa.", true);
-  if(data.user) await onAuthChanged(data.user);
+const auth = { modo: "entrar" }; // entrar | cadastrar | esqueci | nova-senha
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+function urlRetorno(extra){ return location.origin + location.pathname + (extra || ""); }
+function modoAuth(modo){
+  auth.modo = modo;
+  const $ = id => document.getElementById(id);
+  const titulos = {entrar:"Entrar", cadastrar:"Criar conta", esqueci:"Recuperar senha", "nova-senha":"Definir nova senha"};
+  const acoes = {entrar:"Entrar", cadastrar:"Criar conta", esqueci:"Enviar link de redefinição", "nova-senha":"Salvar nova senha"};
+  $("authTitulo").textContent = titulos[modo];
+  $("authAcao").textContent = acoes[modo];
+  $("authGoogle").hidden = $("authOu").hidden = !(modo==="entrar" || modo==="cadastrar");
+  $("authEmail").hidden = modo==="nova-senha";
+  $("authPassword").hidden = modo==="esqueci";
+  $("authPassword").placeholder = modo==="nova-senha" ? "Nova senha" : "Senha";
+  $("authPassword").autocomplete = modo==="entrar" ? "current-password" : "new-password";
+  $("authPassword2").hidden = !(modo==="cadastrar" || modo==="nova-senha");
+  $("authTermosWrap").hidden = modo!=="cadastrar";
+  const links = {
+    entrar: [["cadastrar","Não tem conta? Criar conta"],["esqueci","Esqueci minha senha"]],
+    cadastrar: [["entrar","Já tenho conta"]],
+    esqueci: [["entrar","Voltar para entrar"]],
+    "nova-senha": []
+  }[modo];
+  $("authLinks").innerHTML = links.map(([m,t])=>`<button type="button" data-auth-modo="${m}">${t}</button>`).join("");
+  setAuthMsg("");
+}
+document.getElementById("authLinks").addEventListener("click", e=>{
+  const b = e.target.closest("[data-auth-modo]");
+  if(b){ e.stopPropagation(); modoAuth(b.dataset.authModo); }
+});
+function abrirPainelAuth(modo){ modoAuth(modo || "entrar"); authPanel.classList.add("open"); }
+
+async function reenviarConfirmacao(email){
+  const { error } = await supabaseClient.auth.resend({ type:"signup", email, options:{ emailRedirectTo: urlRetorno() } });
+  setAuthMsg(error ? traduzirErroAuth(error) : "Enviamos um novo link de confirmação para "+email+".", !error);
+}
+
+document.getElementById("authAcao").addEventListener("click", async ()=>{
+  const $ = id => document.getElementById(id);
+  const email = $("authEmail").value.trim();
+  const password = $("authPassword").value;
+  const botao = $("authAcao");
+  if(auth.modo!=="nova-senha" && !EMAIL_RE.test(email)){ setAuthMsg("Informe um e-mail válido.", false); return; }
+  if((auth.modo==="entrar") && !password){ setAuthMsg("Informe sua senha.", false); return; }
+  if((auth.modo==="cadastrar" || auth.modo==="nova-senha")){
+    if(password.length < 6){ setAuthMsg("A senha precisa ter ao menos 6 caracteres.", false); return; }
+    if(password !== $("authPassword2").value){ setAuthMsg("As senhas não conferem.", false); return; }
+  }
+  if(auth.modo==="cadastrar" && typeof validarAceiteTermos==="function" && !validarAceiteTermos()) return;
+  botao.disabled = true;
+  try{
+    if(auth.modo==="entrar"){
+      const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      if(error){
+        const msg = traduzirErroAuth(error);
+        setAuthMsg(msg, false);
+        if(/Confirme seu e-mail/.test(msg)){
+          const el = $("authMsg"); el.insertAdjacentHTML("beforeend", ' <button type="button" id="authReenviar">Reenviar link</button>');
+          $("authReenviar").addEventListener("click", (e)=>{ e.stopPropagation(); reenviarConfirmacao(email); });
+        }
+        return;
+      }
+      setAuthMsg("Login realizado!", true);
+      await onAuthChanged(data.user);
+      rastrear("login", { metodo: "email" });
+    }else if(auth.modo==="cadastrar"){
+      const meta = typeof dadosAceiteTermos==="function" ? dadosAceiteTermos() : {};
+      const { data, error } = await supabaseClient.auth.signUp({ email, password, options:{ emailRedirectTo: urlRetorno(), data: meta } });
+      if(error){ setAuthMsg(traduzirErroAuth(error), false); return; }
+      if(data.user && Array.isArray(data.user.identities) && data.user.identities.length===0){
+        setAuthMsg("Já existe uma conta com este e-mail. Entre ou recupere sua senha.", false); return;
+      }
+      rastrear("cadastro", { metodo: "email" });
+      if(data.session && data.user){ setAuthMsg("Conta criada!", true); await onAuthChanged(data.user); return; }
+      setAuthMsg("Conta criada! Enviamos um link de confirmação para "+email+". Confirme seu e-mail para entrar.", true);
+    }else if(auth.modo==="esqueci"){
+      const { error } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: urlRetorno() });
+      if(error){ setAuthMsg(traduzirErroAuth(error), false); return; }
+      setAuthMsg("Se houver uma conta com "+email+", você vai receber um link para criar uma nova senha.", true);
+    }else if(auth.modo==="nova-senha"){
+      const { error } = await supabaseClient.auth.updateUser({ password });
+      if(error){ setAuthMsg(traduzirErroAuth(error), false); return; }
+      setAuthMsg("Senha alterada! Você já está conectado.", true);
+      $("authPassword").value = $("authPassword2").value = "";
+      setTimeout(()=>{ authPanel.classList.remove("open"); }, 1500);
+    }
+  }catch(err){ setAuthMsg(traduzirErroAuth(err), false); }
+  finally{ botao.disabled = false; }
+});
+["authEmail","authPassword","authPassword2"].forEach(id=> document.getElementById(id).addEventListener("keydown", e=>{ if(e.key==="Enter") document.getElementById("authAcao").click(); }));
+
+document.getElementById("authGoogle").addEventListener("click", async ()=>{
+  if(auth.modo==="cadastrar" && typeof validarAceiteTermos==="function" && !validarAceiteTermos()) return;
+  try{ localStorage.setItem("lexunum.loginGoogle", auth.modo==="cadastrar" ? JSON.stringify(dadosAceiteTermos()) : "entrar"); }catch(e){}
+  const { error } = await supabaseClient.auth.signInWithOAuth({ provider:"google", options:{ redirectTo: urlRetorno() } });
+  if(error) setAuthMsg(traduzirErroAuth(error), false);
 });
 
 document.getElementById("authSignOut").addEventListener("click", async ()=>{
-  await supabaseClient.auth.signOut();
+  const estava = state.usuario;
   state.usuario = null;
+  if(estava) try{ await supabaseClient.auth.signOut(); }catch(e){}
   state.questoesImportadas = [];
   state.ultimosResultados = [];
   state.respostas = []; state.respostasPorMateria = {}; state.assinatura = null;
@@ -1474,10 +1587,35 @@ async function salvarResultadoSimulado(acertos, total, tempo){
   });
 }
 
-/* Verifica sessão já ativa ao carregar a página */
+/* Sessão: estado inicial, login por link/Google e retorno do e-mail de redefinição de senha */
 supabaseClient.auth.getSession().then(({ data })=>{
   if(data.session && data.session.user) onAuthChanged(data.session.user);
 });
+supabaseClient.auth.onAuthStateChange((evento, sessao)=>{
+  if(evento === "PASSWORD_RECOVERY"){
+    document.getElementById("landing").classList.add("hide");
+    abrirPainelAuth("nova-senha");
+    setAuthMsg("Crie sua nova senha.", true);
+  }
+  if((evento === "SIGNED_IN" || evento === "INITIAL_SESSION") && sessao && sessao.user && (!state.usuario || state.usuario.id !== sessao.user.id)){
+    onAuthChanged(sessao.user);
+    let google = null; try{ google = localStorage.getItem("lexunum.loginGoogle"); localStorage.removeItem("lexunum.loginGoogle"); }catch(e){}
+    if(google){
+      rastrear(google==="entrar" ? "login" : "cadastro", { metodo:"google" });
+      if(google!=="entrar" && typeof registrarAceiteGoogle==="function") registrarAceiteGoogle(sessao.user, google);
+    }
+  }
+  if(evento === "SIGNED_OUT" && state.usuario) document.getElementById("authSignOut").click();
+});
+/* Erros devolvidos na URL (link expirado, login cancelado) */
+(function(){
+  const h = new URLSearchParams((location.hash||"").replace(/^#/,"") + "&" + (location.search||"").replace(/^\?/,""));
+  if(h.get("error") || h.get("error_description")){
+    const desc = h.get("error_description") || h.get("error");
+    setTimeout(()=>{ document.getElementById("landing").classList.add("hide"); abrirPainelAuth("entrar"); setAuthMsg(traduzirErroAuth({message:desc, code:h.get("error_code")}), false); }, 0);
+    try{ history.replaceState(null, "", location.pathname); }catch(e){}
+  }
+})();
 
 /* ============================= NAVEGAÇÃO ============================= */
 document.getElementById("primaryNav").addEventListener("click", (e)=>{
@@ -2911,13 +3049,14 @@ function attachNoticiasEvents(){
   function entrar(view, abrirLogin){
     land.classList.add("hide");
     if(view) goToView(view);
-    if(abrirLogin){ document.getElementById("authPanel").classList.add("open"); }
+    if(abrirLogin){ abrirPainelAuth(abrirLogin === "cadastrar" ? "cadastrar" : "entrar"); }
   }
   document.getElementById("landingEnter").addEventListener("click", ()=>entrar(null,false));
   document.getElementById("landingSimulado").addEventListener("click", ()=>entrar("simulado",false));
   document.getElementById("landingLogin").addEventListener("click", ()=>entrar(null,true));
 })();
 
+modoAuth("entrar");
 render();
 </script>
 </body>

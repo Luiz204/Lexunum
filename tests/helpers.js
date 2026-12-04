@@ -143,6 +143,7 @@ function criarSupabaseFalso(cfg) {
       },
       signInWithOAuth: async (args) => { chamadas.push({ auth: "oauth", ...args }); return { data: {}, error: null }; },
       resetPasswordForEmail: async (email, op) => { chamadas.push({ auth: "reset", email, op }); return { data: {}, error: null }; },
+      resend: async (args) => { chamadas.push({ auth: "resend", ...args }); return { data: {}, error: null }; },
       updateUser: async (args) => { chamadas.push({ auth: "updateUser", ...args }); return { data: { user: usuario }, error: null }; },
       signOut: async () => { chamadas.push({ auth: "signOut" }); return { error: null }; },
       _disparar: (evento, s) => ouvinteAuth && ouvinteAuth(evento, s),
