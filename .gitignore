@@ -6,3 +6,6 @@ node_modules/
 .vercel
 __pycache__/
 *.pyc
+
+# conteúdo completo gerado pelos build.py (publicado no Supabase, não no site)
+scripts/**/saida/

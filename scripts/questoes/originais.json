@@ -1,0 +1,1564 @@
+{
+ "questoes": [
+  {
+   "materia": "Direito Civil",
+   "nivel": "medio",
+   "enunciado": "Sobre a responsabilidade civil, é correto afirmar que:",
+   "alternativas": [
+    "A responsabilidade civil objetiva sempre depende da comprovação de culpa do agente.",
+    "A responsabilidade civil subjetiva prescinde da demonstração de nexo de causalidade.",
+    "A responsabilidade civil objetiva, prevista no parágrafo único do art. 927 do Código Civil, aplica-se quando a atividade normalmente desenvolvida pelo autor do dano implicar risco para os direitos de outrem.",
+    "O dano moral não é passível de reparação no ordenamento jurídico brasileiro."
+   ],
+   "correta": 2,
+   "comentario": "Reproduz a teoria do risco do parágrafo único do art. 927 do CC, hipótese de responsabilidade objetiva que dispensa a prova de culpa.",
+   "explicacoes": [
+    "Errada: é justamente o contrário — a responsabilidade objetiva dispensa a prova de culpa.",
+    "Errada: a responsabilidade subjetiva exige, sim, a demonstração do nexo de causalidade entre a conduta e o dano.",
+    "Correta: reproduz a teoria do risco do parágrafo único do art. 927, CC.",
+    "Errada: o dano moral é plenamente indenizável no direito brasileiro (art. 186, CC)."
+   ]
+  },
+  {
+   "materia": "Direito Civil",
+   "nivel": "facil",
+   "enunciado": "Quanto à personalidade civil, é correto afirmar que:",
+   "alternativas": [
+    "A personalidade civil começa apenas com o registro de nascimento em cartório.",
+    "A lei põe a salvo, desde a concepção, os direitos do nascituro, ainda que a personalidade civil comece do nascimento com vida.",
+    "O nascituro não possui qualquer proteção jurídica antes do nascimento.",
+    "A personalidade civil se extingue apenas com a declaração judicial de ausência."
+   ],
+   "correta": 1,
+   "comentario": "O art. 2º do CC adota a teoria natalista, mas resguarda direitos do nascituro desde a concepção.",
+   "explicacoes": [
+    "Errada: a personalidade começa do nascimento com vida, não do registro cartorial (que é só prova desse fato).",
+    "Correta: reproduz exatamente a regra do art. 2º do CC (teoria natalista com proteção ao nascituro).",
+    "Errada: o nascituro tem direitos resguardados desde a concepção, conforme o próprio art. 2º.",
+    "Errada: a personalidade se extingue com a morte (real ou presumida); a ausência é procedimento diverso."
+   ]
+  },
+  {
+   "materia": "Direito Civil",
+   "nivel": "facil",
+   "enunciado": "No que se refere à função social do contrato, é correto afirmar que:",
+   "alternativas": [
+    "Trata-se de princípio sem aplicação prática no direito contratual brasileiro.",
+    "A liberdade contratual deve ser exercida nos limites da função social do contrato, conforme o art. 421 do CC.",
+    "A função social do contrato substitui integralmente o princípio da autonomia da vontade.",
+    "Aplica-se apenas a contratos administrativos."
+   ],
+   "correta": 1,
+   "comentario": "O art. 421 do CC condiciona a liberdade contratual aos limites da função social, sem eliminar a autonomia da vontade.",
+   "explicacoes": [
+    "Errada: é um dos princípios mais aplicados na jurisprudência contratual atual.",
+    "Correta: reproduz literalmente o art. 421 do CC.",
+    "Errada: a função social limita, mas não substitui, a autonomia da vontade.",
+    "Errada: aplica-se a contratos privados em geral, não só administrativos."
+   ]
+  },
+  {
+   "materia": "Direito Penal",
+   "nivel": "medio",
+   "enunciado": "Em relação às excludentes de ilicitude, assinale a alternativa correta:",
+   "alternativas": [
+    "O estado de necessidade pressupõe a existência de agressão injusta, atual ou iminente.",
+    "A legítima defesa exige o uso moderado dos meios necessários para repelir agressão injusta, atual ou iminente, a direito próprio ou alheio.",
+    "O estrito cumprimento de dever legal exclui apenas a culpabilidade do agente.",
+    "O exercício regular de direito não é reconhecido como excludente de ilicitude no Código Penal."
+   ],
+   "correta": 1,
+   "comentario": "A legítima defesa (art. 25, CP) exige agressão injusta atual ou iminente e uso moderado dos meios necessários.",
+   "explicacoes": [
+    "Errada: agressão injusta é elemento da legítima defesa (art. 25); o estado de necessidade (art. 24) fala em perigo atual, não em agressão.",
+    "Correta: reproduz fielmente o art. 25 do CP.",
+    "Errada: o estrito cumprimento de dever legal exclui a ilicitude do fato, não apenas a culpabilidade (art. 23, III).",
+    "Errada: o exercício regular de direito é sim excludente de ilicitude, previsto no art. 23, III, do CP."
+   ]
+  },
+  {
+   "materia": "Direito Penal",
+   "nivel": "facil",
+   "enunciado": "Sobre a distinção entre dolo e culpa no Código Penal, é correto afirmar que:",
+   "alternativas": [
+    "O crime é doloso quando o agente deu causa ao resultado por imprudência.",
+    "O crime é culposo quando o agente quis o resultado ou assumiu o risco de produzi-lo.",
+    "O crime é doloso quando o agente quis o resultado ou assumiu o risco de produzi-lo (dolo eventual).",
+    "Não há distinção legal entre dolo e culpa no ordenamento penal brasileiro."
+   ],
+   "correta": 2,
+   "comentario": "O art. 18, I, do CP define o crime doloso, incluindo a hipótese de dolo eventual.",
+   "explicacoes": [
+    "Errada: essa é a definição de crime culposo (art. 18, II), não doloso.",
+    "Errada: essa é a definição de crime doloso (art. 18, I), não culposo — as definições estão trocadas.",
+    "Correta: reproduz o art. 18, I, do CP, incluindo o dolo eventual.",
+    "Errada: o art. 18 do CP distingue expressamente dolo (inciso I) e culpa (inciso II)."
+   ]
+  },
+  {
+   "materia": "Direito Penal",
+   "nivel": "facil",
+   "enunciado": "Quanto à distinção entre furto e roubo, é correto afirmar que:",
+   "alternativas": [
+    "O roubo se distingue do furto pelo emprego de violência ou grave ameaça à pessoa.",
+    "Furto e roubo são sinônimos no Código Penal.",
+    "O furto exige emprego de violência contra a pessoa.",
+    "O roubo é crime de menor potencial ofensivo em qualquer hipótese."
+   ],
+   "correta": 0,
+   "comentario": "O art. 157 do CP (roubo) exige violência ou grave ameaça, ausente no furto (art. 155).",
+   "explicacoes": [
+    "Correta: é exatamente esse o elemento distintivo entre os arts. 155 (furto) e 157 (roubo) do CP.",
+    "Errada: são tipos penais distintos, com penas e elementos diferentes.",
+    "Errada: é justamente o oposto — o furto (art. 155) não exige violência; se houver, o crime é roubo.",
+    "Errada: o roubo, pela pena mínima de 4 anos, nunca é infração de menor potencial ofensivo."
+   ]
+  },
+  {
+   "materia": "Direito Constitucional",
+   "nivel": "medio",
+   "enunciado": "Sobre o controle de constitucionalidade, é correto afirmar que:",
+   "alternativas": [
+    "O controle difuso pode ser exercido por qualquer juiz ou tribunal, incidentalmente, no julgamento de caso concreto.",
+    "O controle concentrado é exercido exclusivamente por tribunais estaduais.",
+    "A ação direta de inconstitucionalidade é modalidade de controle difuso.",
+    "O controle de constitucionalidade só pode ser exercido pelo Supremo Tribunal Federal."
+   ],
+   "correta": 0,
+   "comentario": "O controle difuso pode ser exercido por qualquer juízo, no caso concreto, diferentemente do concentrado.",
+   "explicacoes": [
+    "Correta: é a própria definição do controle difuso (via de exceção), exercitável por qualquer juízo.",
+    "Errada: o controle concentrado é exercido pelo STF (âmbito federal) e também pelos Tribunais de Justiça (âmbito estadual), não só por estes últimos.",
+    "Errada: a ADI é o principal instrumento do controle concentrado, não do difuso.",
+    "Errada: o controle difuso pode ser exercido por qualquer juiz ou tribunal, não só pelo STF."
+   ]
+  },
+  {
+   "materia": "Direito Constitucional",
+   "nivel": "medio",
+   "enunciado": "É correto afirmar sobre os remédios constitucionais que:",
+   "alternativas": [
+    "O habeas corpus é cabível para proteger o direito de propriedade.",
+    "O mandado de segurança é cabível para proteger direito líquido e certo não amparado por habeas corpus ou habeas data.",
+    "O habeas data destina-se a assegurar a liberdade de locomoção.",
+    "O mandado de injunção não é previsto na Constituição Federal."
+   ],
+   "correta": 1,
+   "comentario": "O mandado de segurança (art. 5º, LXIX, CF) protege direito líquido e certo residual em relação ao HC e ao HD.",
+   "explicacoes": [
+    "Errada: o habeas corpus protege a liberdade de locomoção, não a propriedade.",
+    "Correta: reproduz o art. 5º, LXIX, CF — o MS tem cabimento residual em relação ao HC e ao HD.",
+    "Errada: é o habeas corpus que protege a liberdade de locomoção; o habeas data trata do acesso/retificação de dados pessoais.",
+    "Errada: o mandado de injunção está previsto no art. 5º, LXXI, da CF."
+   ]
+  },
+  {
+   "materia": "Direito Constitucional",
+   "nivel": "facil",
+   "enunciado": "Sobre os fundamentos da República Federativa do Brasil previstos no art. 1º da CF, é correto afirmar que incluem:",
+   "alternativas": [
+    "A soberania, a cidadania e a dignidade da pessoa humana.",
+    "Apenas a soberania e a livre concorrência.",
+    "A erradicação da pobreza, que é fundamento, e não objetivo, da República.",
+    "O pluralismo político não é fundamento constitucional."
+   ],
+   "correta": 0,
+   "comentario": "O art. 1º da CF lista soberania, cidadania, dignidade da pessoa humana, valores sociais do trabalho/livre iniciativa e pluralismo político como fundamentos.",
+   "explicacoes": [
+    "Correta: os três estão entre os cinco fundamentos listados no art. 1º da CF.",
+    "Errada: livre concorrência não é fundamento do art. 1º; a lista é mais ampla que 'soberania e livre concorrência'.",
+    "Errada: a erradicação da pobreza é objetivo fundamental (art. 3º), não fundamento (art. 1º).",
+    "Errada: o pluralismo político é expressamente um dos fundamentos, no art. 1º, V, da CF."
+   ]
+  },
+  {
+   "materia": "Direito Processual Civil",
+   "nivel": "facil",
+   "enunciado": "Quanto aos requisitos da petição inicial previstos no art. 319 do CPC, é correto afirmar que deve conter:",
+   "alternativas": [
+    "Apenas a qualificação das partes e o pedido.",
+    "O juízo a que é dirigida, a qualificação das partes, os fatos e fundamentos jurídicos, o pedido, o valor da causa e as provas pretendidas.",
+    "Exclusivamente o valor da causa e o endereçamento.",
+    "A qualificação das partes e a assinatura do réu."
+   ],
+   "correta": 1,
+   "comentario": "O art. 319 do CPC elenca de forma cumulativa os requisitos essenciais da petição inicial.",
+   "explicacoes": [
+    "Errada: faltam vários requisitos do art. 319, como fatos, fundamentos, valor da causa e provas.",
+    "Correta: reúne, de forma cumulativa, todos os incisos do art. 319 do CPC.",
+    "Errada: reduz drasticamente o rol de requisitos exigidos pelo art. 319.",
+    "Errada: a assinatura do réu não é requisito da petição inicial, que é ato do autor."
+   ]
+  },
+  {
+   "materia": "Direito Processual Civil",
+   "nivel": "facil",
+   "enunciado": "Sobre a tutela de urgência prevista no art. 300 do CPC, é correto afirmar que:",
+   "alternativas": [
+    "Exige apenas a demonstração de perigo de dano, sendo dispensada a probabilidade do direito.",
+    "Exige a presença cumulativa da probabilidade do direito e do perigo de dano ou risco ao resultado útil do processo.",
+    "Somente pode ser concedida após o trânsito em julgado da sentença.",
+    "É incompatível com o sistema processual civil brasileiro."
+   ],
+   "correta": 1,
+   "comentario": "O art. 300 do CPC exige fumus boni iuris e periculum in mora cumulativamente.",
+   "explicacoes": [
+    "Errada: a probabilidade do direito (fumus boni iuris) também é exigida, cumulativamente.",
+    "Correta: reproduz os dois requisitos cumulativos do art. 300 do CPC.",
+    "Errada: a tutela de urgência serve justamente para proteger o direito antes do trânsito em julgado, inclusive liminarmente.",
+    "Errada: é expressamente prevista e amplamente utilizada no CPC/2015."
+   ]
+  },
+  {
+   "materia": "Direito Processual Civil",
+   "nivel": "medio",
+   "enunciado": "Sobre o recurso de apelação, é correto afirmar que:",
+   "alternativas": [
+    "Cabe apelação da sentença, nos termos do art. 1.009 do CPC.",
+    "Apelação é o recurso cabível contra decisões interlocutórias.",
+    "O prazo para apelação é de 5 dias úteis.",
+    "A apelação é sempre julgada pelo mesmo juízo que proferiu a sentença."
+   ],
+   "correta": 0,
+   "comentario": "O art. 1.009 do CPC prevê o cabimento de apelação contra a sentença; decisões interlocutórias desafiam agravo de instrumento.",
+   "explicacoes": [
+    "Correta: reproduz literalmente o art. 1.009 do CPC.",
+    "Errada: contra decisões interlocutórias cabe, em regra, agravo de instrumento, não apelação.",
+    "Errada: o prazo da apelação é de 15 dias úteis, não 5.",
+    "Errada: a apelação é julgada pelo tribunal de segundo grau, não pelo juízo que proferiu a sentença."
+   ]
+  },
+  {
+   "materia": "Direito Processual Penal",
+   "nivel": "dificil",
+   "enunciado": "Sobre a prisão preventiva, é correto afirmar que:",
+   "alternativas": [
+    "Pode ser decretada de ofício pelo juiz, sem requerimento das partes, em qualquer fase do processo.",
+    "Depende de prova da existência do crime e indício suficiente de autoria, além de um dos fundamentos do art. 312 do CPP.",
+    "É incompatível com o princípio da presunção de inocência, sendo, portanto, vedada no ordenamento.",
+    "Somente pode ser decretada após o trânsito em julgado da sentença condenatória."
+   ],
+   "correta": 1,
+   "comentario": "O art. 312 do CPP exige prova da existência do crime, indício de autoria e um fundamento legal.",
+   "explicacoes": [
+    "Errada: desde a Lei 13.964/19 (Pacote Anticrime), a prisão preventiva não pode mais ser decretada de ofício pelo juiz, exigindo requerimento.",
+    "Correta: reproduz os requisitos do art. 312 do CPP.",
+    "Errada: é medida cautelar excepcional expressamente prevista em lei, compatível com a presunção de inocência quando fundamentada.",
+    "Errada: é justamente uma medida cautelar decretada antes do trânsito em julgado, durante a investigação ou o processo."
+   ]
+  },
+  {
+   "materia": "Direito Processual Penal",
+   "nivel": "facil",
+   "enunciado": "Considera-se em flagrante delito, nos termos do art. 302 do CPP, quem:",
+   "alternativas": [
+    "Confessa o crime espontaneamente dias depois do fato.",
+    "Está cometendo a infração penal ou acaba de cometê-la.",
+    "É apontado por terceiros sem qualquer perseguição.",
+    "Apenas é citado como suspeito em inquérito policial."
+   ],
+   "correta": 1,
+   "comentario": "O art. 302, I e II, do CPP prevê o flagrante próprio para quem está cometendo ou acaba de cometer a infração.",
+   "explicacoes": [
+    "Errada: confissão posterior não configura flagrante, que exige contemporaneidade com o fato.",
+    "Correta: reproduz os incisos I e II do art. 302 do CPP (flagrante próprio).",
+    "Errada: falta o elemento da perseguição logo após o fato, exigido pelo inciso III do art. 302.",
+    "Errada: mera indicação como suspeito em inquérito não configura estado de flagrância."
+   ]
+  },
+  {
+   "materia": "Direito do Trabalho",
+   "nivel": "facil",
+   "enunciado": "São elementos caracterizadores da relação de emprego, EXCETO:",
+   "alternativas": [
+    "Pessoalidade.",
+    "Eventualidade.",
+    "Onerosidade.",
+    "Subordinação."
+   ],
+   "correta": 1,
+   "comentario": "A relação de emprego exige não eventualidade — a presença de eventualidade descaracteriza o vínculo.",
+   "explicacoes": [
+    "Não é a exceção: pessoalidade é elemento da relação de emprego (art. 3º, CLT).",
+    "É a exceção correta: a CLT exige não eventualidade (habitualidade); a eventualidade descaracteriza o vínculo empregatício.",
+    "Não é a exceção: onerosidade (contraprestação salarial) é elemento da relação de emprego.",
+    "Não é a exceção: subordinação jurídica é elemento essencial da relação de emprego."
+   ]
+  },
+  {
+   "materia": "Direito do Trabalho",
+   "nivel": "facil",
+   "enunciado": "Sobre a jornada de trabalho prevista na CLT, é correto afirmar que:",
+   "alternativas": [
+    "A duração normal do trabalho não excederá 8 horas diárias, salvo outro limite expressamente fixado.",
+    "Não há limite legal de jornada diária no Brasil.",
+    "A jornada máxima é de 12 horas diárias em qualquer atividade.",
+    "A CLT não disciplina a duração do trabalho."
+   ],
+   "correta": 0,
+   "comentario": "O art. 58 da CLT fixa a jornada normal em 8 horas diárias, ressalvado limite diverso.",
+   "explicacoes": [
+    "Correta: reproduz literalmente o art. 58 da CLT.",
+    "Errada: existe limite legal expresso de 8 horas diárias, salvo exceções previstas em lei ou acordo.",
+    "Errada: 12 horas não é a jornada padrão, aplicando-se apenas a regimes especiais específicos.",
+    "Errada: a CLT disciplina detalhadamente a duração do trabalho, a partir do art. 58."
+   ]
+  },
+  {
+   "materia": "Direito Tributário",
+   "nivel": "medio",
+   "enunciado": "A respeito das imunidades tributárias, é correto afirmar que:",
+   "alternativas": [
+    "Imunidade e isenção são sinônimos no direito tributário.",
+    "A imunidade decorre de norma constitucional que impede a própria instituição do tributo.",
+    "A isenção é prevista exclusivamente na Constituição Federal.",
+    "A imunidade pode ser concedida por decreto do Poder Executivo."
+   ],
+   "correta": 1,
+   "comentario": "A imunidade é limitação constitucional ao poder de tributar; a isenção é dispensa legal do pagamento.",
+   "explicacoes": [
+    "Errada: são institutos distintos — a imunidade é constitucional, a isenção é infralegal.",
+    "Correta: a imunidade é limitação constitucional ao poder de tributar (art. 150, VI, CF).",
+    "Errada: a isenção é veiculada por lei infraconstitucional, não pela Constituição.",
+    "Errada: a imunidade só pode decorrer de norma constitucional, jamais de decreto."
+   ]
+  },
+  {
+   "materia": "Direito Tributário",
+   "nivel": "facil",
+   "enunciado": "Segundo o art. 3º do CTN, tributo é:",
+   "alternativas": [
+    "Prestação pecuniária facultativa, que constitui sanção de ato ilícito.",
+    "Prestação pecuniária compulsória, que não constitui sanção de ato ilícito, instituída em lei e cobrada mediante atividade administrativa vinculada.",
+    "Prestação exclusivamente em espécie, que depende de anuência do contribuinte.",
+    "Multa aplicada em razão de infração tributária."
+   ],
+   "correta": 1,
+   "comentario": "A definição legal de tributo exclui expressamente as sanções por ato ilícito.",
+   "explicacoes": [
+    "Errada: tributo é prestação compulsória (obrigatória), não facultativa, e nunca constitui sanção.",
+    "Correta: reproduz literalmente o art. 3º do CTN.",
+    "Errada: pode ser em moeda ou cujo valor nela se possa exprimir, e independe de anuência do contribuinte.",
+    "Errada: multa é justamente o que o art. 3º exclui do conceito de tributo, por ser sanção."
+   ]
+  },
+  {
+   "materia": "Direito Empresarial",
+   "nivel": "facil",
+   "enunciado": "Sobre a recuperação judicial, é correto afirmar que:",
+   "alternativas": [
+    "Tem por objetivo viabilizar a superação da crise econômico-financeira do devedor, permitindo a manutenção da fonte produtora e dos empregos.",
+    "É cabível apenas para sociedades anônimas de capital aberto.",
+    "Extingue automaticamente todas as dívidas do devedor, independentemente de aprovação do plano.",
+    "Não admite a participação dos credores no processo."
+   ],
+   "correta": 0,
+   "comentario": "A recuperação judicial visa viabilizar a superação da crise, preservando a empresa e sua função social.",
+   "explicacoes": [
+    "Correta: reproduz a finalidade legal da recuperação judicial (Lei 11.101/2005).",
+    "Errada: é cabível a qualquer empresário ou sociedade empresária que preencha os requisitos legais, não só S.A. de capital aberto.",
+    "Errada: as dívidas só são extintas/renegociadas conforme o plano aprovado pelos credores, não automaticamente.",
+    "Errada: os credores participam ativamente, inclusive votando o plano em assembleia geral."
+   ]
+  },
+  {
+   "materia": "Direito Empresarial",
+   "nivel": "facil",
+   "enunciado": "Sobre os títulos de crédito, é correto afirmar que se caracterizam pelos princípios da:",
+   "alternativas": [
+    "Cartularidade, literalidade e autonomia.",
+    "Pessoalidade, eventualidade e onerosidade.",
+    "Legalidade, impessoalidade e publicidade.",
+    "Boa-fé, função social e relatividade."
+   ],
+   "correta": 0,
+   "comentario": "Cartularidade, literalidade e autonomia são os princípios cambiários clássicos dos títulos de crédito.",
+   "explicacoes": [
+    "Correta: são os três princípios cambiários clássicos aplicáveis aos títulos de crédito.",
+    "Errada: esses são elementos da relação de emprego (Direito do Trabalho), não de títulos de crédito.",
+    "Errada: esses são princípios da Administração Pública (art. 37, CF), não de títulos de crédito.",
+    "Errada: esses são princípios do direito contratual civil, não da teoria cambiária."
+   ]
+  },
+  {
+   "materia": "Direito do Consumidor",
+   "nivel": "facil",
+   "enunciado": "Sobre a inversão do ônus da prova no Código de Defesa do Consumidor, é correto afirmar que:",
+   "alternativas": [
+    "É automática em todas as relações de consumo, independentemente de análise judicial.",
+    "Pode ser determinada pelo juiz quando verossímil a alegação ou for o consumidor hipossuficiente.",
+    "Somente se aplica a relações de consumo envolvendo produtos, nunca serviços.",
+    "É vedada pelo ordenamento jurídico brasileiro."
+   ],
+   "correta": 1,
+   "comentario": "O art. 6º, VIII, do CDC prevê a inversão a critério do juiz, quando verossímil a alegação ou hipossuficiente o consumidor.",
+   "explicacoes": [
+    "Errada: depende de análise judicial (a critério do juiz), não é automática.",
+    "Correta: reproduz o art. 6º, VIII, do CDC.",
+    "Errada: aplica-se tanto a produtos quanto a serviços.",
+    "Errada: é expressamente prevista como direito básico do consumidor, não vedada."
+   ]
+  },
+  {
+   "materia": "Direito do Consumidor",
+   "nivel": "facil",
+   "enunciado": "Constitui prática abusiva vedada pelo art. 39 do CDC:",
+   "alternativas": [
+    "A venda casada, condicionando o fornecimento de um produto ao fornecimento de outro.",
+    "A oferta de brindes promocionais aos consumidores.",
+    "A concessão de descontos por pagamento à vista.",
+    "A divulgação de informações claras sobre o produto."
+   ],
+   "correta": 0,
+   "comentario": "A venda casada é expressamente vedada pelo art. 39, I, do CDC.",
+   "explicacoes": [
+    "Correta: reproduz o art. 39, I, do CDC.",
+    "Errada: brindes promocionais, por si só, não são práticas abusivas.",
+    "Errada: descontos por pagamento à vista são lícitos e comuns.",
+    "Errada: informação clara é direito básico do consumidor (art. 6º, III), não prática abusiva."
+   ]
+  },
+  {
+   "materia": "Direito Administrativo",
+   "nivel": "facil",
+   "enunciado": "Sobre os princípios da Administração Pública previstos no art. 37 da CF, é correto afirmar que:",
+   "alternativas": [
+    "A publicidade dos atos administrativos é sempre dispensável.",
+    "O princípio da moralidade exige atuação ética e proba do administrador.",
+    "A eficiência não é princípio constitucional expresso da Administração Pública.",
+    "A impessoalidade permite favorecimento pessoal em atos administrativos."
+   ],
+   "correta": 1,
+   "comentario": "A moralidade administrativa exige atuação ética, honesta e proba (art. 37, caput, CF).",
+   "explicacoes": [
+    "Errada: a publicidade é a regra geral dos atos administrativos, dispensável apenas em hipóteses excepcionais legais.",
+    "Correta: reproduz o conteúdo do princípio da moralidade administrativa.",
+    "Errada: a eficiência é princípio expresso do art. 37, caput, CF, desde a EC 19/98.",
+    "Errada: a impessoalidade veda justamente o favorecimento pessoal na atuação administrativa."
+   ]
+  },
+  {
+   "materia": "Direito Administrativo",
+   "nivel": "medio",
+   "enunciado": "Segundo a Súmula 473 do STF, a Administração Pública pode:",
+   "alternativas": [
+    "Apenas revogar seus atos, nunca anulá-los.",
+    "Anular seus próprios atos ilegais e revogá-los por conveniência e oportunidade, ressalvada a apreciação judicial.",
+    "Anular atos de terceiros sem qualquer limite.",
+    "Delegar seu poder de autotutela ao Poder Judiciário exclusivamente."
+   ],
+   "correta": 1,
+   "comentario": "A Súmula 473 consagra o poder de autotutela: anulação por ilegalidade e revogação por conveniência/oportunidade.",
+   "explicacoes": [
+    "Errada: a Súmula 473 admite também a anulação por ilegalidade, não só a revogação.",
+    "Correta: reproduz fielmente o conteúdo da Súmula 473 do STF.",
+    "Errada: a autotutela recai sobre os próprios atos da Administração, não sobre atos de terceiros.",
+    "Errada: a autotutela é exercida pela própria Administração, e não delegada ao Judiciário."
+   ]
+  },
+  {
+   "materia": "Ética Profissional",
+   "nivel": "facil",
+   "enunciado": "Nos termos do Estatuto da Advocacia (Lei 8.906/94), é correto afirmar que:",
+   "alternativas": [
+    "O advogado é dispensável à administração da justiça.",
+    "O advogado, no seu ministério privado, presta serviço público e exerce função social.",
+    "O sigilo profissional é uma faculdade do advogado, podendo ser dispensado a qualquer momento.",
+    "A captação de causas é conduta permitida pelo Estatuto da Advocacia."
+   ],
+   "correta": 1,
+   "comentario": "O art. 2º, § 1º, do EOAB estabelece a função social da advocacia.",
+   "explicacoes": [
+    "Errada: o art. 2º do EOAB (e o art. 133 da CF) afirmam que o advogado é indispensável à administração da justiça.",
+    "Correta: reproduz literalmente o art. 2º, § 1º, do EOAB.",
+    "Errada: o sigilo profissional é dever do advogado, não mera faculdade dispensável a qualquer momento.",
+    "Errada: a captação de causas é expressamente vedada, constituindo infração disciplinar (art. 34, IV, EOAB)."
+   ]
+  },
+  {
+   "materia": "Ética Profissional",
+   "nivel": "facil",
+   "enunciado": "Constitui infração disciplinar, nos termos do art. 34 do Estatuto da Advocacia:",
+   "alternativas": [
+    "Recusar-se a patrocinar causa que repugne à consciência do advogado.",
+    "Angariar ou captar causas, com ou sem a intervenção de terceiros.",
+    "Manter sigilo sobre fatos de que tenha conhecimento em razão de sua profissão.",
+    "Recusar mandato antes de aceitá-lo."
+   ],
+   "correta": 1,
+   "comentario": "A captação de causas é vedada como infração disciplinar pelo art. 34, IV, do EOAB.",
+   "explicacoes": [
+    "Errada: recusar causa que repugne à consciência é direito assegurado ao advogado, não infração.",
+    "Correta: reproduz o art. 34, IV, do EOAB.",
+    "Errada: manter sigilo é dever ético do advogado, não infração disciplinar.",
+    "Errada: o advogado pode recusar livremente um mandato antes de aceitá-lo; isso não é infração."
+   ]
+  },
+  {
+   "materia": "Ética Profissional",
+   "nivel": "medio",
+   "enunciado": "Sobre os honorários advocatícios, é correto afirmar que:",
+   "alternativas": [
+    "Honorários contratuais e honorários de sucumbência têm a mesma natureza e titular.",
+    "Os honorários de sucumbência pertencem ao advogado, nos termos do Estatuto da Advocacia.",
+    "É vedada qualquer forma de cobrança de honorários pelo advogado.",
+    "Honorários advocatícios não podem ser fixados por arbitramento judicial."
+   ],
+   "correta": 1,
+   "comentario": "O EOAB assegura que os honorários de sucumbência pertencem ao advogado, distintos dos honorários contratuais.",
+   "explicacoes": [
+    "Errada: honorários contratuais (relação advogado-cliente) e de sucumbência (fixados judicialmente) têm naturezas e titularidades distintas.",
+    "Correta: o EOAB assegura ao advogado a titularidade dos honorários de sucumbência.",
+    "Errada: a cobrança de honorários é a regra — é a própria contraprestação pelo trabalho do advogado.",
+    "Errada: o EOAB prevê expressamente a possibilidade de arbitramento judicial dos honorários."
+   ]
+  },
+  {
+   "materia": "Direitos Humanos",
+   "nivel": "medio",
+   "enunciado": "Sobre a incorporação de tratados de direitos humanos ao ordenamento jurídico brasileiro, é correto afirmar que:",
+   "alternativas": [
+    "Todos os tratados de direitos humanos têm automaticamente status de emenda constitucional.",
+    "Tratados de direitos humanos aprovados pelo rito do art. 5º, § 3º, da CF equivalem a emendas constitucionais.",
+    "Tratados internacionais de direitos humanos não podem ser incorporados ao direito interno brasileiro.",
+    "Apenas tratados comerciais podem ser incorporados ao ordenamento brasileiro."
+   ],
+   "correta": 1,
+   "comentario": "O art. 5º, § 3º, CF prevê equivalência a emenda constitucional para tratados aprovados com quórum qualificado.",
+   "explicacoes": [
+    "Errada: só equivalem a emenda constitucional os tratados aprovados pelo rito especial (quórum qualificado, dois turnos) do art. 5º, § 3º.",
+    "Correta: reproduz exatamente a regra do art. 5º, § 3º, da CF.",
+    "Errada: podem sim ser incorporados, seguindo o rito ordinário ou o especial do art. 5º, § 3º.",
+    "Errada: qualquer tratado internacional pode ser incorporado, não apenas os comerciais."
+   ]
+  },
+  {
+   "materia": "Direito da Criança e do Adolescente",
+   "nivel": "facil",
+   "enunciado": "Segundo o Estatuto da Criança e do Adolescente, considera-se adolescente a pessoa:",
+   "alternativas": [
+    "Entre 12 e 18 anos de idade incompletos.",
+    "Até 12 anos de idade incompletos.",
+    "Entre 18 e 21 anos de idade.",
+    "Com idade igual ou superior a 21 anos."
+   ],
+   "correta": 0,
+   "comentario": "O art. 2º do ECA distingue criança (até 12 anos incompletos) de adolescente (entre 12 e 18 anos).",
+   "explicacoes": [
+    "Correta: reproduz literalmente o art. 2º do ECA.",
+    "Errada: essa faixa corresponde à definição legal de criança, não de adolescente.",
+    "Errada: essa faixa não corresponde à definição legal de adolescente no ECA.",
+    "Errada: o ECA não se aplica a essa faixa etária como adolescente."
+   ]
+  },
+  {
+   "materia": "Direito da Criança e do Adolescente",
+   "nivel": "facil",
+   "enunciado": "O ato infracional, segundo o ECA, é definido como:",
+   "alternativas": [
+    "Qualquer comportamento considerado inadequado pelos pais.",
+    "A conduta descrita como crime ou contravenção penal, praticada por criança ou adolescente.",
+    "Apenas condutas praticadas por maiores de 18 anos.",
+    "Infração exclusivamente de natureza administrativa."
+   ],
+   "correta": 1,
+   "comentario": "O art. 103 do ECA define ato infracional, sujeitando o adolescente a medidas socioeducativas.",
+   "explicacoes": [
+    "Errada: não se trata de um critério subjetivo dos pais, mas de definição legal objetiva.",
+    "Correta: reproduz literalmente o art. 103 do ECA.",
+    "Errada: ato infracional é conduta praticada por criança ou adolescente, ou seja, menor de 18 anos.",
+    "Errada: o ato infracional corresponde a conduta análoga a crime ou contravenção penal, não a infração administrativa."
+   ]
+  },
+  {
+   "materia": "Direito Previdenciário",
+   "nivel": "facil",
+   "enunciado": "O Regime Geral de Previdência Social (RGPS) é destinado, em regra, a:",
+   "alternativas": [
+    "Exclusivamente servidores públicos federais.",
+    "Trabalhadores da iniciativa privada e demais segurados obrigatórios e facultativos não vinculados a regime próprio.",
+    "Apenas membros do Poder Judiciário.",
+    "Apenas profissionais liberais autônomos."
+   ],
+   "correta": 1,
+   "comentario": "O RGPS abrange trabalhadores da iniciativa privada e segurados não vinculados a regime próprio.",
+   "explicacoes": [
+    "Errada: servidores públicos federais estatutários têm, em regra, Regime Próprio de Previdência (RPPS), não o RGPS.",
+    "Correta: descreve corretamente a abrangência do RGPS.",
+    "Errada: membros do Judiciário possuem regime próprio de previdência, não o RGPS.",
+    "Errada: o RGPS abrange também empregados e outros segurados, não só autônomos."
+   ]
+  },
+  {
+   "materia": "Direito Ambiental",
+   "nivel": "facil",
+   "enunciado": "Sobre a responsabilidade ambiental, é correto afirmar que:",
+   "alternativas": [
+    "É exclusivamente penal, não havendo responsabilidade civil ou administrativa.",
+    "É tríplice: civil (objetiva), administrativa e penal, podendo incidir cumulativamente sobre o mesmo fato.",
+    "Depende sempre da comprovação de culpa do agente poluidor.",
+    "Não se aplica a pessoas jurídicas."
+   ],
+   "correta": 1,
+   "comentario": "A responsabilidade ambiental é tríplice e pode incidir cumulativamente nas três esferas.",
+   "explicacoes": [
+    "Errada: além da penal, há também responsabilidade civil e administrativa.",
+    "Correta: descreve corretamente a tríplice responsabilidade ambiental cumulativa.",
+    "Errada: a responsabilidade civil ambiental é objetiva, dispensando a prova de culpa.",
+    "Errada: a responsabilidade ambiental aplica-se plenamente a pessoas jurídicas."
+   ]
+  },
+  {
+   "materia": "Direito Internacional",
+   "nivel": "facil",
+   "enunciado": "Sobre o Direito Internacional Público, é correto afirmar que:",
+   "alternativas": [
+    "Regula exclusivamente relações entre particulares de países distintos.",
+    "Trata das relações entre Estados e organismos internacionais.",
+    "Não admite a celebração de tratados multilaterais.",
+    "É inaplicável no ordenamento jurídico brasileiro."
+   ],
+   "correta": 1,
+   "comentario": "O Direito Internacional Público disciplina as relações entre Estados e organismos internacionais.",
+   "explicacoes": [
+    "Errada: relações entre particulares de países distintos são objeto do Direito Internacional Privado, não do Público.",
+    "Correta: descreve corretamente o objeto do Direito Internacional Público.",
+    "Errada: os tratados multilaterais são amplamente celebrados e reconhecidos no DIP.",
+    "Errada: o DIP é aplicável no Brasil, inclusive por expressa previsão constitucional (art. 4º, CF)."
+   ]
+  },
+  {
+   "materia": "Direito Civil",
+   "nivel": "dificil",
+   "enunciado": "João, credor de Pedro, descobre que este doou um imóvel a seu irmão para evitar a penhora, já se encontrando insolvente. Sobre a ação cabível, é correto afirmar que:",
+   "alternativas": [
+    "Cabe ação de nulidade absoluta, pois o negócio é nulo de pleno direito.",
+    "Cabe ação pauliana (revocatória), para anular o negócio em relação ao credor prejudicado, exigindo-se o consilium fraudis apenas quando o ato for oneroso.",
+    "Cabe ação pauliana, sendo dispensada a prova de fraude quando o ato for gratuito, bastando o eventus damni.",
+    "O credor não possui qualquer remédio jurídico, pois o devedor pode dispor livremente de seus bens."
+   ],
+   "correta": 2,
+   "comentario": "Na fraude contra credores por ato gratuito (doação), basta a prova do dano (eventus damni) e da insolvência, dispensando-se a prova da má-fé do adquirente, diferentemente dos atos onerosos.",
+   "explicacoes": [
+    "Errada: fraude contra credores gera anulabilidade, não nulidade absoluta.",
+    "Errada: inverte a regra — nos atos onerosos é que se exige o consilium fraudis (má-fé); nos gratuitos, basta o dano.",
+    "Correta: nos atos gratuitos, o CC dispensa a prova de má-fé, exigindo apenas o eventus damni e a insolvência.",
+    "Errada: o credor tem sim remédio: a ação pauliana (arts. 158-165, CC)."
+   ]
+  },
+  {
+   "materia": "Direito Penal",
+   "nivel": "dificil",
+   "enunciado": "Tício, com intenção de matar Caio, atira contra ele, mas erra o alvo e atinge Mévio, que estava ao lado, matando-o. Sobre a responsabilidade penal de Tício, é correto afirmar que:",
+   "alternativas": [
+    "Responde por homicídio culposo contra Mévio, já que não tinha intenção de matá-lo.",
+    "Responde por homicídio doloso contra Mévio, aplicando-se a regra do erro na execução (aberratio ictus), considerando-se as qualidades da vítima pretendida.",
+    "Responde por tentativa de homicídio contra Caio e homicídio culposo contra Mévio, em concurso formal.",
+    "Não responde por nenhum crime consumado, apenas por tentativa contra Caio."
+   ],
+   "correta": 1,
+   "comentario": "No erro na execução (art. 73, CP), o agente responde como se tivesse atingido a vítima pretendida, considerando-se as condições e qualidades desta — trata-se de dolo direto transferido, não de culpa.",
+   "explicacoes": [
+    "Errada: não se trata de culpa; o art. 73 do CP determina que se considere como se o crime doloso tivesse atingido a vítima virtual.",
+    "Correta: reproduz a regra do erro na execução (aberratio ictus) do art. 73 do CP.",
+    "Errada: não há concurso formal entre tentativa e crime culposo nesse instituto específico.",
+    "Errada: há sim crime consumado (homicídio doloso), por força da regra do art. 73."
+   ]
+  },
+  {
+   "materia": "Direito Constitucional",
+   "nivel": "dificil",
+   "enunciado": "Sobre a modulação de efeitos em sede de controle de constitucionalidade, é correto afirmar que:",
+   "alternativas": [
+    "É vedada em qualquer hipótese pelo ordenamento jurídico brasileiro.",
+    "O STF pode, por razões de segurança jurídica ou excepcional interesse social, restringir os efeitos da declaração de inconstitucionalidade, por maioria de dois terços de seus membros.",
+    "A modulação de efeitos exige aprovação do Congresso Nacional.",
+    "Aplica-se apenas ao controle difuso, nunca ao concentrado."
+   ],
+   "correta": 1,
+   "comentario": "O art. 27 da Lei 9.868/99 autoriza o STF a modular os efeitos da decisão, por maioria qualificada de 2/3, tendo em vista razões de segurança jurídica ou excepcional interesse social.",
+   "explicacoes": [
+    "Errada: a modulação é expressamente autorizada por lei, em hipóteses específicas.",
+    "Correta: reproduz os requisitos do art. 27 da Lei 9.868/99.",
+    "Errada: a modulação é decisão do próprio STF, não depende de aprovação do Congresso.",
+    "Errada: a modulação pode ser aplicada tanto no controle concentrado quanto, por construção jurisprudencial, no difuso."
+   ]
+  },
+  {
+   "materia": "Direito Processual Civil",
+   "nivel": "dificil",
+   "enunciado": "Sobre a estabilização da tutela antecipada antecedente prevista no art. 304 do CPC, é correto afirmar que:",
+   "alternativas": [
+    "Ocorre quando concedida a tutela antecipada em caráter antecedente e não há interposição do recurso cabível, com posterior extinção do processo.",
+    "Ocorre em qualquer modalidade de tutela provisória, inclusive cautelar.",
+    "Torna a decisão imutável pela coisa julgada material.",
+    "Depende de manifestação expressa do réu concordando com a estabilização."
+   ],
+   "correta": 0,
+   "comentario": "O art. 304 do CPC estabiliza a tutela antecipada antecedente quando não há recurso do réu, extinguindo-se o processo, sem, contudo, formar coisa julgada material.",
+   "explicacoes": [
+    "Correta: reproduz o mecanismo do art. 304 do CPC.",
+    "Errada: a estabilização é exclusiva da tutela antecipada antecedente, não da cautelar.",
+    "Errada: a decisão estabilizada não faz coisa julgada material, podendo ser revista em ação própria no prazo de 2 anos (art. 304, § 2º).",
+    "Errada: a estabilização decorre da simples ausência de recurso, não de manifestação expressa de concordância."
+   ]
+  },
+  {
+   "materia": "Direito Processual Penal",
+   "nivel": "dificil",
+   "enunciado": "Sobre a colaboração premiada prevista na Lei 12.850/2013, é correto afirmar que:",
+   "alternativas": [
+    "É meio de prova que dispensa corroboração por outros elementos de prova para fundamentar condenação.",
+    "É negócio jurídico processual personalíssimo, e as declarações do colaborador, por si sós, não podem fundamentar condenação, exigindo-se corroboração por outras provas.",
+    "Pode ser celebrada exclusivamente pelo Ministério Público, sendo vedada a participação do delegado de polícia.",
+    "Uma vez homologada pelo juiz, este fica vinculado ao conteúdo do acordo quanto à existência do crime."
+   ],
+   "correta": 1,
+   "comentario": "O art. 4º, § 16, da Lei 12.850/13 veda condenação baseada exclusivamente nas declarações do colaborador, exigindo corroboração por outros elementos de prova idôneos.",
+   "explicacoes": [
+    "Errada: é justamente o oposto — a lei exige corroboração por outras provas.",
+    "Correta: reproduz a vedação do art. 4º, § 16, da Lei 12.850/13.",
+    "Errada: o delegado de polícia também pode celebrar acordo de colaboração premiada, conforme a lei.",
+    "Errada: a homologação apenas verifica a regularidade, legalidade e voluntariedade do acordo, sem vincular o juiz quanto ao mérito."
+   ]
+  },
+  {
+   "materia": "Direito do Trabalho",
+   "nivel": "dificil",
+   "enunciado": "Sobre a sucessão trabalhista, é correto afirmar que:",
+   "alternativas": [
+    "O sucessor nunca responde pelos débitos trabalhistas anteriores à sucessão, que permanecem apenas com o sucedido.",
+    "Havendo mudança na propriedade ou na estrutura jurídica da empresa, os contratos de trabalho não são afetados, respondendo o sucessor pelas obrigações trabalhistas, ainda que anteriores à sucessão.",
+    "A sucessão trabalhista só se configura quando há transferência formal e registrada do estabelecimento.",
+    "Os empregados podem se opor à sucessão e exigir a manutenção do empregador original."
+   ],
+   "correta": 1,
+   "comentario": "Os arts. 10 e 448 da CLT consagram o princípio da despersonalização do empregador e da intangibilidade dos contratos de trabalho na sucessão.",
+   "explicacoes": [
+    "Errada: é justamente o contrário — o sucessor responde pelas obrigações trabalhistas, mesmo as anteriores.",
+    "Correta: reproduz o princípio da continuidade da relação de emprego nos arts. 10 e 448 da CLT.",
+    "Errada: a sucessão trabalhista pode se configurar mesmo sem formalização registral, bastando a mudança na exploração da atividade.",
+    "Errada: os empregados não têm poder de veto sobre a sucessão, que ocorre independentemente de sua anuência."
+   ]
+  },
+  {
+   "materia": "Direito Tributário",
+   "nivel": "dificil",
+   "enunciado": "Sobre a responsabilidade tributária por sucessão empresarial (art. 133, CTN), é correto afirmar que quem adquire fundo de comércio e continua a exploração da atividade responde:",
+   "alternativas": [
+    "Sempre de forma subsidiária, independentemente de o alienante ter cessado a exploração da atividade.",
+    "Integralmente, se o alienante cessar a exploração do comércio e não iniciar nova atividade no mesmo ou em outro ramo em 6 meses; subsidiariamente, se o alienante prosseguir na exploração ou iniciar nova atividade nesse prazo.",
+    "Nunca responde, pois a responsabilidade é exclusiva do alienante.",
+    "Apenas pelos tributos vencidos após a aquisição."
+   ],
+   "correta": 1,
+   "comentario": "O art. 133 do CTN distingue responsabilidade integral (quando o alienante cessa a atividade) de subsidiária (quando o alienante prossegue ou reinicia atividade em 6 meses).",
+   "explicacoes": [
+    "Errada: a responsabilidade pode ser integral, a depender da conduta do alienante após a alienação.",
+    "Correta: reproduz os incisos I e II do art. 133 do CTN.",
+    "Errada: o adquirente do fundo de comércio responde sim, nos termos do art. 133 do CTN.",
+    "Errada: a responsabilidade abrange os tributos devidos até a data do ato relativos ao fundo ou estabelecimento adquirido, não apenas os posteriores."
+   ]
+  },
+  {
+   "materia": "Direito Empresarial",
+   "nivel": "dificil",
+   "enunciado": "Sobre a desconsideração da personalidade jurídica prevista no art. 50 do Código Civil, é correto afirmar que:",
+   "alternativas": [
+    "Basta a mera inadimplência da sociedade para autorizar a desconsideração.",
+    "Exige a demonstração de abuso da personalidade jurídica, caracterizado por desvio de finalidade ou confusão patrimonial.",
+    "Aplica-se automaticamente a todos os sócios, independentemente de participação no ato abusivo.",
+    "É instituto exclusivo do direito do consumidor, não se aplicando ao direito civil comum."
+   ],
+   "correta": 1,
+   "comentario": "O art. 50 do CC, após a reforma da Lei 13.874/2019, exige desvio de finalidade ou confusão patrimonial para autorizar a desconsideração.",
+   "explicacoes": [
+    "Errada: a mera inadimplência não autoriza a desconsideração, sendo necessário abuso da personalidade jurídica.",
+    "Correta: reproduz os requisitos do art. 50 do CC (desvio de finalidade ou confusão patrimonial).",
+    "Errada: a desconsideração deve atingir apenas os bens dos administradores ou sócios beneficiados direta ou indiretamente pelo abuso.",
+    "Errada: a desconsideração está prevista no Código Civil (art. 50) e também no CDC (art. 28), entre outras leis, não sendo exclusiva de nenhum ramo."
+   ]
+  },
+  {
+   "materia": "Direito do Consumidor",
+   "nivel": "dificil",
+   "enunciado": "Sobre a responsabilidade pelo fato do produto no CDC, é correto afirmar que o comerciante responde:",
+   "alternativas": [
+    "Sempre de forma objetiva e direta, em igualdade de condições com o fabricante.",
+    "Subsidiariamente, apenas nas hipóteses do art. 13 do CDC (quando o fabricante não puder ser identificado, o produto for fornecido sem identificação clara do fabricante, ou não conservar adequadamente produtos perecíveis).",
+    "Nunca responde, pois a responsabilidade é exclusiva do fabricante.",
+    "Apenas quando comprovada sua culpa exclusiva."
+   ],
+   "correta": 1,
+   "comentario": "O art. 13 do CDC estabelece a responsabilidade subsidiária do comerciante nas hipóteses taxativas ali previstas.",
+   "explicacoes": [
+    "Errada: a responsabilidade primária pelo fato do produto é do fabricante/produtor (art. 12); o comerciante responde subsidiariamente, nas hipóteses do art. 13.",
+    "Correta: reproduz as três hipóteses do art. 13 do CDC.",
+    "Errada: o comerciante pode sim responder, nas hipóteses legais específicas.",
+    "Errada: a responsabilidade do comerciante nessas hipóteses é objetiva, não depende de culpa."
+   ]
+  },
+  {
+   "materia": "Direito Administrativo",
+   "nivel": "dificil",
+   "enunciado": "Sobre a teoria do fato consumado aplicada ao direito administrativo, é correto afirmar que:",
+   "alternativas": [
+    "É pacificamente aplicada pelo STF em qualquer hipótese de situação prolongada no tempo.",
+    "O STJ e o STF, em regra, não admitem a aplicação da teoria do fato consumado para regularizar situações originadas de flagrante ilegalidade ou descumprimento de decisão judicial precária.",
+    "Aplica-se apenas a concursos públicos, nunca a outras searas administrativas.",
+    "Depende exclusivamente do decurso de prazo superior a 10 anos."
+   ],
+   "correta": 1,
+   "comentario": "A jurisprudência dos tribunais superiores é restritiva quanto à teoria do fato consumado, especialmente quando a situação decorre de decisão judicial precária posteriormente revista.",
+   "explicacoes": [
+    "Errada: a aplicação não é pacífica nem automática; a jurisprudência é bastante restritiva.",
+    "Correta: reflete a posição consolidada do STJ e do STF sobre o tema.",
+    "Errada: a discussão sobre fato consumado surge em diversas searas administrativas, não só concursos.",
+    "Errada: não há um prazo fixo de 10 anos como critério legal para a teoria do fato consumado."
+   ]
+  },
+  {
+   "materia": "Ética Profissional",
+   "nivel": "dificil",
+   "enunciado": "Sobre a prescrição da pretensão punitiva disciplinar prevista no Estatuto da Advocacia, é correto afirmar que:",
+   "alternativas": [
+    "A pretensão à punibilidade das infrações disciplinares prescreve em cinco anos, contados da data da constatação oficial do fato.",
+    "A pretensão à punibilidade prescreve em três anos, contados exclusivamente da data do fato.",
+    "Não há prazo prescricional para infrações disciplinares praticadas por advogados.",
+    "O prazo prescricional é de dois anos, contados da instauração do processo disciplinar."
+   ],
+   "correta": 0,
+   "comentario": "O art. 43 do EOAB prevê o prazo de cinco anos, contado da constatação oficial do fato, para a prescrição da pretensão punitiva disciplinar.",
+   "explicacoes": [
+    "Correta: reproduz o art. 43 do EOAB.",
+    "Errada: o prazo é de cinco anos, não três, e conta-se da constatação oficial, não apenas da data do fato.",
+    "Errada: há sim prazo prescricional expressamente previsto no EOAB.",
+    "Errada: o prazo de cinco anos conta-se da constatação oficial do fato, não da instauração do processo."
+   ]
+  },
+  {
+   "materia": "Direitos Humanos",
+   "nivel": "dificil",
+   "enunciado": "Sobre o controle de convencionalidade no direito brasileiro, é correto afirmar que:",
+   "alternativas": [
+    "Consiste na análise da compatibilidade das normas internas com os tratados internacionais de direitos humanos ratificados pelo Brasil, podendo ser exercido de forma difusa por qualquer juiz.",
+    "É instituto exclusivo da Corte Interamericana de Direitos Humanos, não podendo ser exercido internamente.",
+    "Aplica-se apenas aos tratados de direitos humanos aprovados com status de emenda constitucional.",
+    "É sinônimo de controle de constitucionalidade, sem distinção conceitual."
+   ],
+   "correta": 0,
+   "comentario": "O controle de convencionalidade é a verificação da compatibilidade das normas internas com tratados de direitos humanos, podendo ser difuso (qualquer juiz) ou concentrado, distinto do controle de constitucionalidade.",
+   "explicacoes": [
+    "Correta: descreve corretamente o conceito e a possibilidade de exercício difuso do controle de convencionalidade.",
+    "Errada: pode ser exercido internamente por juízes e tribunais nacionais, não é exclusivo da Corte Interamericana.",
+    "Errada: aplica-se a tratados de direitos humanos em geral, tenham ou não status de emenda constitucional (variando o parâmetro e a intensidade do controle).",
+    "Errada: são institutos distintos — o controle de constitucionalidade usa a Constituição como parâmetro; o de convencionalidade usa os tratados de direitos humanos."
+   ]
+  },
+  {
+   "materia": "Direito da Criança e do Adolescente",
+   "nivel": "dificil",
+   "enunciado": "Sobre a internação como medida socioeducativa, é correto afirmar que:",
+   "alternativas": [
+    "Pode ser aplicada a qualquer ato infracional, independentemente de sua gravidade.",
+    "Constitui medida privativa de liberdade sujeita aos princípios de brevidade, excepcionalidade e respeito à condição peculiar de pessoa em desenvolvimento, com prazo máximo de três anos.",
+    "Não possui prazo máximo de duração, podendo se estender enquanto durar a menoridade.",
+    "É aplicável a partir dos 14 anos de idade, apenas."
+   ],
+   "correta": 1,
+   "comentario": "O art. 121 do ECA consagra os princípios da brevidade, excepcionalidade e respeito à condição peculiar de pessoa em desenvolvimento, com prazo máximo de internação de três anos.",
+   "explicacoes": [
+    "Errada: a internação só é cabível nas hipóteses taxativas do art. 122 do ECA, não para qualquer ato infracional.",
+    "Correta: reproduz os princípios e o prazo máximo do art. 121 do ECA.",
+    "Errada: há sim prazo máximo de três anos, expressamente previsto em lei.",
+    "Errada: a internação pode ser aplicada a adolescentes desde os 12 anos, não apenas a partir dos 14."
+   ]
+  },
+  {
+   "materia": "Direito Previdenciário",
+   "nivel": "dificil",
+   "enunciado": "Sobre a desaposentação no âmbito do RGPS, segundo entendimento consolidado do STF, é correto afirmar que:",
+   "alternativas": [
+    "É expressamente autorizada por lei específica, podendo o segurado recalcular livremente seu benefício.",
+    "O STF considerou inconstitucional a desaposentação, por ausência de previsão legal, vedando a renúncia ao benefício para fins de obtenção de nova aposentadoria mais vantajosa com reaproveitamento do tempo de contribuição posterior.",
+    "É cabível independentemente de previsão legal, por força do princípio da isonomia.",
+    "Aplica-se automaticamente a todos os segurados que continuaram trabalhando após a aposentadoria."
+   ],
+   "correta": 1,
+   "comentario": "O STF (Tema 503 da repercussão geral) considerou inviável a desaposentação sem lei específica que a autorize, dada a ausência de previsão legal no RGPS.",
+   "explicacoes": [
+    "Errada: não há lei específica autorizando a desaposentação no RGPS.",
+    "Correta: reflete a tese fixada pelo STF no Tema 503, exigindo lei específica para a desaposentação.",
+    "Errada: a ausência de previsão legal foi justamente o fundamento usado pelo STF para negar o instituto.",
+    "Errada: não há aplicação automática, pois o instituto não foi reconhecido sem base legal."
+   ]
+  },
+  {
+   "materia": "Direito Ambiental",
+   "nivel": "dificil",
+   "enunciado": "Sobre a responsabilidade civil ambiental e a teoria do risco integral, é correto afirmar que:",
+   "alternativas": [
+    "Admite-se a excludente de caso fortuito ou força maior para afastar a responsabilidade do poluidor.",
+    "A teoria do risco integral, aplicada ao dano ambiental, não admite excludentes de responsabilidade, respondendo o poluidor mesmo diante de caso fortuito, força maior ou fato de terceiro.",
+    "A responsabilidade ambiental pode ser afastada pela comprovação de que o dano decorreu de fato exclusivo de terceiro.",
+    "Exige a comprovação de culpa do poluidor para a configuração do dever de indenizar."
+   ],
+   "correta": 1,
+   "comentario": "A jurisprudência do STJ consolidou a aplicação da teoria do risco integral ao dano ambiental, não admitindo excludentes de responsabilidade.",
+   "explicacoes": [
+    "Errada: a teoria do risco integral, adotada para o dano ambiental, não admite essa excludente.",
+    "Correta: reflete o entendimento consolidado do STJ sobre a responsabilidade objetiva agravada (risco integral) em matéria ambiental.",
+    "Errada: o fato de terceiro também não exclui a responsabilidade, sob a teoria do risco integral.",
+    "Errada: a responsabilidade ambiental é objetiva, dispensando a prova de culpa."
+   ]
+  },
+  {
+   "materia": "Direito Internacional",
+   "nivel": "dificil",
+   "enunciado": "Sobre a imunidade de jurisdição dos Estados estrangeiros perante a Justiça brasileira, é correto afirmar que:",
+   "alternativas": [
+    "É absoluta em qualquer hipótese, inclusive em causas trabalhistas e de natureza civil comum.",
+    "É relativa, não se aplicando a atos de gestão (iure gestionis), como contratos de natureza trabalhista ou comercial, mas preservada para atos de império (iure imperii).",
+    "Não existe mais no direito internacional contemporâneo.",
+    "Aplica-se apenas às organizações internacionais, não aos Estados estrangeiros."
+   ],
+   "correta": 1,
+   "comentario": "A jurisprudência brasileira adota a teoria da imunidade relativa, distinguindo atos de império (imunes) de atos de gestão (não imunes à jurisdição nacional).",
+   "explicacoes": [
+    "Errada: a jurisprudência brasileira não reconhece imunidade absoluta para atos de gestão, como relações trabalhistas.",
+    "Correta: reflete a teoria da imunidade relativa de jurisdição, consolidada pelo STF.",
+    "Errada: a imunidade de jurisdição ainda existe, apenas de forma relativizada.",
+    "Errada: a imunidade de jurisdição (relativa) aplica-se também aos Estados estrangeiros, não só a organismos internacionais."
+   ]
+  },
+  {
+   "materia": "Direito Civil",
+   "nivel": "medio",
+   "enunciado": "Sobre os vícios redibitórios no Código Civil, é correto afirmar que:",
+   "alternativas": [
+    "São defeitos ocultos que tornam a coisa imprópria ao uso a que se destina ou lhe diminuem o valor, cabendo ao adquirente a ação redibitória ou a ação quanti minoris.",
+    "Exigem a comprovação de dolo do alienante para serem reconhecidos.",
+    "Aplicam-se exclusivamente aos contratos de compra e venda de imóveis.",
+    "Não admitem redução do preço, apenas a rescisão do contrato."
+   ],
+   "correta": 0,
+   "comentario": "O art. 441 do CC prevê os vícios redibitórios como defeitos ocultos, facultando ao adquirente optar pela ação redibitória (rescisão) ou pela ação quanti minoris (abatimento do preço).",
+   "explicacoes": [
+    "Correta: reproduz o conceito do art. 441 do CC e as duas ações cabíveis (edilícias).",
+    "Errada: os vícios redibitórios independem de dolo, bastando o defeito oculto que diminua o valor ou a utilidade da coisa.",
+    "Errada: aplicam-se a contratos comutativos em geral, não só à compra e venda de imóveis.",
+    "Errada: o adquirente pode optar pelo abatimento do preço (ação quanti minoris), e não apenas pela rescisão."
+   ]
+  },
+  {
+   "materia": "Direito Civil",
+   "nivel": "medio",
+   "enunciado": "Sobre a cláusula penal no Código Civil, é correto afirmar que:",
+   "alternativas": [
+    "O valor da cominação imposta na cláusula penal pode exceder livremente o da obrigação principal, sem qualquer limite legal.",
+    "O valor da cominação imposta na cláusula penal não pode exceder o da obrigação principal, podendo o juiz reduzi-la equitativamente se a obrigação principal for cumprida em parte.",
+    "A cláusula penal substitui integralmente as perdas e danos, sendo sempre cumulável com estes sem qualquer limite.",
+    "É vedada em contratos civis, aplicando-se apenas a contratos empresariais."
+   ],
+   "correta": 1,
+   "comentario": "O art. 412 do CC limita o valor da cláusula penal ao da obrigação principal, e o art. 413 autoriza a redução equitativa pelo juiz em caso de cumprimento parcial.",
+   "explicacoes": [
+    "Errada: há limite legal expresso — a cláusula penal não pode exceder o valor da obrigação principal (art. 412, CC).",
+    "Correta: reproduz os arts. 412 e 413 do CC.",
+    "Errada: em regra, a cláusula penal compensatória substitui as perdas e danos, não se cumulando livremente com elas.",
+    "Errada: a cláusula penal é instituto de direito civil comum, aplicável a qualquer tipo de contrato."
+   ]
+  },
+  {
+   "materia": "Direito Penal",
+   "nivel": "medio",
+   "enunciado": "Sobre o concurso de pessoas previsto no art. 29 do Código Penal, é correto afirmar que:",
+   "alternativas": [
+    "Adota-se a teoria pluralista, segundo a qual cada partícipe responde por crime autônomo e distinto.",
+    "Adota-se, em regra, a teoria monista (unitária), segundo a qual todos os que concorrem para o crime respondem pelo mesmo delito, na medida de sua culpabilidade.",
+    "A participação de menor importância exclui totalmente a responsabilidade penal do partícipe.",
+    "O concurso de pessoas exige necessariamente acordo prévio formalizado entre os agentes."
+   ],
+   "correta": 1,
+   "comentario": "O art. 29, caput, do CP adota a teoria monista, respondendo todos pelo mesmo crime na medida de sua culpabilidade, com exceções pontuais (ex: participação de menor importância, cooperação dolosamente distinta).",
+   "explicacoes": [
+    "Errada: a regra geral do art. 29 é a teoria monista (unitária), não a pluralista.",
+    "Correta: reproduz a regra geral do art. 29, caput, do CP.",
+    "Errada: a participação de menor importância (art. 29, § 1º) permite apenas a redução da pena, não a exclusão total de responsabilidade.",
+    "Errada: o concurso de pessoas pode se configurar por liame subjetivo, sem necessidade de acordo formalizado previamente."
+   ]
+  },
+  {
+   "materia": "Direito Constitucional",
+   "nivel": "medio",
+   "enunciado": "Sobre as cláusulas pétreas previstas no art. 60, § 4º, da CF, é correto afirmar que:",
+   "alternativas": [
+    "Impedem qualquer alteração, ainda que para ampliar o alcance dos direitos e garantias individuais protegidos.",
+    "Vedam apenas propostas de emenda tendentes a abolir os direitos e garantias protegidos, sendo admitidas emendas que os ampliem ou aperfeiçoem.",
+    "Podem ser abolidas mediante referendo popular.",
+    "Aplicam-se apenas à forma federativa de Estado, não aos demais incisos do art. 60, § 4º."
+   ],
+   "correta": 1,
+   "comentario": "As cláusulas pétreas vedam emendas tendentes a abolir os bens protegidos, não impedindo emendas que os ampliem ou aperfeiçoem.",
+   "explicacoes": [
+    "Errada: o que se veda é a tendência a abolir, não qualquer alteração — emendas ampliativas são admitidas.",
+    "Correta: reflete a interpretação consolidada sobre o alcance das cláusulas pétreas.",
+    "Errada: cláusulas pétreas não podem ser abolidas nem por referendo, dada sua proteção reforçada.",
+    "Errada: o art. 60, § 4º, prevê quatro incisos de cláusulas pétreas, não apenas a forma federativa."
+   ]
+  },
+  {
+   "materia": "Direito Processual Civil",
+   "nivel": "medio",
+   "enunciado": "Sobre o incidente de desconsideração da personalidade jurídica no CPC, é correto afirmar que:",
+   "alternativas": [
+    "Pode ser instaurado de ofício pelo juiz, independentemente de requerimento da parte ou do Ministério Público.",
+    "Depende de requerimento da parte ou do Ministério Público, suspendendo o processo até sua resolução, salvo na hipótese de desconsideração requerida na petição inicial.",
+    "Dispensa o contraditório do sócio ou da pessoa jurídica atingida.",
+    "Não é cabível no processo de execução, apenas no processo de conhecimento."
+   ],
+   "correta": 1,
+   "comentario": "O art. 133 do CPC exige requerimento da parte ou do MP, suspendendo o processo (art. 134, § 3º), salvo quando postulada já na petição inicial.",
+   "explicacoes": [
+    "Errada: o CPC exige requerimento da parte ou do MP; não pode ser instaurado de ofício pelo juiz.",
+    "Correta: reproduz os arts. 133 e 134 do CPC sobre o incidente de desconsideração.",
+    "Errada: o contraditório do sócio/pessoa jurídica é garantido, com direito de manifestação e produção de provas.",
+    "Errada: o incidente é cabível em todas as fases do processo, inclusive na execução."
+   ]
+  },
+  {
+   "materia": "Direito Processual Penal",
+   "nivel": "medio",
+   "enunciado": "Sobre o princípio da identidade física do juiz no processo penal, é correto afirmar que:",
+   "alternativas": [
+    "O juiz que presidiu a instrução fica, em regra, vinculado ao julgamento do processo, salvo exceções legais como convocação, licença, promoção ou outro motivo que impeça de sentenciar.",
+    "É princípio absoluto, sem qualquer exceção no processo penal brasileiro.",
+    "Aplica-se apenas ao processo civil, não ao processo penal.",
+    "Impede qualquer alteração na condução do processo após o início da instrução, mesmo em caso de afastamento do magistrado."
+   ],
+   "correta": 0,
+   "comentario": "O art. 399, § 2º, do CPP consagra o princípio da identidade física do juiz, com exceções expressamente previstas em lei.",
+   "explicacoes": [
+    "Correta: reproduz a regra do art. 399, § 2º, do CPP, com as exceções legais.",
+    "Errada: há exceções expressamente previstas em lei, não é princípio absoluto.",
+    "Errada: o princípio está previsto no CPP (processo penal), e também existe regra similar no CPC.",
+    "Errada: há exceções legais expressas que permitem a substituição do magistrado."
+   ]
+  },
+  {
+   "materia": "Direito do Trabalho",
+   "nivel": "medio",
+   "enunciado": "Sobre o instituto da estabilidade provisória da gestante, é correto afirmar que:",
+   "alternativas": [
+    "A estabilidade gestante depende de comunicação prévia do estado gravídico ao empregador para ser reconhecida.",
+    "A garantia de emprego da gestante existe desde a confirmação da gravidez até cinco meses após o parto, independentemente do conhecimento do estado gravídico pelo empregador no momento da dispensa.",
+    "Aplica-se apenas a contratos por prazo indeterminado.",
+    "Pode ser renunciada pela empregada mediante acordo individual com o empregador."
+   ],
+   "correta": 1,
+   "comentario": "A Súmula 244, I, do TST e o art. 10, II, 'b', do ADCT garantem a estabilidade da gestante desde a confirmação da gravidez até cinco meses após o parto, independentemente do conhecimento do empregador.",
+   "explicacoes": [
+    "Errada: o TST pacificou que o desconhecimento do estado gravídico pelo empregador não afasta o direito à estabilidade (Súmula 244, I).",
+    "Correta: reproduz a garantia constitucional do art. 10, II, 'b', do ADCT, e a Súmula 244, I, do TST.",
+    "Errada: a jurisprudência do TST estende a estabilidade também a contratos por prazo determinado e até de experiência.",
+    "Errada: é direito de ordem pública, indisponível, não podendo ser renunciado por acordo individual."
+   ]
+  },
+  {
+   "materia": "Direito Tributário",
+   "nivel": "medio",
+   "enunciado": "Sobre a decadência e a prescrição no direito tributário, é correto afirmar que:",
+   "alternativas": [
+    "Decadência é o prazo para a Fazenda cobrar judicialmente o crédito já constituído; prescrição é o prazo para constituir o crédito pelo lançamento.",
+    "Decadência é o prazo para a Fazenda constituir o crédito tributário pelo lançamento; prescrição é o prazo para cobrar judicialmente o crédito já constituído, ambos em regra de cinco anos.",
+    "Ambos os institutos têm prazo de dez anos, contado do fato gerador.",
+    "Apenas a prescrição é aplicável ao direito tributário; a decadência não tem previsão no CTN."
+   ],
+   "correta": 1,
+   "comentario": "O art. 173 do CTN disciplina a decadência (constituição do crédito) e o art. 174 a prescrição (cobrança judicial), ambos em prazo de cinco anos, mas com termos iniciais distintos.",
+   "explicacoes": [
+    "Errada: os conceitos estão invertidos — decadência é para constituir, prescrição é para cobrar.",
+    "Correta: reproduz corretamente os arts. 173 e 174 do CTN.",
+    "Errada: o prazo de ambos os institutos é, em regra, de cinco anos, não dez.",
+    "Errada: a decadência tributária está expressamente prevista no art. 173 do CTN."
+   ]
+  },
+  {
+   "materia": "Direito Empresarial",
+   "nivel": "medio",
+   "enunciado": "Sobre o protesto de títulos de crédito, é correto afirmar que:",
+   "alternativas": [
+    "É sempre dispensável para o exercício do direito de ação cambial contra qualquer dos coobrigados.",
+    "É indispensável, em regra, para assegurar o direito de regresso contra endossantes e avalistas destes, embora dispensável em relação ao devedor principal e seu avalista.",
+    "Somente pode ser feito perante o Poder Judiciário.",
+    "Extingue definitivamente o crédito representado pelo título, impedindo qualquer cobrança posterior."
+   ],
+   "correta": 1,
+   "comentario": "O protesto é necessário para preservar o direito de regresso contra coobrigados (endossantes e seus avalistas), mas dispensável para cobrar o devedor principal (e seu avalista).",
+   "explicacoes": [
+    "Errada: é indispensável, em regra, para o regresso contra endossantes e seus avalistas.",
+    "Correta: reflete a distinção entre a necessidade de protesto para regresso e a dispensa em relação ao devedor principal.",
+    "Errada: o protesto é realizado em Cartório de Protesto de Títulos, órgão extrajudicial, não perante o Judiciário.",
+    "Errada: o protesto não extingue o crédito; é apenas meio de prova da inadimplência e condição para o regresso."
+   ]
+  },
+  {
+   "materia": "Direito do Consumidor",
+   "nivel": "medio",
+   "enunciado": "Sobre o direito de arrependimento previsto no art. 49 do CDC, é correto afirmar que:",
+   "alternativas": [
+    "Aplica-se apenas às compras realizadas em estabelecimento comercial físico.",
+    "O consumidor pode desistir do contrato no prazo de 7 dias a contar da assinatura ou do ato de recebimento do produto/serviço, sempre que a contratação ocorrer fora do estabelecimento comercial.",
+    "É cabível em qualquer hipótese de arrependimento do consumidor, inclusive em compras presenciais.",
+    "O prazo para exercício do direito de arrependimento é de 30 dias, improrrogáveis."
+   ],
+   "correta": 1,
+   "comentario": "O art. 49 do CDC assegura o direito de arrependimento em 7 dias nas contratações fora do estabelecimento comercial (internet, telefone, domicílio).",
+   "explicacoes": [
+    "Errada: é justamente o contrário — aplica-se às compras fora do estabelecimento comercial.",
+    "Correta: reproduz o art. 49, caput, do CDC.",
+    "Errada: não se aplica a compras presenciais em estabelecimento comercial, salvo exceções específicas.",
+    "Errada: o prazo legal é de 7 dias, não 30."
+   ]
+  },
+  {
+   "materia": "Direito Administrativo",
+   "nivel": "medio",
+   "enunciado": "Sobre os contratos administrativos e a aplicação da exceptio non adimpleti contractus (exceção de contrato não cumprido), é correto afirmar que:",
+   "alternativas": [
+    "O particular contratado nunca pode suspender a execução do contrato, mesmo diante de inadimplência prolongada da Administração.",
+    "A Lei de Licitações admite, em regra, que o contratado suspenda a execução do contrato após o atraso de pagamentos pela Administração superior ao prazo legalmente previsto.",
+    "Somente a Administração Pública pode invocar a exceção de contrato não cumprido.",
+    "A exceção de contrato não cumprido é vedada em qualquer hipótese nos contratos administrativos."
+   ],
+   "correta": 1,
+   "comentario": "A legislação de licitações (atualmente a Lei 14.133/2021) permite, em determinadas condições, que o contratado suspenda a execução após atraso de pagamento da Administração superior ao prazo legal.",
+   "explicacoes": [
+    "Errada: a legislação admite a suspensão em hipóteses específicas de atraso prolongado no pagamento.",
+    "Correta: reflete a mitigação legal do princípio da continuidade do serviço público em favor do contratado inadimplido.",
+    "Errada: a exceção também pode ser invocada pelo contratado particular, nas hipóteses legais.",
+    "Errada: a exceção é admitida, de forma mitigada e condicionada, pela legislação de licitações."
+   ]
+  },
+  {
+   "materia": "Ética Profissional",
+   "nivel": "medio",
+   "enunciado": "Sobre a publicidade profissional do advogado, segundo o Código de Ética e Disciplina da OAB, é correto afirmar que:",
+   "alternativas": [
+    "É totalmente livre, podendo o advogado anunciar seus serviços da forma que melhor lhe convier, inclusive com caráter mercantilista.",
+    "Deve ter caráter informativo, pautando-se pela discrição e sobriedade, sendo vedada a publicidade com conotação mercantilista.",
+    "É proibida em qualquer hipótese, inclusive em sites profissionais.",
+    "Pode incluir comparação com outros profissionais, para fins de demonstrar superioridade técnica."
+   ],
+   "correta": 1,
+   "comentario": "O Código de Ética da OAB exige que a publicidade profissional seja discreta, sóbria e informativa, vedando-se a mercantilização da advocacia.",
+   "explicacoes": [
+    "Errada: a publicidade é admitida, mas com limites éticos de discrição e sobriedade, vedando-se o caráter mercantilista.",
+    "Correta: reflete os princípios da publicidade profissional no Código de Ética da OAB.",
+    "Errada: a publicidade é permitida, inclusive em sites profissionais, desde que observados os limites éticos.",
+    "Errada: comparações e auto-promoção excessiva são vedadas pelas normas éticas da advocacia."
+   ]
+  },
+  {
+   "materia": "Direitos Humanos",
+   "nivel": "medio",
+   "enunciado": "Sobre o Sistema Interamericano de Direitos Humanos, é correto afirmar que:",
+   "alternativas": [
+    "É formado apenas pela Corte Interamericana de Direitos Humanos.",
+    "É formado pela Comissão Interamericana de Direitos Humanos e pela Corte Interamericana de Direitos Humanos, ambas vinculadas à Organização dos Estados Americanos (OEA).",
+    "Tem competência apenas consultiva, sem poder de proferir sentenças vinculantes aos Estados.",
+    "O Brasil não se submete à jurisdição contenciosa da Corte Interamericana."
+   ],
+   "correta": 1,
+   "comentario": "O Sistema Interamericano é composto pela Comissão e pela Corte Interamericana de Direitos Humanos, ambas vinculadas à estrutura da OEA.",
+   "explicacoes": [
+    "Errada: o sistema é formado por dois órgãos — Comissão e Corte, não apenas pela Corte.",
+    "Correta: descreve corretamente a composição do Sistema Interamericano.",
+    "Errada: a Corte possui competência contenciosa, proferindo sentenças vinculantes aos Estados que a reconhecem.",
+    "Errada: o Brasil reconhece a jurisdição contenciosa da Corte Interamericana desde 1998."
+   ]
+  },
+  {
+   "materia": "Direito da Criança e do Adolescente",
+   "nivel": "medio",
+   "enunciado": "Sobre o Conselho Tutelar, segundo o ECA, é correto afirmar que:",
+   "alternativas": [
+    "É órgão do Poder Judiciário, com competência jurisdicional para aplicar medidas socioeducativas.",
+    "É órgão permanente e autônomo, não jurisdicional, encarregado de zelar pelo cumprimento dos direitos da criança e do adolescente.",
+    "Seus membros são nomeados pelo Ministério Público, sem processo eletivo.",
+    "Tem competência para decretar a destituição do poder familiar."
+   ],
+   "correta": 1,
+   "comentario": "O art. 131 do ECA define o Conselho Tutelar como órgão permanente e autônomo, não jurisdicional, encarregado de zelar pelo cumprimento dos direitos da criança e do adolescente.",
+   "explicacoes": [
+    "Errada: o Conselho Tutelar não integra o Poder Judiciário nem tem competência jurisdicional.",
+    "Correta: reproduz literalmente o art. 131 do ECA.",
+    "Errada: os membros do Conselho Tutelar são escolhidos por processo eletivo, conforme o art. 139 do ECA.",
+    "Errada: a destituição do poder familiar é matéria de competência exclusiva da autoridade judiciária."
+   ]
+  },
+  {
+   "materia": "Direito Civil",
+   "nivel": "facil",
+   "enunciado": "Sobre os bens públicos, é correto afirmar que:",
+   "alternativas": [
+    "São sempre inalienáveis, em qualquer hipótese e independentemente de sua classificação.",
+    "Classificam-se em bens de uso comum do povo, de uso especial e dominicais, sendo apenas os dominicais alienáveis, observadas as exigências legais.",
+    "Podem ser adquiridos por usucapião por particulares, independentemente de sua classificação.",
+    "São todos de uso comum do povo, não havendo outras categorias."
+   ],
+   "correta": 1,
+   "comentario": "O art. 99 do CC classifica os bens públicos em três categorias, sendo os dominicais os únicos alienáveis, nos termos da lei (art. 101, CC).",
+   "explicacoes": [
+    "Errada: apenas os bens de uso comum e de uso especial são inalienáveis enquanto afetados; os dominicais podem ser alienados.",
+    "Correta: reproduz a classificação do art. 99 do CC e a regra de alienabilidade do art. 101.",
+    "Errada: bens públicos não são suscetíveis de usucapião, em nenhuma de suas categorias (art. 102, CC).",
+    "Errada: há três categorias de bens públicos, não apenas os de uso comum do povo."
+   ]
+  },
+  {
+   "materia": "Direito Penal",
+   "nivel": "facil",
+   "enunciado": "Sobre a tentativa no Código Penal, é correto afirmar que:",
+   "alternativas": [
+    "A pena da tentativa é sempre igual à do crime consumado.",
+    "Salvo disposição em contrário, pune-se a tentativa com a pena correspondente ao crime consumado, diminuída de um a dois terços.",
+    "A tentativa não é punível no ordenamento penal brasileiro.",
+    "Aplica-se apenas aos crimes dolosos culposos."
+   ],
+   "correta": 1,
+   "comentario": "O art. 14, parágrafo único, do CP prevê a redução de um a dois terços da pena na tentativa, salvo disposição em contrário.",
+   "explicacoes": [
+    "Errada: a pena da tentativa é reduzida em relação à do crime consumado, salvo exceção legal.",
+    "Correta: reproduz literalmente o art. 14, parágrafo único, do CP.",
+    "Errada: a tentativa é, em regra, punível no Brasil, salvo exceções legais expressas.",
+    "Errada: 'crimes dolosos culposos' não existe como categoria; a tentativa aplica-se, em regra, aos crimes dolosos."
+   ]
+  },
+  {
+   "materia": "Direito Constitucional",
+   "nivel": "facil",
+   "enunciado": "Sobre a nacionalidade brasileira, é correto afirmar que são brasileiros natos:",
+   "alternativas": [
+    "Apenas os nascidos no território nacional, independentemente da nacionalidade dos pais.",
+    "Os nascidos na República Federativa do Brasil, ainda que de pais estrangeiros, desde que estes não estejam a serviço de seu país.",
+    "Os naturalizados após um ano de residência no Brasil.",
+    "Apenas os filhos de pai ou mãe brasileiros, independentemente do local de nascimento."
+   ],
+   "correta": 1,
+   "comentario": "O art. 12, I, 'a', da CF considera brasileiro nato quem nasce no Brasil, ainda que de pais estrangeiros, salvo se estes estiverem a serviço de seu país.",
+   "explicacoes": [
+    "Errada: há a exceção dos pais estrangeiros a serviço de seu país, hipótese em que o nascido no Brasil não é nato.",
+    "Correta: reproduz o art. 12, I, 'a', da CF.",
+    "Errada: naturalizados são brasileiros não natos, com requisitos próprios (art. 12, II, CF).",
+    "Errada: essa é apenas uma das hipóteses de nacionalidade originária (art. 12, I, 'c'), não a única."
+   ]
+  },
+  {
+   "materia": "Direito Processual Civil",
+   "nivel": "facil",
+   "enunciado": "Sobre os prazos processuais no CPC, é correto afirmar que:",
+   "alternativas": [
+    "São contados em dias corridos, incluindo sábados, domingos e feriados.",
+    "São contados em dias úteis, excluindo-se o dia do começo e incluindo-se o do vencimento.",
+    "Não se suspendem durante as férias forenses.",
+    "São sempre peremptórios, nunca podendo ser prorrogados."
+   ],
+   "correta": 1,
+   "comentario": "O art. 219 do CPC determina que os prazos processuais em dias sejam contados apenas em dias úteis.",
+   "explicacoes": [
+    "Errada: desde o CPC/2015, os prazos processuais em dias são contados em dias úteis, não corridos.",
+    "Correta: reproduz a regra do art. 219 c/c art. 224 do CPC.",
+    "Errada: os prazos se suspendem no período de recesso forense (20/12 a 20/1), conforme o art. 220 do CPC.",
+    "Errada: há prazos dilatórios, passíveis de prorrogação por convenção das partes ou decisão judicial."
+   ]
+  },
+  {
+   "materia": "Direito do Trabalho",
+   "nivel": "facil",
+   "enunciado": "Sobre o aviso prévio, é correto afirmar que:",
+   "alternativas": [
+    "É devido apenas ao empregado, nunca ao empregador.",
+    "É devido tanto pelo empregado quanto pelo empregador, na ausência de justa causa, quando um deles pretender rescindir o contrato sem prazo determinado.",
+    "Seu prazo mínimo é de 15 dias, independentemente do tempo de serviço.",
+    "Não pode ser cumprido em casa, apenas no local de trabalho."
+   ],
+   "correta": 1,
+   "comentario": "O art. 487 da CLT prevê o aviso prévio como devido reciprocamente, tanto na dispensa sem justa causa quanto no pedido de demissão.",
+   "explicacoes": [
+    "Errada: o aviso prévio é devido também pelo empregado, em caso de pedido de demissão.",
+    "Correta: reproduz a regra geral do aviso prévio recíproco do art. 487 da CLT.",
+    "Errada: o prazo mínimo é de 30 dias, acrescido de 3 dias por ano de serviço prestado na mesma empresa, até o máximo de 90 dias (Lei 12.506/2011).",
+    "Errada: o aviso prévio pode ser trabalhado ou indenizado, conforme a legislação."
+   ]
+  },
+  {
+   "materia": "Direito Tributário",
+   "nivel": "facil",
+   "enunciado": "Sobre as espécies tributárias previstas na Constituição Federal, é correto afirmar que o Sistema Tributário Nacional compreende:",
+   "alternativas": [
+    "Apenas impostos e taxas.",
+    "Impostos, taxas, contribuições de melhoria, empréstimos compulsórios e contribuições especiais.",
+    "Somente tributos vinculados a uma atuação estatal específica.",
+    "Apenas tributos de competência da União."
+   ],
+   "correta": 1,
+   "comentario": "A doutrina majoritária e o STF reconhecem cinco espécies tributárias: impostos, taxas, contribuições de melhoria, empréstimos compulsórios e contribuições especiais.",
+   "explicacoes": [
+    "Errada: há outras espécies além de impostos e taxas.",
+    "Correta: reflete a classificação pentapartite das espécies tributárias adotada pelo STF.",
+    "Errada: impostos, por exemplo, são tributos não vinculados a uma atuação estatal específica.",
+    "Errada: há tributos de competência da União, dos Estados, do DF e dos Municípios."
+   ]
+  },
+  {
+   "materia": "Direito Empresarial",
+   "nivel": "facil",
+   "enunciado": "Sobre o nome empresarial, é correto afirmar que:",
+   "alternativas": [
+    "Pode ser composto por firma ou denominação, conforme o tipo societário.",
+    "É sempre igual à marca registrada da empresa.",
+    "Não pode ser alterado após o registro na Junta Comercial.",
+    "É sinônimo de estabelecimento empresarial."
+   ],
+   "correta": 0,
+   "comentario": "O nome empresarial pode se apresentar como firma (razão social) ou denominação, a depender do tipo societário, nos termos da Lei 8.934/94.",
+   "explicacoes": [
+    "Correta: firma e denominação são as duas espécies de nome empresarial admitidas pela legislação.",
+    "Errada: nome empresarial e marca são institutos distintos, com proteção e finalidades diferentes.",
+    "Errada: o nome empresarial pode ser alterado mediante alteração contratual/estatutária e novo registro.",
+    "Errada: estabelecimento é o conjunto de bens organizados para a atividade empresarial, distinto do nome empresarial."
+   ]
+  },
+  {
+   "materia": "Ética Profissional",
+   "nivel": "facil",
+   "enunciado": "Sobre o impedimento e a suspeição do advogado, é correto afirmar que:",
+   "alternativas": [
+    "O advogado não possui qualquer restrição ética quanto a conflitos de interesse entre clientes.",
+    "É vedado ao advogado patrocinar interesses conflitantes com os de ex-cliente, salvo expressa autorização deste.",
+    "Pode patrocinar ambas as partes em uma mesma causa, desde que receba honorários de apenas uma delas.",
+    "Conflitos de interesse só são vedados em processos judiciais, não em consultorias extrajudiciais."
+   ],
+   "correta": 1,
+   "comentario": "O Código de Ética da OAB veda ao advogado patrocinar causas contra ex-cliente em situações de conflito, salvo autorização expressa, protegendo o sigilo e a confiança da relação profissional.",
+   "explicacoes": [
+    "Errada: o conflito de interesses é expressamente vedado pela ética profissional.",
+    "Correta: reflete a vedação ética a conflitos de interesse envolvendo ex-clientes, ressalvada autorização expressa.",
+    "Errada: é vedado ao advogado representar partes com interesses conflitantes na mesma causa.",
+    "Errada: a vedação a conflitos de interesse abrange também a atuação consultiva, não só a judicial."
+   ]
+  },
+  {
+   "materia": "Direito Previdenciário",
+   "nivel": "facil",
+   "enunciado": "Sobre os beneficiários do Regime Geral de Previdência Social, é correto afirmar que se dividem em:",
+   "alternativas": [
+    "Apenas segurados, não havendo a figura dos dependentes.",
+    "Segurados (obrigatórios e facultativos) e dependentes destes, para fins de pensão por morte e auxílio-reclusão.",
+    "Apenas servidores públicos federais.",
+    "Apenas trabalhadores rurais."
+   ],
+   "correta": 1,
+   "comentario": "O RGPS distingue segurados (titulares diretos da proteção previdenciária) e dependentes (beneficiários indiretos, em benefícios como pensão por morte).",
+   "explicacoes": [
+    "Errada: existe também a figura dos dependentes, para benefícios como pensão por morte.",
+    "Correta: descreve corretamente a divisão entre segurados e dependentes no RGPS.",
+    "Errada: servidores públicos estatutários federais têm, em regra, regime próprio, não o RGPS.",
+    "Errada: o RGPS abrange trabalhadores urbanos e rurais, não apenas rurais."
+   ]
+  }
+ ],
+ "geral": [
+  {
+   "materia": "Direito Civil",
+   "nivel": "facil",
+   "enunciado": "Sobre os direitos da personalidade, é correto afirmar que:",
+   "alternativas": [
+    "São transmissíveis e renunciáveis livremente pelo titular.",
+    "São intransmissíveis e irrenunciáveis, não podendo o seu exercício sofrer limitação voluntária, salvo exceções legais.",
+    "Extinguem-se com a maioridade civil do titular.",
+    "Aplicam-se exclusivamente às pessoas jurídicas."
+   ],
+   "correta": 1,
+   "comentario": "O art. 11 do CC consagra a intransmissibilidade e irrenunciabilidade dos direitos da personalidade, admitindo limitação voluntária apenas em hipóteses excepcionais.",
+   "explicacoes": [
+    "Errada: são, em regra, intransmissíveis e irrenunciáveis.",
+    "Correta: reproduz literalmente o art. 11 do CC.",
+    "Errada: os direitos da personalidade acompanham a pessoa durante toda a vida, não se extinguindo com a maioridade.",
+    "Errada: aplicam-se primariamente às pessoas naturais, estendendo-se no que couber às pessoas jurídicas."
+   ]
+  },
+  {
+   "materia": "Direito Penal",
+   "nivel": "medio",
+   "enunciado": "Sobre o crime continuado previsto no art. 71 do CP, é correto afirmar que exige:",
+   "alternativas": [
+    "Prática de dois ou mais crimes da mesma espécie, mediante condições semelhantes de tempo, lugar, maneira de execução, de modo que os subsequentes devam ser havidos como continuação do primeiro.",
+    "Prática de um único crime, com resultado único.",
+    "Crimes de espécies totalmente distintas, sem qualquer vínculo entre si.",
+    "Pluralidade de agentes atuando em concurso necessário."
+   ],
+   "correta": 0,
+   "comentario": "O art. 71 do CP exige pluralidade de condutas da mesma espécie, em condições semelhantes de tempo, lugar e modo de execução, caracterizando a continuidade delitiva.",
+   "explicacoes": [
+    "Correta: reproduz os requisitos do art. 71, caput, do CP.",
+    "Errada: o crime continuado pressupõe pluralidade de condutas, não um único crime.",
+    "Errada: exige-se crimes da mesma espécie, com certa homogeneidade entre as condutas.",
+    "Errada: o crime continuado não se relaciona ao número de agentes, mas à pluralidade de condutas de um mesmo agente (ou vários, em tese, mas o requisito central é outro)."
+   ]
+  },
+  {
+   "materia": "Direito Constitucional",
+   "nivel": "dificil",
+   "enunciado": "Sobre a Arguição de Descumprimento de Preceito Fundamental (ADPF), é correto afirmar que:",
+   "alternativas": [
+    "Tem caráter subsidiário, cabível apenas quando não houver outro meio eficaz de sanar a lesividade.",
+    "É cabível em qualquer hipótese, independentemente da existência de outros meios processuais eficazes.",
+    "Não pode ter por objeto atos normativos municipais.",
+    "É de competência dos Tribunais de Justiça estaduais."
+   ],
+   "correta": 0,
+   "comentario": "O art. 4º, § 1º, da Lei 9.882/99 consagra o princípio da subsidiariedade da ADPF, cabível apenas na ausência de outro meio eficaz.",
+   "explicacoes": [
+    "Correta: reproduz o princípio da subsidiariedade previsto no art. 4º, § 1º, da Lei 9.882/99.",
+    "Errada: a ADPF é instrumento subsidiário, não cabível quando houver outro meio processual eficaz.",
+    "Errada: a ADPF pode ter por objeto atos normativos municipais, inclusive anteriores à CF/88.",
+    "Errada: a ADPF é de competência originária do STF, não dos Tribunais de Justiça."
+   ]
+  },
+  {
+   "materia": "Direito Processual Civil",
+   "nivel": "facil",
+   "enunciado": "Sobre a competência no CPC, é correto afirmar que a competência absoluta:",
+   "alternativas": [
+    "Pode ser modificada por convenção das partes.",
+    "Não pode ser modificada pela vontade das partes e deve ser declarada de ofício pelo juiz.",
+    "Admite prorrogação se não alegada pelo réu em contestação.",
+    "É sinônimo de competência territorial."
+   ],
+   "correta": 1,
+   "comentario": "A competência absoluta (em razão da matéria, pessoa ou função) é inderrogável, devendo ser reconhecida de ofício pelo juiz, ao contrário da relativa.",
+   "explicacoes": [
+    "Errada: a competência absoluta é indisponível, não podendo ser alterada por convenção das partes.",
+    "Correta: reflete a natureza cogente da competência absoluta.",
+    "Errada: é a competência relativa que se prorroga se não alegada; a absoluta nunca se prorroga.",
+    "Errada: competência territorial é, em regra, espécie de competência relativa, distinta da absoluta."
+   ]
+  },
+  {
+   "materia": "Direito Processual Penal",
+   "nivel": "medio",
+   "enunciado": "Sobre a ação penal privada subsidiária da pública, é correto afirmar que:",
+   "alternativas": [
+    "Cabe quando o Ministério Público não oferece a denúncia no prazo legal, podendo o ofendido oferecer queixa substitutiva.",
+    "Extingue definitivamente a titularidade do Ministério Público sobre a ação penal.",
+    "É cabível mesmo quando o MP oferece denúncia tempestivamente.",
+    "Aplica-se apenas aos crimes de ação penal exclusivamente privada."
+   ],
+   "correta": 0,
+   "comentario": "O art. 5º, LIX, da CF e o art. 29 do CPP preveem a ação penal privada subsidiária da pública para a hipótese de inércia do MP no prazo legal.",
+   "explicacoes": [
+    "Correta: reproduz a hipótese constitucional e legal da ação penal privada subsidiária da pública.",
+    "Errada: o MP pode retomar a ação como parte principal, repudiar a queixa e até aditá-la (art. 29, CPP).",
+    "Errada: só é cabível diante da inércia (inação) do MP no prazo legal.",
+    "Errada: aplica-se justamente aos crimes de ação penal pública, quando o MP se mantém inerte."
+   ]
+  },
+  {
+   "materia": "Direito do Trabalho",
+   "nivel": "dificil",
+   "enunciado": "Sobre o grupo econômico trabalhista previsto no art. 2º, § 2º e § 3º, da CLT, é correto afirmar que:",
+   "alternativas": [
+    "Exige relação de coordenação ou de direção entre as empresas, para fins de responsabilidade solidária pelas obrigações trabalhistas, sendo necessária, em regra, a comprovação de efetiva comunhão de interesses e atuação conjunta.",
+    "Depende exclusivamente de identidade de sócios entre as empresas.",
+    "É reconhecido apenas quando há relação de mera coordenação entre empresas autônomas, sem qualquer vínculo de hierarquia.",
+    "Não gera responsabilidade solidária entre as empresas integrantes do grupo."
+   ],
+   "correta": 0,
+   "comentario": "A CLT reconhece o grupo econômico tanto por subordinação quanto por coordenação (após a Reforma Trabalhista), exigindo demonstração de efetiva comunhão de interesses, não bastando a mera identidade de sócios.",
+   "explicacoes": [
+    "Correta: reflete a exigência jurisprudencial de comunhão de interesses, além da mera formalidade societária.",
+    "Errada: a mera identidade de sócios, isoladamente, não basta para caracterizar grupo econômico, segundo a jurisprudência trabalhista.",
+    "Errada: o § 3º do art. 2º também admite o grupo por coordenação, mas isso não é condição exclusiva nem automática.",
+    "Errada: a configuração do grupo econômico gera, justamente, responsabilidade solidária entre as empresas (art. 2º, § 2º, CLT)."
+   ]
+  },
+  {
+   "materia": "Direito Tributário",
+   "nivel": "facil",
+   "enunciado": "Sobre a competência tributária, é correto afirmar que:",
+   "alternativas": [
+    "É delegável a entes federativos diversos daquele que a detém originalmente.",
+    "É indelegável, podendo, contudo, ser delegada a capacidade tributária ativa (arrecadação e fiscalização).",
+    "Pode ser exercida por qualquer ente federativo, independentemente de previsão constitucional.",
+    "Extingue-se pelo não exercício no prazo de cinco anos."
+   ],
+   "correta": 1,
+   "comentario": "O art. 7º do CTN estabelece a indelegabilidade da competência tributária, admitindo-se apenas a delegação da capacidade tributária ativa (funções de arrecadar e fiscalizar).",
+   "explicacoes": [
+    "Errada: a competência tributária, em si, é indelegável.",
+    "Correta: reproduz a distinção entre competência tributária (indelegável) e capacidade tributária ativa (delegável), do art. 7º do CTN.",
+    "Errada: a competência tributária decorre de atribuição constitucional específica a cada ente.",
+    "Errada: a competência tributária não se extingue pelo não exercício (art. 8º, CTN)."
+   ]
+  },
+  {
+   "materia": "Direito Empresarial",
+   "nivel": "medio",
+   "enunciado": "Sobre a falência, é correto afirmar que, na ordem de classificação dos créditos na falência, têm preferência:",
+   "alternativas": [
+    "Os créditos tributários, antes de qualquer outro crédito.",
+    "Os créditos trabalhistas (limitados a 150 salários-mínimos por credor) e os decorrentes de acidente de trabalho, antes dos créditos com garantia real.",
+    "Os créditos quirografários, antes dos trabalhistas.",
+    "Todos os créditos são pagos em ordem cronológica de vencimento, sem qualquer preferência."
+   ],
+   "correta": 1,
+   "comentario": "O art. 83 da Lei 11.101/2005 estabelece que os créditos trabalhistas (limitados a 150 salários-mínimos) e os decorrentes de acidente de trabalho têm prioridade máxima na ordem de classificação falimentar.",
+   "explicacoes": [
+    "Errada: os créditos trabalhistas e de acidente de trabalho precedem os tributários na ordem de classificação.",
+    "Correta: reproduz a ordem de prioridade do art. 83, I, da Lei 11.101/2005.",
+    "Errada: os créditos quirografários estão entre os últimos na ordem de preferência, não antes dos trabalhistas.",
+    "Errada: há ordem legal de classificação dos créditos na falência, não mera ordem cronológica."
+   ]
+  },
+  {
+   "materia": "Direito do Consumidor",
+   "nivel": "dificil",
+   "enunciado": "Sobre a responsabilidade civil nas relações de consumo por dano causado por defeito de segurança, segundo a teoria do risco do desenvolvimento, é correto afirmar que:",
+   "alternativas": [
+    "O CDC trata expressamente da teoria do risco do desenvolvimento como excludente de responsabilidade do fornecedor.",
+    "A teoria do risco do desenvolvimento refere-se a defeitos não detectáveis pelo estado da ciência e da técnica à época da colocação do produto em circulação, sendo controvertida sua admissão como excludente no direito brasileiro.",
+    "Exclui sempre a responsabilidade do fornecedor por qualquer defeito posteriormente descoberto.",
+    "Aplica-se apenas a produtos importados."
+   ],
+   "correta": 1,
+   "comentario": "A teoria do risco do desenvolvimento trata de defeitos indetectáveis pelo estado da técnica à época, sendo tema controvertido na doutrina e jurisprudência brasileiras quanto à sua admissão como excludente de responsabilidade no CDC.",
+   "explicacoes": [
+    "Errada: o CDC não contempla expressamente essa excludente, sendo construção doutrinária e jurisprudencial controvertida.",
+    "Correta: descreve corretamente o conceito e o caráter controvertido do tema no Brasil.",
+    "Errada: não exclui automaticamente a responsabilidade — a aplicação da teoria é, inclusive, controvertida.",
+    "Errada: a discussão não se limita a produtos importados, aplicando-se a qualquer produto ou serviço."
+   ]
+  },
+  {
+   "materia": "Direito Administrativo",
+   "nivel": "facil",
+   "enunciado": "Sobre os atributos do ato administrativo, é correto afirmar que a autoexecutoriedade consiste em:",
+   "alternativas": [
+    "Presunção relativa de legitimidade e veracidade dos atos administrativos.",
+    "Possibilidade de a Administração executar diretamente suas decisões, sem necessidade de prévia intervenção do Poder Judiciário, nas hipóteses previstas em lei ou urgência.",
+    "Possibilidade de alteração unilateral das cláusulas regulamentares do contrato administrativo.",
+    "Obrigatoriedade de todos os administrados se submeterem ao ato, independentemente de sua legalidade."
+   ],
+   "correta": 1,
+   "comentario": "A autoexecutoriedade é o atributo que permite à Administração executar diretamente suas decisões, sem necessidade de prévia manifestação judicial, nas hipóteses legais ou de urgência.",
+   "explicacoes": [
+    "Errada: essa é a descrição do atributo da presunção de legitimidade, não da autoexecutoriedade.",
+    "Correta: descreve corretamente o atributo da autoexecutoriedade.",
+    "Errada: essa é uma manifestação do poder de alteração unilateral nos contratos administrativos (cláusulas exorbitantes), não da autoexecutoriedade do ato em si.",
+    "Errada: a imperatividade impõe obrigações, mas isso não se confunde com a autoexecutoriedade, e nenhum atributo legitima ato manifestamente ilegal."
+   ]
+  }
+ ]
+}

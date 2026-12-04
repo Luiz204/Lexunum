@@ -6,6 +6,7 @@ create table if not exists public.perfis (
   created_at timestamptz not null default now()
 );
 alter table public.perfis enable row level security;
+grant select, insert, update on public.perfis to authenticated;
 
 drop policy if exists "perfis: dono lê" on public.perfis;
 create policy "perfis: dono lê" on public.perfis for select to authenticated using (user_id = (select auth.uid()));

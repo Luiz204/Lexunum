@@ -89,8 +89,10 @@ test("data da prova gera contagem regressiva", async () => {
 test("botão Revisar erros filtra só as questões erradas", async () => {
   const app = carregarApp({ usuario: USUARIO });
   await estabilizar(15);
+  ir(app, "questoes");
+  await estabilizar(15);
   const enun = app.w.eval("QUESTOES[3].enunciado");
-  app.w.eval(`state.respostas.push({materia:QUESTOES[3].materia, enunciado:QUESTOES[3].enunciado, acertou:false, created_at:new Date().toISOString()}); render();`);
+  app.w.eval(`state.respostas.push({materia:QUESTOES[3].materia, enunciado:QUESTOES[3].enunciado, acertou:false, created_at:new Date().toISOString()}); goToView("dashboard");`);
   clicar(app.w, app.doc.querySelector('[data-passo="erradas"]'));
   await estabilizar();
   assert.strictEqual(app.w.eval("state.view"), "questoes");
@@ -102,6 +104,7 @@ test("responder questão grava acertou no Supabase", async () => {
   const app = carregarApp({ usuario: USUARIO });
   await estabilizar(15);
   ir(app, "questoes");
+  await estabilizar(15);
   const card = app.doc.querySelector(".q-card");
   const correta = app.w.eval(`questoesFiltradas()[${card.dataset.qi}].correta`);
   clicar(app.w, card.querySelectorAll(".q-opt")[correta]);

@@ -77,7 +77,7 @@ test("Doutrinas: abre matéria e tópico, com link Abrir no Vade Mecum", async (
 test("Peças: lista, abre modelo e busca", async () => {
   const app = carregarApp();
   ir(app, "pecas");
-  await estabilizar();
+  await estabilizar(15);
   const n = app.w.eval("PECAS.length");
   assert.ok(n >= 11);
   const cab = app.doc.querySelector("[data-peca]");
@@ -93,8 +93,10 @@ test("Questões: responder mostra gabarito e explicações", async () => {
   const app = carregarApp();
   ir(app, "questoes");
   await estabilizar();
+  await estabilizar(15);
   const card = app.doc.querySelector(".q-card");
   clicar(app.w, card.querySelector(".q-opt"));
+  await estabilizar();
   assert.ok(card.querySelector(".q-opt.correct"));
   assert.ok(card.querySelector(".q-comment.show"));
 });
@@ -102,7 +104,7 @@ test("Questões: responder mostra gabarito e explicações", async () => {
 test("Questões: importação por JSON", async () => {
   const app = carregarApp();
   ir(app, "questoes");
-  await estabilizar();
+  await estabilizar(15);
   app.doc.getElementById("importArea").value = JSON.stringify([{ materia: "Matéria Importada X", enunciado: "Enunciado teste", alternativas: ["a", "b", "c", "d"], correta: 1, comentario: "ok" }]);
   clicar(app.w, app.doc.getElementById("btnImportar"));
   await estabilizar();

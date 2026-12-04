@@ -1,4 +1,5 @@
-# Gera os dados das peças e embute no index.html (#pecasData).
+"""Gera dados/pecas.json (todas as peças, carregadas sob demanda pelo site).
+Uso (cmd):  python scripts\\pecas\\build.py"""
 import json, os, re, sys
 aqui = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, aqui)
 import civil, penal, outras
@@ -17,15 +18,19 @@ COMPLEMENTOS = {
  "acao-popular": dict(grupo="Constitucional", cabimento="Para anular ato lesivo ao patrimônio público, à moralidade administrativa, ao meio ambiente e ao patrimônio histórico e cultural.", prazo="5 anos (Lei 4.717/1965, art. 21)", fundamento="CF, art. 5º, LXXIII; Lei 4.717/1965", artigos=["CF:5","L4717:1","L4717:21"]),
  "reclamacao-trabalhista": dict(grupo="Processo do Trabalho", cabimento="Ação do empregado (ou empregador) para cobrar direitos decorrentes da relação de trabalho.", prazo="2 anos após a extinção do contrato, limitada aos últimos 5 anos (CF, art. 7º, XXIX)", fundamento="CLT, art. 840", artigos=["CLT:840","CF:7"]),
 }
+sys.path.insert(0, os.path.join(aqui, ".."))
+from conteudo import RAIZ, gravar_json, atualizar_contagens
+originais = json.load(open(os.path.join(aqui, "originais.json"), encoding="utf-8"))
+for p in originais:
+    p.update(COMPLEMENTOS.get(p["id"], {}))
 novas = civil.PECAS + penal.PECAS + outras.PECAS
-ids = [p["id"] for p in novas]
+pecas = originais + novas
+for p in pecas: p.setdefault("grupo", p.get("area"))
+ids = [p["id"] for p in pecas]
 assert len(ids) == len(set(ids)), "ids duplicados"
-dados = {"novas": novas, "complementos": COMPLEMENTOS}
-idx = os.path.join(aqui, "..", "..", "index.html")
-html = open(idx, encoding="utf-8").read()
-bloco = json.dumps(dados, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-novo, n = re.subn(r'(<script type="application/json" id="pecasData">).*?(</script>)', lambda m: m.group(1) + bloco + m.group(2), html, count=1, flags=re.S)
-assert n == 1, "marcador pecasData não encontrado"
-open(idx, "w", encoding="utf-8").write(novo)
+# Peças podem ser vistas por todos (plano gratuito: ver o modelo), então ficam num arquivo público
+# carregado sob demanda. Copiar o modelo é liberado só nos planos pagos.
+t = gravar_json(os.path.join(RAIZ, "dados", "pecas.json"), pecas)
+atualizar_contagens(pecas=len(pecas))
 from collections import Counter
-print(len(novas), "peças novas;", Counter(p["area"] for p in novas))
+print(len(pecas), "peças,", t, "bytes;", Counter(p["grupo"] for p in pecas))

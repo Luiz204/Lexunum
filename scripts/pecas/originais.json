@@ -1,0 +1,184 @@
+[
+ {
+  "id": "peticao-inicial",
+  "nome": "Petição Inicial",
+  "area": "Processo Civil",
+  "requisitos": [
+   "Endereçamento ao juízo competente",
+   "Qualificação completa das partes",
+   "Fatos e fundamentos jurídicos (causa de pedir)",
+   "Pedido certo, determinado e especificado",
+   "Valor da causa",
+   "Requerimento de provas"
+  ],
+  "dicas": [
+   "Inicie pelo endereçamento correto",
+   "Separe 'Dos Fatos' e 'Do Direito'",
+   "Use itens numerados no pedido (a, b, c)",
+   "Requeira citação do réu e produção de provas"
+  ],
+  "modelo": "AO JUÍZO DE DIREITO DA ___ VARA CÍVEL DA COMARCA DE ___\n\n[NOME COMPLETO DO AUTOR], nacionalidade brasileira, [estado civil], [profissão], portador(a) da Cédula de Identidade RG nº [número], inscrito(a) no CPF/MF sob o nº [número], residente e domiciliado(a) na [Rua/Av., nº, bairro, cidade/UF, CEP], endereço eletrônico [e-mail], por meio de seu(ua) advogado(a) que esta subscreve (instrumento de procuração anexo), com escritório profissional na [endereço do escritório], onde recebe intimações, vem, respeitosamente, à presença de Vossa Excelência, propor a presente\n\nAÇÃO DE [TIPO DE AÇÃO]\n\nem face de [NOME COMPLETO DO RÉU], nacionalidade brasileira, [estado civil], [profissão], portador(a) da Cédula de Identidade RG nº [número], inscrito(a) no CPF/MF sob o nº [número], residente e domiciliado(a) na [endereço completo, CEP], pelos fatos e fundamentos a seguir.\n\nI - DOS FATOS\n[Narrativa objetiva e cronológica]\n\nII - DO DIREITO\n[Fundamentação jurídica]\n\nIII - DOS PEDIDOS\na) citação do réu;\nb) [pedido principal];\nc) condenação em custas e honorários;\nd) produção de provas.\n\nDá-se à causa o valor de R$ [valor].\n\nTermos em que, pede deferimento.\n[Local], [data]. [Advogado(a) - OAB/UF nº ___]"
+ },
+ {
+  "id": "contestacao",
+  "nome": "Contestação",
+  "area": "Processo Civil",
+  "requisitos": [
+   "Endereçamento e identificação do processo",
+   "Preliminares (se houver)",
+   "Impugnação especificada dos fatos",
+   "Pedido de improcedência"
+  ],
+  "dicas": [
+   "Arguir preliminares do art. 337, CPC, quando cabível",
+   "Impugnar especificamente cada fato (art. 341, CPC)",
+   "Avaliar cabimento de reconvenção"
+  ],
+  "modelo": "AO JUÍZO DE DIREITO DA ___ VARA CÍVEL DA COMARCA DE ___\n\nProcesso nº [número]\n\n[NOME COMPLETO DO RÉU], nacionalidade brasileira, [estado civil], [profissão], portador(a) da Cédula de Identidade RG nº [número], inscrito(a) no CPF/MF sob o nº [número], residente e domiciliado(a) na [endereço completo, CEP], já qualificado(a) nos autos da ação que lhe move [NOME DO AUTOR], por meio de seu(ua) advogado(a) que esta subscreve (procuração anexa), vem, respeitosamente, apresentar\n\nCONTESTAÇÃO\n\nI - PRELIMINARMENTE\n[Se houver]\n\nII - DO MÉRITO\n[Impugnação especificada e fundamentos da defesa]\n\nIII - DOS PEDIDOS\nRequer-se a improcedência dos pedidos, condenando-se o autor em custas e honorários.\n\nTermos em que, pede deferimento.\n[Local], [data]. [Advogado(a) - OAB/UF nº ___]"
+ },
+ {
+  "id": "apelacao",
+  "nome": "Apelação",
+  "area": "Processo Civil",
+  "requisitos": [
+   "Tempestividade (15 dias úteis)",
+   "Preparo (custas recursais)",
+   "Razões recursais com pedido de reforma"
+  ],
+  "dicas": [
+   "Separe 'Dos Fatos e da Decisão Recorrida' e 'Das Razões de Reforma'",
+   "Aponte o erro de fato ou de direito da sentença",
+   "Peça efeito suspensivo, se aplicável"
+  ],
+  "modelo": "AO JUÍZO DE DIREITO DA ___ VARA CÍVEL DA COMARCA DE ___\n\nProcesso nº [número]\n\n[NOME COMPLETO DA PARTE], nacionalidade brasileira, [estado civil], [profissão], portador(a) da Cédula de Identidade RG nº [número], inscrito(a) no CPF/MF sob o nº [número], residente e domiciliado(a) na [endereço completo, CEP], já qualificado(a) nos autos, por meio de seu(ua) advogado(a) que esta subscreve (procuração anexa), não se conformando com a r. sentença de fls. ___, vem, respeitosamente, interpor o presente\n\nRECURSO DE APELAÇÃO\n\ncom fundamento no art. 1.009 do CPC.\n\nTermos em que, pede deferimento.\n[Local], [data]. [Advogado(a) - OAB/UF nº ___]\n\nRAZÕES DE APELAÇÃO\n\nI - DOS FATOS E DA DECISÃO RECORRIDA\n[Resumo]\n\nII - DAS RAZÕES DE REFORMA\n[Fundamentos]\n\nIII - DO PEDIDO\nRequer-se o provimento do recurso, para reformar a sentença [especificar]."
+ },
+ {
+  "id": "habeas-corpus",
+  "nome": "Habeas Corpus",
+  "area": "Processo Penal",
+  "requisitos": [
+   "Qualificação do paciente e do impetrante",
+   "Autoridade coatora",
+   "Demonstração de ilegalidade ou abuso de poder",
+   "Pedido de liminar (se cabível)"
+  ],
+  "dicas": [
+   "Não exige capacidade postulatória do impetrante",
+   "Indique a autoridade coatora",
+   "Avalie cabimento de liminar"
+  ],
+  "modelo": "EXCELENTÍSSIMO(A) SENHOR(A) DESEMBARGADOR(A) RELATOR(A)\n\n[NOME COMPLETO DO IMPETRANTE], advogado(a) inscrito(a) na OAB/[UF] sob o nº [número], com escritório profissional na [endereço completo, CEP], onde recebe intimações, vem, respeitosamente, impetrar a presente ordem de\n\nHABEAS CORPUS, COM PEDIDO DE LIMINAR\n\nem favor de [NOME COMPLETO DO PACIENTE], nacionalidade brasileira, [estado civil], [profissão], portador(a) da Cédula de Identidade RG nº [número], inscrito(a) no CPF/MF sob o nº [número], residente e domiciliado(a) na [endereço completo, CEP], atualmente [recolhido(a) em / ameaçado(a) de prisão em] [local], apontando como autoridade coatora [nome/cargo da autoridade coatora, órgão a que pertence], pelos fatos e fundamentos a seguir.\n\nI - DOS FATOS\n[Narrativa]\n\nII - DO DIREITO\n[Fundamento: art. 5º, LXVIII, CF, e art. 647, CPP]\n\nIII - DOS PEDIDOS\nLiminar para soltura e, no mérito, confirmação da ordem.\n\nTermos em que, pede deferimento.\n[Local], [data]. [Advogado(a) - OAB/UF nº ___]"
+ },
+ {
+  "id": "mandado-seguranca",
+  "nome": "Mandado de Segurança",
+  "area": "Constitucional/Administrativo",
+  "requisitos": [
+   "Prazo decadencial de 120 dias",
+   "Direito líquido e certo",
+   "Ato de autoridade pública"
+  ],
+  "dicas": [
+   "Verifique o prazo decadencial de 120 dias",
+   "O direito deve ser comprovado por prova pré-constituída",
+   "Distinga individual x coletivo"
+  ],
+  "modelo": "AO JUÍZO DE DIREITO DA ___ VARA DE FAZENDA PÚBLICA\n\n[NOME COMPLETO DO IMPETRANTE], nacionalidade brasileira, [estado civil], [profissão], portador(a) da Cédula de Identidade RG nº [número], inscrito(a) no CPF/MF sob o nº [número], residente e domiciliado(a) na [endereço completo, CEP], por meio de seu(ua) advogado(a) que esta subscreve (procuração anexa), vem, respeitosamente, impetrar o presente\n\nMANDADO DE SEGURANÇA, COM PEDIDO DE LIMINAR\n\nem face de ato praticado por [autoridade coatora, cargo e órgão], pelos fatos e fundamentos a seguir.\n\nI - DOS FATOS\n[Descrição do ato ilegal]\n\nII - DO DIREITO\n[Fundamento: art. 5º, LXIX, CF, e Lei 12.016/2009]\n\nIII - DOS PEDIDOS\nLiminar e, no mérito, confirmação da segurança.\n\nTermos em que, pede deferimento.\n[Local], [data]. [Advogado(a) - OAB/UF nº ___]"
+ },
+ {
+  "id": "agravo-instrumento",
+  "nome": "Agravo de Instrumento",
+  "area": "Processo Civil",
+  "requisitos": [
+   "Cabimento nas hipóteses do art. 1.015, CPC",
+   "Interposição diretamente no tribunal",
+   "Instrução com peças obrigatórias"
+  ],
+  "dicas": [
+   "Confira o rol do art. 1.015, CPC",
+   "Junte petição inicial, decisão agravada e procuração",
+   "Peça efeito suspensivo quando cabível"
+  ],
+  "modelo": "EXCELENTÍSSIMO(A) SENHOR(A) DESEMBARGADOR(A) RELATOR(A)\n\n[NOME COMPLETO DO AGRAVANTE], nacionalidade brasileira, [estado civil], [profissão], portador(a) da Cédula de Identidade RG nº [número], inscrito(a) no CPF/MF sob o nº [número], residente e domiciliado(a) na [endereço completo, CEP], por meio de seu(ua) advogado(a) que esta subscreve (procuração anexa), vem, respeitosamente, interpor\n\nAGRAVO DE INSTRUMENTO, COM PEDIDO DE EFEITO SUSPENSIVO\n\nem face da decisão interlocutória proferida nos autos nº [número], em trâmite perante o Juízo da ___ Vara ___ da Comarca de ___, que tem como agravado(a) [NOME COMPLETO DO AGRAVADO], [qualificação completa], pelos fatos e fundamentos a seguir.\n\nI - DA TEMPESTIVIDADE E DO CABIMENTO\n[Art. 1.015, CPC]\n\nII - DOS FATOS E DA DECISÃO AGRAVADA\n[Resumo]\n\nIII - DAS RAZÕES DE REFORMA\n[Fundamentos]\n\nIV - DOS PEDIDOS\nEfeito suspensivo e provimento do recurso.\n\nTermos em que, pede deferimento.\n[Local], [data]. [Advogado(a) - OAB/UF nº ___]"
+ },
+ {
+  "id": "recurso-especial",
+  "nome": "Recurso Especial",
+  "area": "Processo Civil/Penal",
+  "requisitos": [
+   "Esgotamento das instâncias ordinárias",
+   "Violação de lei federal ou divergência jurisprudencial",
+   "Prequestionamento"
+  ],
+  "dicas": [
+   "Verifique o prequestionamento explícito",
+   "Indique o dispositivo de lei federal violado",
+   "Demonstre dissídio jurisprudencial, se for o caso"
+  ],
+  "modelo": "EXCELENTÍSSIMO(A) SENHOR(A) DESEMBARGADOR(A) PRESIDENTE\n\n[NOME COMPLETO DA PARTE], nacionalidade brasileira, [estado civil], [profissão], portador(a) da Cédula de Identidade RG nº [número], inscrito(a) no CPF/MF sob o nº [número], residente e domiciliado(a) na [endereço completo, CEP], já qualificado(a) nos autos, por meio de seu(ua) advogado(a) que esta subscreve (procuração anexa), vem, respeitosamente, interpor\n\nRECURSO ESPECIAL\n\ncom fundamento no art. 105, III, CF.\n\nRAZÕES DE RECURSO ESPECIAL\n\nI - DO CABIMENTO E DO PREQUESTIONAMENTO\n[Alínea a ou c]\n\nII - DOS FATOS E DA DECISÃO RECORRIDA\n[Resumo]\n\nIII - DAS RAZÕES DE REFORMA\n[Fundamentos]\n\nIV - DO PEDIDO\nConhecimento e provimento do recurso."
+ },
+ {
+  "id": "reclamacao-trabalhista",
+  "nome": "Reclamação Trabalhista",
+  "area": "Processo do Trabalho",
+  "requisitos": [
+   "Endereçamento à Vara do Trabalho",
+   "Qualificação das partes",
+   "Fatos e fundamentos",
+   "Pedidos líquidos"
+  ],
+  "dicas": [
+   "Verifique prescrição bienal/quinquenal (art. 7º, XXIX, CF)",
+   "Requeira justiça gratuita, se cabível"
+  ],
+  "modelo": "AO JUÍZO DA ___ VARA DO TRABALHO DE ___\n\n[NOME COMPLETO DO RECLAMANTE], nacionalidade brasileira, [estado civil], [profissão], portador(a) da Cédula de Identidade RG nº [número], inscrito(a) no CPF/MF sob o nº [número], residente e domiciliado(a) na [endereço completo, CEP], por meio de seu(ua) advogado(a) que esta subscreve (procuração anexa), vem, respeitosamente, propor\n\nRECLAMAÇÃO TRABALHISTA\n\nem face de [NOME COMPLETO/RAZÃO SOCIAL DO RECLAMADO], pessoa [física/jurídica de direito privado], inscrita no CNPJ/CPF sob o nº [número], com sede/domicílio na [endereço completo, CEP], pelos fatos e fundamentos a seguir.\n\nI - DOS FATOS\n[Descrição do vínculo e irregularidades]\n\nII - DO DIREITO\n[Fundamentos na CLT]\n\nIII - DOS PEDIDOS\na) [verba 1]; b) [verba 2]; c) honorários sucumbenciais.\n\nDá-se à causa o valor de R$ [valor]. Requer-se justiça gratuita.\n\nTermos em que, pede deferimento.\n[Local], [data]. [Advogado(a) - OAB/UF nº ___]"
+ },
+ {
+  "id": "habeas-data",
+  "nome": "Habeas Data",
+  "area": "Constitucional — Remédio Constitucional",
+  "requisitos": [
+   "Prévio requerimento administrativo negado ou não respondido no prazo legal",
+   "Direito de conhecer ou retificar dados próprios em registros ou bancos de dados públicos",
+   "Legitimidade ativa exclusiva do titular dos dados"
+  ],
+  "dicas": [
+   "Comprove a negativa (ou o silêncio) administrativo antes de ajuizar — é condição da ação",
+   "O pedido deve ser específico: conhecimento ou retificação dos dados, nunca genérico",
+   "Em regra, não há condenação em honorários se não houver má-fé (art. 21, Lei 9.507/97)"
+  ],
+  "modelo": "AO JUÍZO [DE DIREITO DA ___ VARA / FEDERAL DA ___ VARA] DA COMARCA/SEÇÃO JUDICIÁRIA DE ___\n\n[NOME COMPLETO DO IMPETRANTE], nacionalidade brasileira, [estado civil], [profissão], portador(a) da Cédula de Identidade RG nº [número], inscrito(a) no CPF/MF sob o nº [número], residente e domiciliado(a) na [endereço completo, CEP], por meio de seu(ua) advogado(a) que esta subscreve (procuração anexa), vem, respeitosamente, impetrar a presente\n\nAÇÃO DE HABEAS DATA\n\nem face de [entidade/órgão público ou pessoa jurídica de caráter público detentora dos dados], pelos fatos e fundamentos a seguir.\n\nI - DOS FATOS\n[Descrição do requerimento administrativo prévio e da negativa/omissão]\n\nII - DO DIREITO\n[Fundamento: art. 5º, LXXII, CF, e Lei 9.507/97]\n\nIII - DOS PEDIDOS\nRequer-se a concessão da ordem para [conhecer as informações constantes do registro / retificar o dado impreciso ou desatualizado].\n\nTermos em que, pede deferimento.\n[Local], [data]. [Advogado(a) - OAB/UF nº ___]"
+ },
+ {
+  "id": "mandado-injuncao",
+  "nome": "Mandado de Injunção",
+  "area": "Constitucional — Remédio Constitucional",
+  "requisitos": [
+   "Omissão de norma regulamentadora que inviabilize o exercício de direito, liberdade ou prerrogativa constitucional",
+   "Direito constitucional cujo exercício dependa dessa norma",
+   "Legitimidade do titular do direito inviabilizado"
+  ],
+  "dicas": [
+   "Identifique com precisão qual direito constitucional está inviabilizado pela ausência de regulamentação",
+   "A competência varia conforme a autoridade omissa (art. 102, I, 'q', CF, quando a omissão for do próprio Poder Público federal)",
+   "O pedido deve buscar viabilizar o exercício do direito, inclusive por analogia (Lei 13.300/2016)"
+  ],
+  "modelo": "EXCELENTÍSSIMO(A) SENHOR(A) [MINISTRO(A) RELATOR(A) / DESEMBARGADOR(A) RELATOR(A)]\n\n[NOME COMPLETO DO IMPETRANTE], nacionalidade brasileira, [estado civil], [profissão], portador(a) da Cédula de Identidade RG nº [número], inscrito(a) no CPF/MF sob o nº [número], residente e domiciliado(a) na [endereço completo, CEP], por meio de seu(ua) advogado(a) que esta subscreve (procuração anexa), vem, respeitosamente, impetrar o presente\n\nMANDADO DE INJUNÇÃO\n\nem face de [autoridade/órgão responsável pela regulamentação omissa], pelos fatos e fundamentos a seguir.\n\nI - DOS FATOS\n[Descrição da omissão normativa e do direito constitucional inviabilizado]\n\nII - DO DIREITO\n[Fundamento: art. 5º, LXXI, CF, e Lei 13.300/2016]\n\nIII - DOS PEDIDOS\nRequer-se a concessão da ordem para viabilizar o exercício do direito, liberdade ou prerrogativa inviabilizado pela omissão, [especificar a providência: aplicação de norma análoga, prazo para o órgão omisso legislar, etc.].\n\nTermos em que, pede deferimento.\n[Local], [data]. [Advogado(a) - OAB/UF nº ___]"
+ },
+ {
+  "id": "acao-popular",
+  "nome": "Ação Popular",
+  "area": "Constitucional — Remédio Constitucional",
+  "requisitos": [
+   "Qualidade de cidadão do autor (comprovada por título de eleitor)",
+   "Ato lesivo ao patrimônio público, à moralidade administrativa, ao meio ambiente ou ao patrimônio histórico e cultural",
+   "Pedido de anulação do ato e, se houver, de indenização pelo dano causado"
+  ],
+  "dicas": [
+   "Junte cópia do título de eleitor — sem isso, falta legitimidade ativa",
+   "O autor está isento de custas e do ônus da sucumbência, salvo comprovada má-fé (art. 5º, LXXIII, CF)",
+   "Descreva com precisão a lesividade do ato ao interesse público, não bastando mera ilegalidade formal"
+  ],
+  "modelo": "AO JUÍZO [DE DIREITO DA ___ VARA / FEDERAL DA ___ VARA] DA COMARCA/SEÇÃO JUDICIÁRIA DE ___\n\n[NOME COMPLETO DO AUTOR], nacionalidade brasileira, [estado civil], [profissão], portador(a) da Cédula de Identidade RG nº [número], inscrito(a) no CPF/MF sob o nº [número], título de eleitor nº [número], residente e domiciliado(a) na [endereço completo, CEP], na qualidade de cidadão(ã), por meio de seu(ua) advogado(a) que esta subscreve (procuração anexa), vem, respeitosamente, propor a presente\n\nAÇÃO POPULAR\n\nem face de [NOME DO ENTE PÚBLICO E/OU AGENTE RESPONSÁVEL PELO ATO], pelos fatos e fundamentos a seguir.\n\nI - DOS FATOS\n[Descrição do ato lesivo ao patrimônio público, à moralidade administrativa, ao meio ambiente ou ao patrimônio histórico e cultural]\n\nII - DO DIREITO\n[Fundamento: art. 5º, LXXIII, CF, e Lei 4.717/65]\n\nIII - DOS PEDIDOS\nRequer-se a citação dos réus e, ao final, a procedência da ação para: a) declarar a nulidade do ato impugnado; b) condenar os responsáveis à reparação do dano causado ao patrimônio público.\n\nDá-se à causa o valor de R$ [valor].\n\nTermos em que, pede deferimento.\n[Local], [data]. [Advogado(a) - OAB/UF nº ___]"
+ }
+]

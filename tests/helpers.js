@@ -80,7 +80,7 @@ function criarSupabaseFalso(cfg) {
 
   function consulta(tabela) {
     const filtros = [];
-    let acao = "select", payload = null, ordem = null, limite = null, unico = false;
+    let acao = "select", payload = null, ordem = null, limite = null, unico = false, faixa = null;
     const api = {
       select() { return api; },
       insert(v) { acao = "insert"; payload = v; return api; },
@@ -92,6 +92,7 @@ function criarSupabaseFalso(cfg) {
       in(c, v) { filtros.push((l) => v.includes(l[c])); return api; },
       order(c, o = {}) { ordem = [c, o.ascending !== false]; return api; },
       limit(n) { limite = n; return api; },
+      range(a, b) { faixa = [a, b]; return api; },
       maybeSingle() { unico = true; return api; },
       single() { unico = true; return api; },
       then(res, rej) {
@@ -106,6 +107,7 @@ function criarSupabaseFalso(cfg) {
         let r = db[tabela].filter((l) => filtros.every((f) => f(l)));
         if (ordem) r = [...r].sort((a, b) => (a[ordem[0]] > b[ordem[0]] ? 1 : -1) * (ordem[1] ? 1 : -1));
         if (limite) r = r.slice(0, limite);
+        if (faixa) r = r.slice(faixa[0], faixa[1] + 1);
         return Promise.resolve({ data: unico ? r[0] || null : r, error: null }).then(res, rej);
       },
     };
