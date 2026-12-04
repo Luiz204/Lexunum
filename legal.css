@@ -1,0 +1,24 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Sans:wght@400;600&display=swap');
+:root{--ink:#101826; --ink-2:#1B2A41; --parchment:#F7F4EC; --paper:#FFFEFB; --gold:#9C7A2E; --gold-bright:#B68F3B; --burgundy:#7A2E2E; --line:#DAD3C0; --text:#211D16; --text-soft:#5B5648;}
+*{box-sizing:border-box;}
+body{margin:0; background:var(--parchment); color:var(--text); font-family:'IBM Plex Sans', Arial, sans-serif; line-height:1.7; -webkit-font-smoothing:antialiased;}
+header{background:var(--ink); padding:18px 16px;}
+header .in{max-width:780px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:12px;}
+header a.marca{font-family:'Source Serif 4', Georgia, serif; font-size:22px; font-weight:600; color:#F4EFE1; text-decoration:none;}
+header a.marca em{color:var(--gold-bright); font-style:normal;}
+header a.voltar{color:#EDE7D6; font-size:14px; display:inline-flex; align-items:center; min-height:44px;}
+main{max-width:780px; margin:0 auto; padding:28px 16px 60px;}
+h1{font-family:'Source Serif 4', Georgia, serif; font-size:32px; color:var(--ink-2); margin:0 0 4px; line-height:1.2;}
+h2{font-family:'Source Serif 4', Georgia, serif; font-size:21px; color:var(--ink-2); margin:34px 0 8px;}
+h3{font-size:15px; margin:20px 0 4px; color:var(--ink-2);}
+p, li{font-size:15.5px;}
+ul{padding-left:22px;}
+.meta{color:var(--text-soft); font-size:14px; margin-bottom:22px;}
+.rascunho{background:#F6EEEE; border:1px solid #E3CACA; border-left:4px solid var(--burgundy); padding:14px 16px; border-radius:3px; font-size:14.5px; margin-bottom:26px;}
+.pendente{background:#FFF3C4; padding:0 3px; border-radius:2px;}
+table{border-collapse:collapse; width:100%; font-size:14.5px; background:var(--paper); margin:10px 0;}
+th, td{border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top;}
+.tabela{overflow-x:auto;}
+a{color:var(--ink-2);}
+footer{border-top:1px solid var(--line); padding:20px 16px 40px; text-align:center; font-size:13.5px; color:var(--text-soft);}
+footer a{margin:0 8px;}

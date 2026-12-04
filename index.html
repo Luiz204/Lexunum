@@ -190,6 +190,21 @@
   .auth-msg{font-size:12px; margin-top:6px; min-height:14px;}
   .auth-msg.err{color:var(--burgundy);}
   .auth-msg.ok{color:#43602F;}
+  .foot-legal{margin-top:6px;}
+  .foot-legal a{color:#B9AF95;}
+  .site-foot{padding:18px 34px 26px; font-size:12.5px; color:var(--text-soft); border-top:1px solid var(--line); max-width:1180px;}
+  .site-foot a{color:var(--text-soft);}
+  .landing-legal{padding:0 44px 26px; max-width:980px; width:100%; margin:0 auto; font-size:12.5px; color:#8B826C;}
+  .landing-legal a{color:#B9AF95;}
+  .aceite-check{display:flex; gap:8px; align-items:flex-start; font-size:12.5px; line-height:1.45; color:var(--text-soft); margin:2px 0 10px; cursor:pointer;}
+  .aceite-check input{width:auto !important; margin:2px 0 0 !important; flex:none;}
+  .aceite-check a{color:var(--ink-2);}
+  .modal-fundo{position:fixed; inset:0; background:rgba(16,24,38,0.55); z-index:200; display:flex; align-items:center; justify-content:center; padding:16px;}
+  .modal-fundo[hidden]{display:none;}
+  .modal{background:var(--paper); border-radius:6px; padding:24px; max-width:440px; width:100%; box-shadow:0 10px 40px rgba(0,0,0,0.3);}
+  .modal h2{font-family:var(--serif); font-size:20px; color:var(--ink-2); margin:0 0 10px;}
+  .modal p{font-size:14px; line-height:1.6; color:var(--text-soft);}
+  .modal-acoes{display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap; margin-top:12px;}
   .auth-titulo{font-family:var(--serif); font-size:17px; font-weight:600; color:var(--ink-2); margin-bottom:12px;}
   .google-btn{gap:8px; align-items:center; background:#fff;}
   .auth-ou{display:flex; align-items:center; gap:8px; font-size:11.5px; color:var(--text-soft); margin:6px 0 10px;}
@@ -294,7 +309,10 @@
     .search-wrap input, .vm-toolbar input[type=text], .auth-panel input, textarea, select{font-size:16px;}
     .auth-panel{width:min(280px, calc(100vw - 32px));}
 
-    .view{padding:20px 16px 96px;}
+    .view{padding:20px 16px 24px;}
+    .site-foot{padding:16px 16px 90px;}
+    .auth-links button{min-height:44px;}
+    .landing-legal{padding:0 22px 24px;}
     .view h1{font-size:26px;}
     .panel, .q-card, .disc-card, .ia-panel, .import-box{padding:16px;}
     .btn, select, .code-tab, .auth-btn, .q-opt, .dt-art, .nav-item, .index-row, .peca-head, .dt-cab, button.subtopic-chip, .vm-check{min-height:44px;}
@@ -382,6 +400,16 @@
     </div>
   </div>
   <div class="landing-stats" id="landingStats"></div>
+  <div class="landing-legal"><a href="termos.html">Termos de uso</a> · <a href="privacidade.html">Política de privacidade</a></div>
+</div>
+<div class="modal-fundo" id="aceiteModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="aceiteTitulo">
+    <h2 id="aceiteTitulo">Antes de continuar</h2>
+    <p>Para usar sua conta, leia e aceite os <a href="termos.html" target="_blank" rel="noopener">Termos de uso</a> e a <a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a>.</p>
+    <label class="aceite-check"><input type="checkbox" id="aceiteModalCheck"> Li e aceito os Termos de uso e a Política de privacidade.</label>
+    <div class="auth-msg" id="aceiteModalMsg"></div>
+    <div class="modal-acoes"><button class="btn ghost" id="aceiteModalSair" type="button">Sair da conta</button><button class="btn primary" id="aceiteModalOk" type="button">Aceitar e continuar</button></div>
+  </div>
 </div>
 
 <div class="shell" id="shell">
@@ -407,7 +435,8 @@
       <button class="nav-item" data-view="oficiais"><span class="ico">⇩</span> Provas oficiais (FGV)</button>
       <button class="nav-item" data-view="noticias"><span class="ico">📰</span> Notícias do Direito</button>
     </nav>
-    <div class="sidebar-foot"><span id="planoRotulo">Plano gratuito</span> · <button type="button" class="foot-link" id="verPlanos">Ver planos</button></div>
+    <div class="sidebar-foot"><span id="planoRotulo">Plano gratuito</span> · <button type="button" class="foot-link" id="verPlanos">Ver planos</button>
+      <div class="foot-legal"><a href="termos.html">Termos de uso</a> · <a href="privacidade.html">Privacidade</a></div></div>
   </aside>
 
   <main class="content">
@@ -429,7 +458,7 @@
               <input type="email" id="authEmail" placeholder="E-mail" autocomplete="email">
               <input type="password" id="authPassword" placeholder="Senha" autocomplete="current-password">
               <input type="password" id="authPassword2" placeholder="Repita a senha" autocomplete="new-password" hidden>
-              <div id="authTermosWrap" hidden></div>
+              <div id="authTermosWrap" hidden><label class="aceite-check"><input type="checkbox" id="authTermos"> <span>Li e aceito os <a href="termos.html" target="_blank" rel="noopener">Termos de uso</a> e a <a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a>.</span></label></div>
               <button class="btn primary" id="authAcao" type="button">Entrar</button>
               <div class="auth-msg" id="authMsg" role="status" aria-live="polite"></div>
               <div class="auth-links" id="authLinks"></div>
@@ -444,6 +473,7 @@
     </div>
 
     <div class="view" id="viewRoot"></div>
+    <footer class="site-foot"><a href="termos.html">Termos de uso</a> · <a href="privacidade.html">Política de privacidade</a> · <span>© Lex Unum</span></footer>
   </main>
 </div>
 <nav class="bottom-bar" id="bottomBar" aria-label="Atalhos">
@@ -1356,6 +1386,51 @@ function traduzirErroAuth(err){
   return "Não foi possível concluir agora. Tente novamente em instantes.";
 }
 
+/* ---------- Aceite dos Termos de uso e da Política de privacidade ---------- */
+const TERMOS_VERSAO = "2026-12-04";
+function validarAceiteTermos(){
+  const c = document.getElementById("authTermos");
+  if(c && c.checked) return true;
+  setAuthMsg("Para criar a conta, aceite os Termos de uso e a Política de privacidade.", false);
+  return false;
+}
+function dadosAceiteTermos(){ return { termos_versao: TERMOS_VERSAO, termos_aceitos_em: new Date().toISOString() }; }
+async function gravarAceite(user, dados){
+  try{
+    await supabaseClient.auth.updateUser({ data: dados });
+    await supabaseClient.from("perfis").upsert({ user_id: user.id, ...dados });
+  }catch(e){ /* tenta de novo no próximo login */ }
+}
+function registrarAceiteGoogle(user, json){
+  let dados = null; try{ dados = JSON.parse(json); }catch(e){}
+  if(dados && dados.termos_aceitos_em) gravarAceite(user, dados);
+}
+/* Contas sem aceite registrado (ex.: criadas pelo Google na tela de entrar) precisam aceitar antes de usar. */
+async function verificarAceite(user){
+  const meta = (user && user.user_metadata) || {};
+  if(meta.termos_aceitos_em) return true;
+  let linha = null;
+  try{
+    const { data, error } = await supabaseClient.from("perfis").select("termos_aceitos_em").eq("user_id", user.id).maybeSingle();
+    if(error) return true; // tabela ainda não criada: não bloqueia o uso
+    linha = data;
+  }catch(e){ return true; }
+  if(linha && linha.termos_aceitos_em) return true;
+  document.getElementById("aceiteModal").hidden = false;
+  return false;
+}
+document.getElementById("aceiteModalOk").addEventListener("click", async ()=>{
+  if(!document.getElementById("aceiteModalCheck").checked){
+    const m = document.getElementById("aceiteModalMsg"); m.textContent = "Marque a caixa para aceitar."; m.className = "auth-msg err"; return;
+  }
+  if(state.usuario) await gravarAceite(state.usuario, dadosAceiteTermos());
+  document.getElementById("aceiteModal").hidden = true;
+});
+document.getElementById("aceiteModalSair").addEventListener("click", ()=>{
+  document.getElementById("aceiteModal").hidden = true;
+  document.getElementById("authSignOut").click();
+});
+
 const auth = { modo: "entrar" }; // entrar | cadastrar | esqueci | nova-senha
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 function urlRetorno(extra){ return location.origin + location.pathname + (extra || ""); }
@@ -1473,6 +1548,7 @@ async function onAuthChanged(user){
   document.getElementById("authLoggedOut").style.display = "none";
   document.getElementById("authLoggedIn").style.display = "block";
   document.getElementById("authUserEmail").textContent = user.email;
+  verificarAceite(user);
   await carregarDadosDoUsuario();
   render();
 }
@@ -3054,6 +3130,8 @@ function attachNoticiasEvents(){
   document.getElementById("landingEnter").addEventListener("click", ()=>entrar(null,false));
   document.getElementById("landingSimulado").addEventListener("click", ()=>entrar("simulado",false));
   document.getElementById("landingLogin").addEventListener("click", ()=>entrar(null,true));
+  const params = new URLSearchParams(location.search);
+  if(params.has("planos")) entrar("planos", false);
 })();
 
 modoAuth("entrar");
