@@ -178,7 +178,7 @@ function carregarApp(op = {}) {
       w.fetch = async (url, opcoes = {}) => {
         const s = String(url);
         if (s.includes("neon.tech")) {
-          if (op.semRede) throw new TypeError("Failed to fetch");
+          if (op.semRede || op.neonFora) throw new TypeError("Failed to fetch");
           return neonFetch(s, opcoes, neonLog);
         }
         outrosFetch.push({ url: s, opcoes });

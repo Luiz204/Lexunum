@@ -12,7 +12,7 @@ Rode antes os build.py (eles geram scripts/*/saida/*.json). Duas formas de publi
 2) Gerando um arquivo SQL para colar no SQL Editor do Supabase:
      python scripts\publicar_supabase.py --sql conteudo.sql
 
-Opções: --so questoes | --so doutrinas ; --remover-antigos (apaga linhas que não existem mais no build).
+Opções: --so questoes | doutrinas | pratica_enunciados | pratica_espelhos ; --remover-antigos (apaga linhas que não existem mais no build).
 """
 import argparse, json, os, sys, urllib.error, urllib.request
 
@@ -22,16 +22,25 @@ FONTES = {
                  ["id", "materia", "nivel", "enunciado", "alternativas", "explicacoes", "correta", "comentario", "refs", "gratuita", "ordem"]),
     "doutrinas": (os.path.join(AQUI, "doutrinas", "saida", "doutrinas.json"), "materia,ordem",
                   ["materia", "ordem", "titulo", "dados", "gratuita"]),
+    # prática de 2ª fase (gerada por scripts/pratica/build.py); os espelhos dependem dos enunciados
+    "pratica_enunciados": (os.path.join(AQUI, "pratica", "saida", "pratica.json#enunciados"), "id",
+                           ["id", "tipo", "area", "titulo", "peca", "enunciado", "nota_maxima", "ordem"]),
+    "pratica_espelhos": (os.path.join(AQUI, "pratica", "saida", "pratica.json#espelhos"), "enunciado_id",
+                         ["enunciado_id", "itens"]),
 }
-JSONB = {"alternativas", "explicacoes", "dados"}
+JSONB = {"alternativas", "explicacoes", "dados", "itens"}
 ARRAYS = {"refs"}
 
 
 def ler(tabela):
     caminho, chave, colunas = FONTES[tabela]
+    caminho, _, parte = caminho.partition("#")
     if not os.path.exists(caminho):
-        sys.exit(f"Arquivo {caminho} não existe. Rode antes: python scripts\\{tabela}\\build.py")
+        pasta = os.path.basename(os.path.dirname(os.path.dirname(caminho)))
+        sys.exit(f"Arquivo {caminho} não existe. Rode antes: python scripts\\{pasta}\\build.py")
     linhas = json.load(open(caminho, encoding="utf-8"))
+    if parte:
+        linhas = linhas[parte]
     return [{c: l.get(c) for c in colunas} for l in linhas], chave, colunas
 
 
@@ -56,10 +65,10 @@ def gerar_sql(tabelas, arquivo, remover):
                 f.write(f"insert into public.{t} ({', '.join(colunas)}) values\n{valores}\n"
                         f"on conflict ({chave}) do update set {sets}, atualizado_em = now();\n")
             if remover:
-                if t == "questoes":
+                if t in ("questoes", "pratica_enunciados"):
                     ids = ",".join(literal(l["id"], "id") for l in linhas)
-                    f.write(f"delete from public.questoes where id not in ({ids});\n")
-                else:
+                    f.write(f"delete from public.{t} where id not in ({ids});\n")
+                elif t == "doutrinas":
                     pares = ",".join(f"({literal(l['materia'], 'materia')},{l['ordem']})" for l in linhas)
                     f.write(f"delete from public.doutrinas where (materia, ordem) not in ({pares});\n")
             print(f"{t}: {len(linhas)} linhas")

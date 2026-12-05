@@ -120,13 +120,31 @@ test("Questões: parser do PDF reconhece o formato do modelo", async () => {
   assert.strictEqual(r.questoes[0].nivel, "dificil");
 });
 
-test("contingência: sem rede, Vade Mecum e Jurisprudência usam a seleção curada", async () => {
-  const app = carregarApp({ semRede: true });
+test("contingência: com o acervo fora do ar, Vade Mecum e Jurisprudência usam a seleção curada", async () => {
+  const app = carregarApp({ neonFora: true });
   ir(app, "vademecum");
-  await estabilizar();
+  await estabilizar(15);
   assert.match(texto(app), /acervo completo está indisponível/);
   assert.ok(app.doc.getElementById("vmSearchCurado"));
+  assert.match(texto(app), /Constituição Federal/);
   ir(app, "jurisprudencia");
-  await estabilizar();
+  await estabilizar(15);
   assert.match(texto(app), /Exibindo a seleção curada/);
+});
+
+test("contingência: sem rede nenhuma, a tela avisa em vez de quebrar", async () => {
+  const app = carregarApp({ semRede: true });
+  ir(app, "vademecum");
+  await estabilizar(15);
+  assert.match(texto(app), /acervo completo está indisponível/);
+  assert.match(texto(app), /verifique sua conexão/);
+  assert.deepStrictEqual(app.erros, []);
+});
+
+test("notas de estudo curadas aparecem no Vade Mecum com o acervo no ar", async () => {
+  const app = carregarApp();
+  ir(app, "vademecum");
+  await estabilizar(15);
+  assert.ok(Object.keys(app.w.eval("NOTAS_CURADAS")).length > 50);
+  assert.match(texto(app), /Nota de estudo/);
 });

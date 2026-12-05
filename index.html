@@ -250,6 +250,23 @@
   .cookies p{font-size:13px; line-height:1.55; color:var(--text-soft); margin:0 0 12px;}
   .cookies-acoes{display:flex; gap:8px; justify-content:flex-end;}
   .site-foot .foot-link{color:var(--text-soft);}
+  .pr-aviso{font-weight:600; color:var(--burgundy);}
+  .pr-card{background:var(--paper); border:1px solid var(--line); border-radius:3px; padding:16px 18px; margin-bottom:10px; display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap;}
+  .pr-card h3{font-family:var(--serif); font-size:16px; margin:0; color:var(--ink-2);}
+  .pr-card .nota-ant{font-size:12.5px; color:var(--text-soft);}
+  .pr-enunciado{background:var(--paper); border:1px solid var(--line); border-left:3px solid var(--gold); padding:16px 18px; font-size:14.5px; line-height:1.7; margin-bottom:14px;}
+  .pr-editor{width:100%; min-height:420px; font-family:var(--serif); font-size:15px; line-height:1.7; padding:14px; border:1px solid var(--line); border-radius:4px; background:#fff; resize:vertical;}
+  .pr-editor.curto{min-height:200px;}
+  .pr-rodape{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin:8px 0 16px; font-size:12.5px; color:var(--text-soft);}
+  .pr-nota{font-family:var(--serif); font-size:40px; font-weight:600; color:var(--ink-2);}
+  .pr-situacao{display:inline-block; font-size:11px; font-weight:600; padding:2px 8px; border-radius:10px;}
+  .pr-situacao.atendido{background:#EEF3EA; color:#43602F;} .pr-situacao.parcial{background:#F6EFD9; color:#7A5B12;} .pr-situacao.nao_atendido{background:#F6E9E9; color:var(--burgundy);}
+  .pr-item{border-top:1px solid var(--line); padding:12px 0; font-size:13.5px; line-height:1.55;}
+  .pr-item .topo{display:flex; justify-content:space-between; gap:10px; font-weight:600; color:var(--ink-2);}
+  .pr-item .coment{color:var(--text-soft); margin-top:4px;}
+  .pr-chips{display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 12px;}
+  .pr-chips span{font-size:12.5px; padding:4px 10px; border-radius:14px; background:#F6E9E9; color:var(--burgundy);}
+  .pr-carregando{padding:22px; text-align:center; color:var(--text-soft); font-size:14px;}
   .modal-fundo{position:fixed; inset:0; background:rgba(16,24,38,0.55); z-index:200; display:flex; align-items:center; justify-content:center; padding:16px;}
   .modal-fundo[hidden]{display:none;}
   .modal{background:var(--paper); border-radius:6px; padding:24px; max-width:440px; width:100%; box-shadow:0 10px 40px rgba(0,0,0,0.3);}
@@ -507,6 +524,7 @@
       <button class="nav-item" data-view="pecas"><span class="ico">✉</span> Peças processuais</button>
       <button class="nav-item" data-view="questoes"><span class="ico">✓</span> Banco de questões</button>
       <button class="nav-item" data-view="simulado"><span class="ico">⏱</span> Simulado OAB</button>
+      <button class="nav-item" data-view="pratica"><span class="ico">✍</span> Correção de peças (IA)</button>
       <button class="nav-item" data-view="oficiais"><span class="ico">⇩</span> Provas oficiais (FGV)</button>
       <button class="nav-item" data-view="noticias"><span class="ico">📰</span> Notícias do Direito</button>
     </nav>
@@ -559,7 +577,7 @@
   <button type="button" data-view="vademecum"><span class="bb-ico">§</span>Vade Mecum</button>
 </nav>
 
-<script type="application/json" id="contagens">{"doutrinas": 94, "materias_doutrina": 20, "materias_questoes": 20, "pecas": 88, "questoes": 455, "questoes_por_materia": {"Direito Administrativo": 25, "Direito Ambiental": 10, "Direito Civil": 32, "Direito Constitucional": 31, "Direito Eleitoral": 30, "Direito Empresarial": 26, "Direito Financeiro": 30, "Direito Internacional": 10, "Direito Penal": 31, "Direito Previdenciário": 11, "Direito Processual Civil": 31, "Direito Processual Penal": 29, "Direito Processual do Trabalho": 20, "Direito Tributário": 26, "Direito da Criança e do Adolescente": 12, "Direito do Consumidor": 13, "Direito do Trabalho": 26, "Direitos Humanos": 15, "Filosofia do Direito": 8, "Ética Profissional": 39}}</script>
+<script type="application/json" id="contagens">{"doutrinas": 94, "materias_doutrina": 20, "materias_questoes": 20, "pecas": 88, "pratica": 21, "questoes": 455, "questoes_por_materia": {"Direito Administrativo": 25, "Direito Ambiental": 10, "Direito Civil": 32, "Direito Constitucional": 31, "Direito Eleitoral": 30, "Direito Empresarial": 26, "Direito Financeiro": 30, "Direito Internacional": 10, "Direito Penal": 31, "Direito Previdenciário": 11, "Direito Processual Civil": 31, "Direito Processual Penal": 29, "Direito Processual do Trabalho": 20, "Direito Tributário": 26, "Direito da Criança e do Adolescente": 12, "Direito do Consumidor": 13, "Direito do Trabalho": 26, "Direitos Humanos": 15, "Filosofia do Direito": 8, "Ética Profissional": 39}}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -572,134 +590,6 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs
 
 /* ============================= DADOS ============================= */
 
-const CODIGOS = {
-  CF: {nome:"Constituição Federal", oficial:"https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm", artigos:[
-    {num:"Art. 1º", texto:"A República Federativa do Brasil, formada pela união indissolúvel dos Estados e Municípios e do Distrito Federal, constitui-se em Estado Democrático de Direito e tem como fundamentos: I - a soberania; II - a cidadania; III - a dignidade da pessoa humana; IV - os valores sociais do trabalho e da livre iniciativa; V - o pluralismo político.", nota:"Fundamentos da República — recorrente em provas de 1ª fase da OAB, Direito Constitucional."},
-    {num:"Art. 3º", texto:"Constituem objetivos fundamentais da República Federativa do Brasil: I - construir uma sociedade livre, justa e solidária; II - garantir o desenvolvimento nacional; III - erradicar a pobreza e a marginalização e reduzir as desigualdades sociais e regionais; IV - promover o bem de todos, sem preconceitos de origem, raça, sexo, cor, idade e quaisquer outras formas de discriminação.", nota:"Objetivos fundamentais — não confundir com os fundamentos do art. 1º."},
-    {num:"Art. 4º", texto:"A República Federativa do Brasil rege-se nas suas relações internacionais pelos seguintes princípios: I - independência nacional; II - prevalência dos direitos humanos; III - autodeterminação dos povos; IV - não-intervenção; V - igualdade entre os Estados; VI - defesa da paz; VII - solução pacífica dos conflitos; VIII - repúdio ao terrorismo e ao racismo; IX - cooperação entre os povos para o progresso da humanidade; X - concessão de asilo político.", nota:"Princípios das relações internacionais do Brasil."},
-    {num:"Art. 5º, caput", texto:"Todos são iguais perante a lei, sem distinção de qualquer natureza, garantindo-se aos brasileiros e aos estrangeiros residentes no País a inviolabilidade do direito à vida, à liberdade, à igualdade, à segurança e à propriedade.", nota:"Base do princípio da isonomia; combine com os incisos para questões de direitos e garantias fundamentais."},
-    {num:"Art. 5º, XXXV", texto:"A lei não excluirá da apreciação do Poder Judiciário lesão ou ameaça a direito.", nota:"Princípio da inafastabilidade da jurisdição."},
-    {num:"Art. 5º, LIV", texto:"Ninguém será privado da liberdade ou de seus bens sem o devido processo legal.", nota:"Princípio do devido processo legal — pilar do processo civil e penal."},
-    {num:"Art. 5º, LV", texto:"Aos litigantes, em processo judicial ou administrativo, e aos acusados em geral são assegurados o contraditório e ampla defesa, com os meios e recursos a ela inerentes.", nota:"Contraditório e ampla defesa."},
-    {num:"Art. 5º, LVII", texto:"Ninguém será considerado culpado até o trânsito em julgado de sentença penal condenatória.", nota:"Princípio da presunção de inocência (não culpabilidade)."},
-    {num:"Art. 5º, LXVIII", texto:"Conceder-se-á habeas corpus sempre que alguém sofrer ou se achar ameaçado de sofrer violência ou coação em sua liberdade de locomoção, por ilegalidade ou abuso de poder.", nota:"Fundamento constitucional do habeas corpus."},
-    {num:"Art. 5º, LXIX", texto:"Conceder-se-á mandado de segurança para proteger direito líquido e certo, não amparado por habeas corpus ou habeas data, quando o responsável pela ilegalidade ou abuso de poder for autoridade pública ou agente de pessoa jurídica no exercício de atribuições do Poder Público.", nota:"Fundamento constitucional do mandado de segurança."},
-    {num:"Art. 6º", texto:"São direitos sociais a educação, a saúde, a alimentação, o trabalho, a moradia, o transporte, o lazer, a segurança, a previdência social, a proteção à maternidade e à infância, a assistência aos desamparados, na forma desta Constituição.", nota:"Rol dos direitos sociais."},
-    {num:"Art. 18", texto:"A organização político-administrativa da República Federativa do Brasil compreende a União, os Estados, o Distrito Federal e os Municípios, todos autônomos, nos termos desta Constituição.", nota:"Forma federativa de Estado."},
-    {num:"Art. 37, caput", texto:"A administração pública direta e indireta de qualquer dos Poderes da União, dos Estados, do Distrito Federal e dos Municípios obedecerá aos princípios de legalidade, impessoalidade, moralidade, publicidade e eficiência.", nota:"Princípios LIMPE — base de todo o Direito Administrativo."},
-    {num:"Art. 60, § 4º", texto:"Não será objeto de deliberação a proposta de emenda tendente a abolir: I - a forma federativa de Estado; II - o voto direto, secreto, universal e periódico; III - a separação dos Poderes; IV - os direitos e garantias individuais.", nota:"Cláusulas pétreas."},
-    {num:"Art. 102, I, a", texto:"Compete ao Supremo Tribunal Federal, precipuamente, a guarda da Constituição, cabendo-lhe: processar e julgar, originariamente, a ação direta de inconstitucionalidade de lei ou ato normativo federal ou estadual, e a ação declaratória de constitucionalidade de lei ou ato normativo federal.", nota:"Competência do STF em controle concentrado."},
-    {num:"Art. 105, III", texto:"Compete ao Superior Tribunal de Justiça julgar, em recurso especial, as causas decididas, em única ou última instância, pelos Tribunais Regionais Federais ou pelos tribunais dos Estados, do Distrito Federal e Territórios, quando a decisão recorrida contrariar tratado ou lei federal, julgar válido ato de governo local contestado em face de lei federal, ou der à lei federal interpretação divergente da que lhe haja atribuído outro tribunal.", nota:"Fundamento constitucional do recurso especial."}
-  ]},
-  CC: {nome:"Código Civil", oficial:"https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm", artigos:[
-    {num:"Art. 1º", texto:"Toda pessoa é capaz de direitos e deveres na ordem civil.", nota:"Abertura da Parte Geral — personalidade civil."},
-    {num:"Art. 2º", texto:"A personalidade civil da pessoa começa do nascimento com vida; mas a lei põe a salvo, desde a concepção, os direitos do nascituro.", nota:"Teoria natalista e proteção do nascituro."},
-    {num:"Art. 3º", texto:"São absolutamente incapazes de exercer pessoalmente os atos da vida civil os menores de 16 (dezesseis) anos.", nota:"Incapacidade absoluta."},
-    {num:"Art. 4º", texto:"São incapazes, relativamente a certos atos ou à maneira de os exercer: I - os maiores de dezesseis e menores de dezoito anos; II - os ébrios habituais e os viciados em tóxico; III - aqueles que, por causa transitória ou permanente, não puderem exprimir sua vontade; IV - os pródigos.", nota:"Incapacidade relativa — atenção à redação após o Estatuto da Pessoa com Deficiência."},
-    {num:"Art. 44", texto:"São pessoas jurídicas de direito privado: I - as associações; II - as sociedades; III - as fundações; IV - as organizações religiosas; V - os partidos políticos; VI - as empresas individuais de responsabilidade limitada.", nota:"Rol de pessoas jurídicas de direito privado."},
-    {num:"Art. 104", texto:"A validade do negócio jurídico requer: I - agente capaz; II - objeto lícito, possível, determinado ou determinável; III - forma prescrita ou não defesa em lei.", nota:"Requisitos de validade do negócio jurídico."},
-    {num:"Art. 166", texto:"É nulo o negócio jurídico quando: I - celebrado por pessoa absolutamente incapaz; II - for ilícito, impossível ou indeterminável o seu objeto; III - o motivo determinante, comum a ambas as partes, for ilícito.", nota:"Hipóteses de nulidade absoluta do negócio jurídico."},
-    {num:"Art. 186", texto:"Aquele que, por ação ou omissão voluntária, negligência ou imprudência, violar direito e causar dano a outrem, ainda que exclusivamente moral, comete ato ilícito.", nota:"Base da responsabilidade civil subjetiva."},
-    {num:"Art. 187", texto:"Também comete ato ilícito o titular de um direito que, ao exercê-lo, excede manifestamente os limites impostos pelo seu fim econômico ou social, pela boa-fé ou pelos bons costumes.", nota:"Abuso de direito."},
-    {num:"Art. 206, § 3º, V", texto:"Prescreve em três anos a pretensão de reparação civil.", nota:"Prazo prescricional da responsabilidade civil."},
-    {num:"Art. 389", texto:"Não cumprida a obrigação, responde o devedor por perdas e danos, mais juros e atualização monetária segundo índices oficiais regularmente estabelecidos, e honorários de advogado.", nota:"Base da responsabilidade contratual (inadimplemento)."},
-    {num:"Art. 421", texto:"A liberdade contratual será exercida nos limites da função social do contrato.", nota:"Princípio da função social do contrato."},
-    {num:"Art. 422", texto:"Os contratantes são obrigados a guardar, assim na conclusão do contrato, como em sua execução, os princípios de probidade e boa-fé.", nota:"Boa-fé objetiva."},
-    {num:"Art. 441", texto:"A coisa recebida em virtude de contrato comutativo pode ser enjeitada por vícios ou defeitos ocultos, que a tornem imprópria ao uso a que é destinada, ou lhe diminuam o valor.", nota:"Vícios redibitórios."},
-    {num:"Art. 927", texto:"Aquele que, por ato ilícito, causar dano a outrem, fica obrigado a repará-lo. Parágrafo único: Haverá obrigação de reparar o dano, independentemente de culpa, nos casos especificados em lei, ou quando a atividade normalmente desenvolvida pelo autor do dano implicar, por sua natureza, risco para os direitos de outrem.", nota:"Responsabilidade subjetiva (caput) e objetiva por risco (parágrafo único)."},
-    {num:"Art. 932", texto:"São também responsáveis pela reparação civil: I - os pais, pelos filhos menores; II - o empregador, por seus empregados; III - os donos de hotéis, por seus hóspedes.", nota:"Responsabilidade civil por ato de terceiro."},
-    {num:"Art. 1.511", texto:"O casamento estabelece comunhão plena de vida, com base na igualdade de direitos e deveres dos cônjuges.", nota:"Base do Direito de Família."},
-    {num:"Art. 1.723", texto:"É reconhecida como entidade familiar a união estável entre o homem e a mulher, configurada na convivência pública, contínua e duradoura e estabelecida com o objetivo de constituição de família.", nota:"União estável — o STF estendeu esse regime também a casais do mesmo sexo."},
-    {num:"Art. 1.784", texto:"Aberta a sucessão, a herança transmite-se, desde logo, aos herdeiros legítimos e testamentários.", nota:"Princípio de saisine."},
-    {num:"Art. 1.829", texto:"A sucessão legítima defere-se na ordem seguinte: I - aos descendentes, em concorrência com o cônjuge sobrevivente; II - aos ascendentes, em concorrência com o cônjuge; III - ao cônjuge sobrevivente; IV - aos colaterais.", nota:"Ordem de vocação hereditária — muito cobrada."}
-  ]},
-  CP: {nome:"Código Penal", oficial:"https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm", artigos:[
-    {num:"Art. 1º", texto:"Não há crime sem lei anterior que o defina. Não há pena sem prévia cominação legal.", nota:"Princípio da legalidade/anterioridade penal."},
-    {num:"Art. 2º", texto:"Ninguém pode ser punido por fato que lei posterior deixa de considerar crime, cessando em virtude dela a execução e os efeitos penais da sentença condenatória. Parágrafo único: A lei posterior, que de qualquer modo favorecer o agente, aplica-se aos fatos anteriores, ainda que decididos por sentença condenatória transitada em julgado.", nota:"Retroatividade da lei penal mais benéfica."},
-    {num:"Art. 14", texto:"Diz-se o crime: I - consumado, quando nele se reúnem todos os elementos de sua definição legal; II - tentado, quando, iniciada a execução, não se consuma por circunstâncias alheias à vontade do agente.", nota:"Distinção crime consumado x tentado."},
-    {num:"Art. 18", texto:"Diz-se o crime: I - doloso, quando o agente quis o resultado ou assumiu o risco de produzi-lo; II - culposo, quando o agente deu causa ao resultado por imprudência, negligência ou imperícia.", nota:"Distinção dolo x culpa."},
-    {num:"Art. 21", texto:"O desconhecimento da lei é inescusável. O erro sobre a ilicitude do fato, se inevitável, isenta de pena; se evitável, poderá diminuí-la de um sexto a um terço.", nota:"Erro de proibição."},
-    {num:"Art. 23", texto:"Não há crime quando o agente pratica o fato: I - em estado de necessidade; II - em legítima defesa; III - em estrito cumprimento de dever legal ou no exercício regular de direito.", nota:"Rol das excludentes de ilicitude."},
-    {num:"Art. 24", texto:"Considera-se em estado de necessidade quem pratica o fato para salvar de perigo atual, que não provocou por sua vontade, nem podia de outro modo evitar, direito próprio ou alheio, cujo sacrifício, nas circunstâncias, não era razoável exigir-se.", nota:"Requisitos do estado de necessidade."},
-    {num:"Art. 25", texto:"Entende-se em legítima defesa quem, usando moderadamente dos meios necessários, repele injusta agressão, atual ou iminente, a direito seu ou de outrem.", nota:"Requisitos da legítima defesa."},
-    {num:"Art. 26", texto:"É isento de pena o agente que, por doença mental ou desenvolvimento mental incompleto ou retardado, era, ao tempo da ação ou da omissão, inteiramente incapaz de entender o caráter ilícito do fato.", nota:"Inimputabilidade por doença mental."},
-    {num:"Art. 29", texto:"Quem, de qualquer modo, concorre para o crime incide nas penas a este cominadas, na medida de sua culpabilidade.", nota:"Concurso de pessoas."},
-    {num:"Art. 33", texto:"A pena de reclusão deve ser cumprida em regime fechado, semiaberto ou aberto. A de detenção, em regime semiaberto, ou aberto, salvo necessidade de transferência a regime fechado.", nota:"Regimes de cumprimento de pena."},
-    {num:"Art. 44", texto:"As penas restritivas de direitos são autônomas e substituem as privativas de liberdade, quando aplicada pena privativa de liberdade não superior a quatro anos e o crime não for cometido com violência ou grave ameaça à pessoa.", nota:"Requisitos das penas restritivas de direitos."},
-    {num:"Art. 59", texto:"O juiz, atendendo à culpabilidade, aos antecedentes, à conduta social, à personalidade do agente, aos motivos, às circunstâncias e consequências do crime, estabelecerá as penas aplicáveis dentre as cominadas.", nota:"Primeira fase da dosimetria da pena (circunstâncias judiciais)."},
-    {num:"Art. 68", texto:"A pena-base será fixada atendendo-se ao critério do art. 59 deste Código; em seguida serão consideradas as circunstâncias atenuantes e agravantes; por último, as causas de diminuição e de aumento.", nota:"Sistema trifásico de dosimetria da pena."},
-    {num:"Art. 121", texto:"Matar alguém: Pena - reclusão, de seis a vinte anos.", nota:"Homicídio simples."},
-    {num:"Art. 129", texto:"Ofender a integridade corporal ou a saúde de outrem: Pena - detenção, de três meses a um ano.", nota:"Lesão corporal."},
-    {num:"Art. 155", texto:"Subtrair, para si ou para outrem, coisa alheia móvel: Pena - reclusão, de um a quatro anos, e multa.", nota:"Furto."},
-    {num:"Art. 157", texto:"Subtrair coisa móvel alheia, para si ou para outrem, mediante grave ameaça ou violência a pessoa, ou depois de havê-la, por qualquer meio, reduzido à impossibilidade de resistência: Pena - reclusão, de quatro a dez anos, e multa.", nota:"Roubo — distinção do furto."},
-    {num:"Art. 171", texto:"Obter, para si ou para outrem, vantagem ilícita, em prejuízo alheio, induzindo ou mantendo alguém em erro, mediante artifício, ardil, ou qualquer outro meio fraudulento: Pena - reclusão, de um a cinco anos, e multa.", nota:"Estelionato — compare com apropriação indébita (art. 168)."}
-  ]},
-  CPC: {nome:"Código de Processo Civil", oficial:"https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm", artigos:[
-    {num:"Art. 1º", texto:"O processo civil será ordenado, disciplinado e interpretado conforme os valores e as normas fundamentais estabelecidos na Constituição da República Federativa do Brasil.", nota:"Constitucionalização do processo civil."},
-    {num:"Art. 139", texto:"O juiz dirigirá o processo conforme as disposições deste Código, incumbindo-lhe: I - assegurar às partes igualdade de tratamento; II - velar pela duração razoável do processo.", nota:"Poderes de direção do processo pelo juiz."},
-    {num:"Art. 219", texto:"Na contagem de prazo em dias, estabelecido por lei ou pelo juiz, computar-se-ão somente os dias úteis.", nota:"Contagem de prazos processuais em dias úteis."},
-    {num:"Art. 240", texto:"A citação válida, ainda quando ordenada por juízo incompetente, induz litispendência, torna litigiosa a coisa e constitui em mora o devedor.", nota:"Efeitos da citação válida."},
-    {num:"Art. 300", texto:"A tutela de urgência será concedida quando houver elementos que evidenciem a probabilidade do direito e o perigo de dano ou o risco ao resultado útil do processo.", nota:"Requisitos da tutela de urgência."},
-    {num:"Art. 319", texto:"A petição inicial indicará: I - o juízo a que é dirigida; II - os nomes, os estados civis, as profissões, o número de inscrição no CPF ou CNPJ, o endereço eletrônico, o domicílio e a residência do autor e do réu; III - o fato e os fundamentos jurídicos do pedido; IV - o pedido com as suas especificações; V - o valor da causa; VI - as provas com que o autor pretende demonstrar a verdade dos fatos alegados; VII - a opção do autor pela realização ou não de audiência de conciliação ou de mediação.", nota:"Requisitos essenciais da petição inicial."},
-    {num:"Art. 320", texto:"A petição inicial será instruída com os documentos indispensáveis à propositura da ação.", nota:"Documentos indispensáveis à inicial."},
-    {num:"Art. 321", texto:"O juiz, ao verificar que a petição inicial não preenche os requisitos dos arts. 319 e 320, ou que apresenta defeitos e irregularidades capazes de dificultar o julgamento de mérito, determinará que o autor, no prazo de 15 (quinze) dias, a emende ou a complete.", nota:"Emenda à petição inicial."},
-    {num:"Art. 335", texto:"O réu poderá oferecer contestação, por petição, no prazo de 15 (quinze) dias, cujo termo inicial será a data da audiência de conciliação ou de mediação, ou de sua última sessão, quando não houver autocomposição.", nota:"Prazo e termo inicial da contestação."},
-    {num:"Art. 337", texto:"Incumbe ao réu, antes de discutir o mérito, alegar: I - inexistência ou nulidade da citação; II - incompetência absoluta e relativa; III - incorreção do valor da causa; ... XI - convenção de arbitragem.", nota:"Rol de preliminares da contestação."},
-    {num:"Art. 341", texto:"Incumbe também ao réu manifestar-se precisamente sobre as alegações de fato constantes da petição inicial, presumindo-se verdadeiras as não impugnadas.", nota:"Ônus da impugnação especificada."},
-    {num:"Art. 373", texto:"O ônus da prova incumbe: I - ao autor, quanto ao fato constitutivo de seu direito; II - ao réu, quanto à existência de fato impeditivo, modificativo ou extintivo do direito do autor.", nota:"Distribuição estática do ônus da prova."},
-    {num:"Art. 485", texto:"O juiz não resolverá o mérito quando: I - indeferir a petição inicial; II - o processo ficar parado durante mais de 1 (um) ano por negligência das partes; VI - verificar ausência de legitimidade ou de interesse processual.", nota:"Hipóteses de extinção sem resolução de mérito."},
-    {num:"Art. 487", texto:"Haverá resolução de mérito quando o juiz: I - acolher ou rejeitar o pedido formulado na ação ou na reconvenção; II - decidir, de ofício ou a requerimento, sobre a ocorrência de decadência ou prescrição.", nota:"Hipóteses de sentença com resolução de mérito."},
-    {num:"Art. 1.009", texto:"Da sentença cabe apelação.", nota:"Cabimento do recurso de apelação."},
-    {num:"Art. 1.015", texto:"Cabe agravo de instrumento contra as decisões interlocutórias que versarem sobre: I - tutelas provisórias; II - mérito do processo; ... IX - liberação de caução.", nota:"Rol de cabimento do agravo de instrumento."}
-  ]},
-  CPP: {nome:"Código de Processo Penal", oficial:"https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm", artigos:[
-    {num:"Art. 5º", texto:"Nos crimes de ação pública, o inquérito policial será iniciado: I - de ofício; II - mediante requisição da autoridade judiciária ou do Ministério Público, ou a requerimento do ofendido ou de quem tiver qualidade para representá-lo.", nota:"Instauração do inquérito policial."},
-    {num:"Art. 41", texto:"A denúncia ou queixa conterá a exposição do fato criminoso, com todas as suas circunstâncias, a qualificação do acusado, a classificação do crime e, quando necessário, o rol de testemunhas.", nota:"Requisitos da denúncia/queixa."},
-    {num:"Art. 155", texto:"O juiz formará sua convicção pela livre apreciação da prova produzida em contraditório judicial, não podendo fundamentar sua decisão exclusivamente nos elementos informativos colhidos na investigação.", nota:"Sistema do livre convencimento motivado e limites ao uso do inquérito."},
-    {num:"Art. 282", texto:"As medidas cautelares previstas neste Título deverão ser aplicadas observando-se a necessidade para aplicação da lei penal, para a investigação ou a instrução criminal e, nos casos expressamente previstos, para evitar a prática de infrações penais.", nota:"Princípios das medidas cautelares pessoais."},
-    {num:"Art. 302", texto:"Considera-se em flagrante delito quem: I - está cometendo a infração penal; II - acaba de cometê-la; III - é perseguido, logo após, pela autoridade, pelo ofendido ou por qualquer pessoa; IV - é encontrado, logo depois, com instrumentos, armas, objetos ou papéis que façam presumir ser ele autor da infração.", nota:"Modalidades de flagrante delito."},
-    {num:"Art. 312", texto:"A prisão preventiva poderá ser decretada como garantia da ordem pública, da ordem econômica, por conveniência da instrução criminal, ou para assegurar a aplicação da lei penal, quando houver prova da existência do crime e indício suficiente de autoria e de perigo gerado pelo estado de liberdade do imputado.", nota:"Requisitos da prisão preventiva."},
-    {num:"Art. 319", texto:"São medidas cautelares diversas da prisão: I - comparecimento periódico em juízo; II - proibição de acesso ou frequência a determinados lugares; III - proibição de manter contato com pessoa determinada; IV - proibição de ausentar-se da Comarca.", nota:"Rol de medidas cautelares diversas da prisão."},
-    {num:"Art. 386", texto:"O juiz absolverá o réu, mencionando a causa na parte dispositiva, desde que reconheça: I - estar provada a inexistência do fato; II - não haver prova da existência do fato; VI - existirem circunstâncias que excluam o crime ou isentem o réu de pena.", nota:"Hipóteses de sentença absolutória."},
-    {num:"Art. 647", texto:"Dar-se-á habeas corpus sempre que alguém sofrer ou se achar na iminência de sofrer violência ou coação ilegal na sua liberdade de ir e vir.", nota:"Fundamento infraconstitucional do habeas corpus."}
-  ]},
-  CLT: {nome:"Consolidação das Leis do Trabalho", oficial:"https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm", artigos:[
-    {num:"Art. 2º", texto:"Considera-se empregador a empresa, individual ou coletiva, que, assumindo os riscos da atividade econômica, admite, assalaria e dirige a prestação pessoal de serviço.", nota:"Conceito de empregador."},
-    {num:"Art. 3º", texto:"Considera-se empregado toda pessoa física que prestar serviços de natureza não eventual a empregador, sob a dependência deste e mediante salário.", nota:"Elementos da relação de emprego."},
-    {num:"Art. 9º", texto:"Serão nulos de pleno direito os atos praticados com o objetivo de desvirtuar, impedir ou fraudar a aplicação dos preceitos contidos na presente Consolidação.", nota:"Princípio da proteção contra fraudes trabalhistas."},
-    {num:"Art. 58", texto:"A duração normal do trabalho, para os empregados em qualquer atividade privada, não excederá de 8 (oito) horas diárias, desde que não seja fixado expressamente outro limite.", nota:"Jornada de trabalho padrão."},
-    {num:"Art. 59", texto:"A duração normal do trabalho poderá ser acrescida de horas extras, em número não excedente de duas, mediante acordo individual, convenção coletiva ou acordo coletivo de trabalho.", nota:"Limite legal de horas extras."},
-    {num:"Art. 129", texto:"Todo empregado terá direito anualmente ao gozo de um período de férias, sem prejuízo da remuneração.", nota:"Direito a férias remuneradas."},
-    {num:"Art. 442", texto:"Contrato individual de trabalho é o acordo tácito ou expresso, correspondente à relação de emprego.", nota:"Conceito de contrato individual de trabalho."},
-    {num:"Art. 477", texto:"Na extinção do contrato de trabalho, deverá o empregador proceder à anotação na Carteira de Trabalho e Previdência Social, comunicar a dispensa aos órgãos competentes e realizar o pagamento das verbas rescisórias no prazo legal.", nota:"Verbas e prazos rescisórios."},
-    {num:"Art. 482", texto:"Constituem justa causa para rescisão do contrato de trabalho pelo empregador: a) ato de improbidade; b) incontinência de conduta ou mau procedimento; ... i) abandono de emprego.", nota:"Rol de justas causas para dispensa."}
-  ]},
-  CDC: {nome:"Código de Defesa do Consumidor", oficial:"https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm", artigos:[
-    {num:"Art. 2º", texto:"Consumidor é toda pessoa física ou jurídica que adquire ou utiliza produto ou serviço como destinatário final.", nota:"Conceito de consumidor — teoria finalista."},
-    {num:"Art. 3º", texto:"Fornecedor é toda pessoa física ou jurídica, pública ou privada, nacional ou estrangeira, bem como os entes despersonalizados, que desenvolvem atividades de produção, montagem, criação, construção, transformação, importação, exportação, distribuição ou comercialização de produtos ou prestação de serviços.", nota:"Conceito de fornecedor."},
-    {num:"Art. 6º", texto:"São direitos básicos do consumidor: ... III - a informação adequada e clara sobre os diferentes produtos e serviços ... VIII - a facilitação da defesa de seus direitos, inclusive com a inversão do ônus da prova.", nota:"Direitos básicos do consumidor."},
-    {num:"Art. 12", texto:"O fabricante, o produtor, o construtor, nacional ou estrangeiro, e o importador respondem, independentemente da existência de culpa, pela reparação dos danos causados aos consumidores por defeitos decorrentes de projeto, fabricação, construção, montagem, fórmulas, manipulação, apresentação ou acondicionamento de seus produtos.", nota:"Responsabilidade objetiva pelo fato do produto."},
-    {num:"Art. 14", texto:"O fornecedor de serviços responde, independentemente da existência de culpa, pela reparação dos danos causados aos consumidores por defeitos relativos à prestação dos serviços.", nota:"Responsabilidade objetiva do fornecedor de serviços."},
-    {num:"Art. 18", texto:"Os fornecedores de produtos de consumo duráveis ou não duráveis respondem solidariamente pelos vícios de qualidade ou quantidade que os tornem impróprios ou inadequados ao consumo a que se destinam.", nota:"Responsabilidade solidária por vício do produto."},
-    {num:"Art. 39", texto:"É vedado ao fornecedor de produtos ou serviços, dentre outras práticas abusivas: I - condicionar o fornecimento de produto ou de serviço ao fornecimento de outro produto ou serviço (venda casada).", nota:"Rol de práticas abusivas."},
-    {num:"Art. 51", texto:"São nulas de pleno direito, entre outras, as cláusulas contratuais relativas ao fornecimento de produtos e serviços que impossibilitem, exonerem ou atenuem a responsabilidade do fornecedor por vícios de qualquer natureza dos produtos e serviços.", nota:"Cláusulas abusivas — rol exemplificativo."}
-  ]},
-  ECA: {nome:"Estatuto da Criança e do Adolescente", oficial:"https://www.planalto.gov.br/ccivil_03/leis/l8069.htm", artigos:[
-    {num:"Art. 2º", texto:"Considera-se criança, para os efeitos desta Lei, a pessoa até doze anos de idade incompletos, e adolescente aquela entre doze e dezoito anos de idade.", nota:"Distinção criança x adolescente."},
-    {num:"Art. 4º", texto:"É dever da família, da comunidade, da sociedade em geral e do poder público assegurar, com absoluta prioridade, a efetivação dos direitos referentes à vida, à saúde, à alimentação, à educação, ao esporte, ao lazer, à profissionalização, à cultura, à dignidade, ao respeito, à liberdade e à convivência familiar e comunitária.", nota:"Princípio da proteção integral e prioridade absoluta."},
-    {num:"Art. 103", texto:"Considera-se ato infracional a conduta descrita como crime ou contravenção penal.", nota:"Base do sistema de responsabilização de adolescentes."}
-  ]},
-  CTN: {nome:"Código Tributário Nacional", oficial:"https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm", artigos:[
-    {num:"Art. 3º", texto:"Tributo é toda prestação pecuniária compulsória, em moeda ou cujo valor nela se possa exprimir, que não constitua sanção de ato ilícito, instituída em lei e cobrada mediante atividade administrativa plenamente vinculada.", nota:"Conceito legal de tributo."},
-    {num:"Art. 97", texto:"Somente a lei pode estabelecer: I - a instituição de tributos, ou a sua extinção; II - a majoração de tributos, ou sua redução.", nota:"Princípio da legalidade tributária."},
-    {num:"Art. 156", texto:"Extinguem o crédito tributário: I - o pagamento; II - a compensação; III - a transação; ... VI - a prescrição e a decadência.", nota:"Rol das modalidades de extinção do crédito tributário."}
-  ]},
-  EOAB: {nome:"Estatuto da Advocacia (Lei 8.906/94)", oficial:"https://www.planalto.gov.br/ccivil_03/leis/l8906.htm", artigos:[
-    {num:"Art. 2º", texto:"O advogado é indispensável à administração da justiça. § 1º No seu ministério privado, o advogado presta serviço público e exerce função social.", nota:"Fundamento da função social da advocacia."},
-    {num:"Art. 31", texto:"O advogado deve proceder de forma que o torne merecedor de respeito e que contribua para o prestígio da classe e da advocacia. § 1º O advogado, no exercício da profissão, deve manter independência em qualquer circunstância.", nota:"Deveres éticos e independência profissional."},
-    {num:"Art. 34", texto:"Constitui infração disciplinar: ... IV - angariar ou captar causas, com ou sem a intervenção de terceiros; ... XX - manter conduta incompatível com a advocacia.", nota:"Rol de infrações disciplinares."}
-  ]}
-};
 
 const MATERIAS = [
   {id:"civil", nome:"Direito Civil", desc:"Parte geral, obrigações, contratos, responsabilidade civil, família e sucessões.",
@@ -764,20 +654,6 @@ const MATERIAS = [
     texto:`<p>Disciplina cobrada na 1ª fase do Exame de Ordem, com foco em Kelsen, Hart, Dworkin, Alexy, Rawls, Aristóteles e Miguel Reale.</p>`}
 ];
 
-const SUMULAS = [
-  {tribunal:"STJ", numero:"Súmula 7", texto:"A pretensão de simples reexame de prova não enseja recurso especial.", comentario:"Aplicada para barrar recursos especiais que buscam apenas rediscutir fatos e provas."},
-  {tribunal:"STF", numero:"Súmula Vinculante 11", texto:"Só é lícito o uso de algemas em casos de resistência e de fundado receio de fuga ou de perigo à integridade física própria ou alheia.", comentario:"Tema clássico sobre uso excepcional de algemas."},
-  {tribunal:"STJ", numero:"Súmula 385", texto:"Da anotação irregular em cadastro de proteção ao crédito, não cabe indenização por dano moral, quando preexistente legítima inscrição.", comentario:"Muito cobrada sobre dano moral e inscrição em cadastros de inadimplentes."},
-  {tribunal:"STF", numero:"Súmula 279", texto:"Para simples reexame de prova não cabe recurso extraordinário.", comentario:"Equivalente, no STF, à Súmula 7 do STJ."},
-  {tribunal:"STJ", numero:"Súmula 227", texto:"A pessoa jurídica pode sofrer dano moral.", comentario:"Fundamenta indenização por dano moral em favor de empresas, por abalo à honra objetiva."},
-  {tribunal:"STF", numero:"Súmula Vinculante 5", texto:"A falta de defesa técnica por advogado no processo administrativo disciplinar não ofende a Constituição.", comentario:"Distinção em relação ao processo penal, onde a defesa técnica é obrigatória."},
-  {tribunal:"STJ", numero:"Súmula 297", texto:"O Código de Defesa do Consumidor é aplicável às instituições financeiras.", comentario:"Consolidou a incidência do CDC sobre contratos bancários."},
-  {tribunal:"STF", numero:"Súmula 473", texto:"A administração pode anular seus próprios atos, quando eivados de vícios que os tornam ilegais; ou revogá-los, por motivo de conveniência ou oportunidade, ressalvada a apreciação judicial.", comentario:"Base do poder de autotutela da Administração Pública."},
-  {tribunal:"STJ", numero:"Súmula 54", texto:"Os juros moratórios fluem a partir do evento danoso, em caso de responsabilidade extracontratual.", comentario:"Termo inicial dos juros de mora na responsabilidade extracontratual."},
-  {tribunal:"STF", numero:"Súmula Vinculante 14", texto:"É direito do defensor, no interesse do representado, ter acesso amplo aos elementos de prova que, já documentados em procedimento investigatório, digam respeito ao exercício do direito de defesa.", comentario:"Fundamenta o acesso da defesa aos autos do inquérito policial."},
-  {tribunal:"TST", numero:"Súmula 6", texto:"Para efeito de equiparação de salários em caso de trabalho igual, conta-se o tempo de serviço na função e não no emprego.", comentario:"Requisitos da equiparação salarial."},
-  {tribunal:"STJ", numero:"Súmula 370", texto:"Caracteriza dano moral a apresentação antecipada de cheque pré-datado.", comentario:"Aplicação prática de dano moral em relações de consumo e títulos de crédito."}
-];
 
 /* Peças, questões e doutrinas são carregadas sob demanda (ver CONTEÚDO SOB DEMANDA). */
 
@@ -918,6 +794,7 @@ document.addEventListener("click", (e)=>{
 });
 /* Após login, logout ou mudança de plano, o conteúdo é recarregado conforme o novo plano. */
 function aoMudarPlano(){
+  if(typeof pr !== "undefined"){ pr.enunciados = null; pr.historico = null; pr.aberto = null; pr.resultados = {}; }
   if(!planoPago()){ // remove da memória o conteúdo pago
     if(conteudo.questoes === "completo"){ QUESTOES = []; conteudo.questoes = null; }
     if(conteudo.doutrinas === "completo"){ DOUTRINAS = {}; conteudo.doutrinas = null; }
@@ -1459,6 +1336,7 @@ function render(){
     case "noticias": root.innerHTML = renderNoticias(); attachNoticiasEvents(); break;
     case "planos": root.innerHTML = renderPlanos(); attachPlanosEvents(); break;
     case "assinatura": root.innerHTML = renderMinhaAssinatura(); attachMinhaAssinaturaEvents(); break;
+    case "pratica": root.innerHTML = renderPratica(); attachPraticaEvents(); break;
   }
 }
 
@@ -1552,7 +1430,7 @@ function renderHistoricoSimulados(){
 
 /* ============================= ACERVO (NEON) ============================= */
 /* Leis e precedentes ficam no Neon (Data API, leitura pública com token anônimo).
-   Se o acervo estiver fora do ar, o app volta para a seleção curada embutida (CODIGOS / SUMULAS). */
+   Se o acervo estiver fora do ar, o app volta para a seleção curada (dados/curadoria.json). */
 const NEON_API  = "https://ep-fancy-water-b60a2f2t.apirest.c-2.sa-east-1.aws.neon.tech/neondb/rest/v1";
 const NEON_AUTH = "https://ep-fancy-water-b60a2f2t.neonauth.c-2.sa-east-1.aws.neon.tech/neondb/auth";
 
@@ -1585,16 +1463,37 @@ function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c=>({"&":"&amp;","<"
 function escMarcado(s){ return esc(s).replace(/&lt;mark&gt;/g,"<mark>").replace(/&lt;\/mark&gt;/g,"</mark>"); }
 function urlSegura(u){ return /^https?:\/\//i.test(u||"") ? esc(u) : ""; }
 
-/* Notas de estudo curadas (CODIGOS) indexadas por código + número do artigo */
+/* Seleção curada (dados/curadoria.json): notas de estudo dos artigos mais cobrados, comentários de súmulas
+   e o modo de contingência quando o acervo (Neon) está fora do ar. Carregada ao entrar no Vade Mecum ou na Jurisprudência. */
+let CODIGOS = {}, SUMULAS = [];
 const NOTAS_CURADAS = {};
-Object.entries(CODIGOS).forEach(([cod, c])=>{
-  c.artigos.forEach(a=>{
-    const m = a.num.match(/Art\.\s*([\d.]+)(?:-([A-Z]))?/i);
-    if(!m) return;
-    const chave = cod + ":" + m[1].replace(/\./g,"") + (m[2] ? "-"+m[2].toUpperCase() : "");
-    (NOTAS_CURADAS[chave] = NOTAS_CURADAS[chave] || []).push({ref:a.num, nota:a.nota});
+const COMENTARIOS_CURADOS = {};
+const curadoria = { carregada:false, carregando:null, erro:null };
+function indexarCuradoria(){
+  Object.entries(CODIGOS).forEach(([cod, c])=>{
+    c.artigos.forEach(a=>{
+      const m = a.num.match(/Art\.\s*([\d.]+)(?:-([A-Z]))?/i);
+      if(!m) return;
+      const chave = cod + ":" + m[1].replace(/\./g,"") + (m[2] ? "-"+m[2].toUpperCase() : "");
+      (NOTAS_CURADAS[chave] = NOTAS_CURADAS[chave] || []).push({ref:a.num, nota:a.nota});
+    });
   });
-});
+  SUMULAS.forEach(s=>{ const id = idCurado(s); if(id) COMENTARIOS_CURADOS[id] = s.comentario; });
+}
+function garantirCuradoria(){
+  if(curadoria.carregada || curadoria.erro) return Promise.resolve(); // após falha, só tenta de novo pelo botão
+  if(curadoria.carregando) return curadoria.carregando;
+  curadoria.carregando = (async ()=>{
+    try{
+      const j = await buscarJSON("dados/curadoria.json");
+      CODIGOS = j.codigos || {}; SUMULAS = j.sumulas || [];
+      indexarCuradoria(); curadoria.carregada = true; curadoria.erro = null;
+    }catch(e){ curadoria.erro = e.message || "erro"; }
+    curadoria.carregando = null;
+    if(state.view === "vademecum" || state.view === "jurisprudencia") render();
+  })();
+  return curadoria.carregando;
+}
 /* Comentários curados (SUMULAS) indexados pelo id do acervo */
 function idCurado(s){
   const n = (s.numero.match(/\d+/)||[""])[0];
@@ -1603,8 +1502,6 @@ function idCurado(s){
   if(s.tribunal === "STJ") return "STJ-SUM-"+n;
   return null;
 }
-const COMENTARIOS_CURADOS = {};
-SUMULAS.forEach(s=>{ const id = idCurado(s); if(id) COMENTARIOS_CURADOS[id] = s.comentario; });
 
 /* ============================= VADE MECUM ============================= */
 const ATALHOS_LEIS = ["CF","CC","CP","CPC","CPP","CLT","CDC","CTN","ECA","EOAB"];
@@ -1728,6 +1625,7 @@ async function buscarVM(reiniciar){
   atualizarResultadosVM();
 }
 function attachVademecumEvents(){
+  garantirCuradoria();
   if(vm.offline){ attachVademecumCuradoEvents(); return; }
   carregarLeisVM();
   if(!vm.itens.length && !vm.carregando && !vm.erro) (vm.modo==="busca" ? buscarVM(true) : carregarArtigosVM(true));
@@ -1750,6 +1648,10 @@ function pesquisarNoVademecum(q){
 
 /* --- modo de contingência: seleção curada embutida, usada se o acervo estiver fora do ar --- */
 function renderVademecumCurado(){
+  if(!curadoria.carregada){
+    garantirCuradoria();
+    return `<h1>Vade Mecum</h1><div class="notice">O acervo completo está indisponível no momento${vm.erroLeis ? " ("+esc(vm.erroLeis)+")" : ""}. ${curadoria.erro && !curadoria.carregando ? "A seleção curada também não pôde ser carregada; verifique sua conexão." : "Carregando a seleção curada dos artigos mais cobrados..."} <button class="btn ghost" id="vmReconectar">Tentar o acervo de novo</button></div>`;
+  }
   const tabs = Object.keys(CODIGOS).map(k=>`<button class="code-tab ${k===state.vademecumCode?'active':''}" data-code="${k}">${k}</button>`).join("");
   const atual = CODIGOS[state.vademecumCode];
   return `
@@ -1766,6 +1668,7 @@ function renderArtigosCurados(lista){
   return lista.map(a=>`<div class="article-card"><div class="art-num">${a.num}</div><div class="art-text">${a.texto}</div><div class="art-note">${a.nota}</div></div>`).join("");
 }
 function attachVademecumCuradoEvents(){
+  if(!curadoria.carregada){ const b = document.getElementById("vmReconectar"); if(b) b.addEventListener("click", ()=>{ vm.offline=false; vm.erroLeis=null; vm.itens=[]; curadoria.erro=null; render(); }); return; }
   document.querySelectorAll(".code-tab[data-code]").forEach(tab=> tab.addEventListener("click",()=>{ state.vademecumCode = tab.dataset.code; render(); }));
   document.getElementById("vmSearchCurado").addEventListener("input", (e)=>{
     const q = e.target.value.toLowerCase();
@@ -1921,9 +1824,10 @@ async function carregarJP(reiniciar){
   atualizarResultadosJP();
 }
 function attachJurisprudenciaEvents(){
+  garantirCuradoria();
   if(jp.offline){
     const b = document.getElementById("jpReconectar");
-    if(b) b.addEventListener("click", ()=>{ jp.offline=false; jp.contagem=null; render(); });
+    if(b) b.addEventListener("click", ()=>{ jp.offline=false; jp.contagem=null; curadoria.erro=null; render(); });
     return;
   }
   carregarContagemJP();
@@ -1940,6 +1844,10 @@ function attachJurisprudenciaEvents(){
   ligarResultadosJP();
 }
 function renderJurisprudenciaCurada(){
+  if(!curadoria.carregada){
+    garantirCuradoria();
+    return `<h1>Jurisprudência</h1><div class="notice">O acervo completo está indisponível no momento${jp.erroOffline ? " ("+esc(jp.erroOffline)+")" : ""}. ${curadoria.erro && !curadoria.carregando ? "A seleção curada também não pôde ser carregada; verifique sua conexão." : "Carregando a seleção curada..."} <button class="btn ghost" id="jpReconectar">Tentar o acervo de novo</button></div>`;
+  }
   return `
     <h1>Jurisprudência</h1>
     <div class="notice">O acervo completo está indisponível no momento${jp.erroOffline ? " ("+esc(jp.erroOffline)+")" : ""}. Exibindo a seleção curada. <button class="btn ghost" id="jpReconectar">Tentar novamente</button></div>
@@ -2265,6 +2173,13 @@ function renderQuestoes(){
           <div class="q-meta">${q.materia} · 2ª FASE — DISCURSIVA</div>
           <div class="q-stmt">${q.enunciado}</div>
           <button class="btn ghost" data-toggledisc="${i}">Ver gabarito comentado</button>
+          ${planoAtual()==="oab" ? `<button class="btn ghost" data-escrever-disc="${i}">Escrever e corrigir com IA</button>
+            <div class="disc-escrita" id="disc-escrita-${i}" hidden>
+              <p class="pr-aviso" style="font-size:12.5px;">${esc(AVISO_CORRECAO)}</p>
+              <textarea class="pr-editor curto" id="pr-editor-disc-${i}" placeholder="Escreva sua resposta fundamentada, citando os artigos.">${esc(lerRascunho("disc-"+i))}</textarea>
+              <div class="pr-rodape"><span id="pr-contador-disc-${i}"></span><button class="btn primary" data-corrigir="disc-${i}">Enviar para correção</button></div>
+              <div id="pr-resultado-disc-${i}"></div>
+            </div>` : `<span class="cota-aviso" style="display:inline-block; margin:8px 0 0 8px;">Correção por IA no plano OAB.</span>`}
           <div class="disc-answer" id="disc-answer-${i}">
             <h4>Gabarito comentado</h4>
             <p>${q.gabarito}</p>
@@ -2439,6 +2354,10 @@ function attachQuestoesEvents(){
         document.getElementById("disc-answer-"+btn.dataset.toggledisc).classList.toggle("show");
       });
     });
+    document.querySelectorAll("[data-escrever-disc]").forEach(b=> b.addEventListener("click", ()=>{
+      const el = document.getElementById("disc-escrita-"+b.dataset.escreverDisc); el.hidden = !el.hidden;
+    }));
+    ligarEditoresPratica();
     return;
   }
 
@@ -3175,6 +3094,132 @@ function attachMinhaAssinaturaEvents(){
       if(m){ m.className = "auth-msg ok"; m.textContent = corpo.reembolso ? "Assinatura cancelada. O valor será devolvido pelo Mercado Pago." : "Assinatura cancelada. Você mantém o acesso até o fim do período pago."; }
     }catch(e){ msg.className = "auth-msg err"; msg.textContent = e.message; cancelarB.disabled = false; }
   });
+}
+
+/* ============================= CORREÇÃO DE PEÇAS POR IA (plano OAB) ============================= */
+const AVISO_CORRECAO = "Correção automática para treino; não substitui a correção da banca.";
+const AREAS_PRATICA = ["Civil","Penal","Trabalho","Tributário","Administrativo","Constitucional","Empresarial"];
+const MIN_CARACTERES = { peca: 400, discursiva: 120 };
+const pr = { area:"Civil", enunciados:null, carregando:false, erro:null, aberto:null, enviando:{}, resultados:{}, historico:null, verHist:null };
+
+function lerRascunho(id){ try{ return localStorage.getItem("lexunum.rascunho."+id) || ""; }catch(e){ return ""; } }
+function gravarRascunho(id, t){ try{ t ? localStorage.setItem("lexunum.rascunho."+id, t) : localStorage.removeItem("lexunum.rascunho."+id); }catch(e){} }
+function usoCorrecoes(){ const c = state.cotas && state.cotas.correcao_peca; return c && c.limite != null ? c : null; }
+function textoUsoCorrecoes(){ const c = usoCorrecoes(); return c ? `Você usou ${c.usado} de ${c.limite} correções este mês.` : "Plano OAB: 10 correções por mês."; }
+function fmtNota(n){ return Number(n||0).toFixed(2).replace(".", ","); }
+
+async function carregarPratica(){
+  if(pr.carregando || pr.enunciados) return;
+  pr.carregando = true; pr.erro = null;
+  try{
+    const { data, error } = await supabaseClient.from("pratica_enunciados").select("id,tipo,area,titulo,peca,enunciado,nota_maxima,ordem").eq("tipo","peca").order("ordem");
+    if(error) throw new Error(error.message);
+    pr.enunciados = data || [];
+    const h = await supabaseClient.from("correcoes").select("id,enunciado_id,nota,nota_maxima,resultado,created_at").eq("user_id", state.usuario.id).order("created_at", {ascending:false}).limit(30);
+    pr.historico = h.error ? [] : (h.data || []);
+  }catch(e){ pr.erro = e.message || "erro ao carregar"; }
+  pr.carregando = false;
+  if(state.view === "pratica") render();
+}
+function renderResultadoCorrecao(r, enun){
+  return `<div class="panel" style="margin-top:14px;">
+    <p class="pr-aviso" style="font-size:12.5px; margin-top:0;">${esc(r.aviso || AVISO_CORRECAO)}</p>
+    <div class="pr-nota">${fmtNota(r.nota)} <span style="font-size:18px; color:var(--text-soft);">/ ${fmtNota(r.nota_maxima)}</span></div>
+    ${enun && enun.peca ? `<p style="font-size:13.5px;"><strong>Peça esperada:</strong> ${esc(enun.peca)}</p>` : ""}
+    ${r.comentario_geral ? `<p style="font-size:14px; line-height:1.6;">${esc(r.comentario_geral)}</p>` : ""}
+    ${(r.artigos_faltantes||[]).length ? `<h4 style="margin:12px 0 4px; font-size:13px;">Fundamentos que faltaram</h4><div class="pr-chips">${r.artigos_faltantes.map(a=>`<span>${esc(a)}</span>`).join("")}</div>` : ""}
+    <h4 style="margin:12px 0 4px; font-size:13px;">Nota por item do espelho</h4>
+    ${(r.itens||[]).map(i=>`<div class="pr-item"><div class="topo"><span>${esc(i.descricao)}</span><span style="white-space:nowrap;">${fmtNota(i.pontos)} / ${fmtNota(i.maximo)}</span></div>
+      <span class="pr-situacao ${esc(i.situacao)}">${i.situacao==="atendido"?"Atendido":i.situacao==="parcial"?"Parcial":"Não atendido"}</span>
+      ${i.comentario ? `<div class="coment">${esc(i.comentario)}</div>` : ""}</div>`).join("")}
+    ${(r.pontos_fortes||[]).length ? `<h4 style="margin:14px 0 4px; font-size:13px;">Pontos fortes</h4><ul class="peca-steps">${r.pontos_fortes.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>` : ""}
+    ${(r.melhorias||[]).length ? `<h4 style="margin:14px 0 4px; font-size:13px;">O que melhorar</h4><ul class="peca-steps">${r.melhorias.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>` : ""}
+  </div>`;
+}
+function renderPratica(){
+  const intro = `<h1>Correção de peças por IA</h1>
+    <p class="lede">Treine a 2ª fase: escolha a área, leia o enunciado, escreva a peça e receba a nota por item do espelho, os fundamentos que faltaram e comentários, no estilo da banca.</p>
+    <div class="notice"><span class="pr-aviso">${esc(AVISO_CORRECAO)}</span></div>`;
+  if(!state.usuario || planoAtual() !== "oab"){
+    return intro + blocoPlanos("Correção de peças é um recurso do plano OAB", `São ${CONTAGENS.pratica || 21} enunciados autorais em ${AREAS_PRATICA.length} áreas (${AREAS_PRATICA.join(", ")}), cada um com espelho de correção, e 10 correções por mês.`);
+  }
+  if(!pr.enunciados){
+    carregarPratica();
+    return intro + (pr.erro ? `<div class="notice">Não foi possível carregar os enunciados (${esc(pr.erro)}). <button class="btn ghost" id="prTentar">Tentar novamente</button></div>` : `<p class="vm-status">Carregando enunciados...</p>`);
+  }
+  const ult = {}; (pr.historico||[]).forEach(h=>{ if(!ult[h.enunciado_id]) ult[h.enunciado_id] = h; });
+  if(pr.aberto){
+    const e = pr.enunciados.find(x=>x.id===pr.aberto);
+    if(!e){ pr.aberto = null; return renderPratica(); }
+    const r = pr.resultados[e.id];
+    return `${intro}
+      <button class="btn ghost" id="prVoltar" style="margin-bottom:14px;">← Enunciados de ${esc(e.area)}</button>
+      <h2 class="dt-h2">${esc(e.titulo)}</h2>
+      <div class="pr-enunciado">${esc(e.enunciado)}</div>
+      <textarea class="pr-editor" id="pr-editor-${esc(e.id)}" placeholder="Escreva aqui a peça completa: endereçamento, qualificação, fatos, fundamentos com os artigos, pedidos e fechamento.">${esc(lerRascunho(e.id))}</textarea>
+      <div class="pr-rodape"><span id="pr-contador-${esc(e.id)}"></span><span>${esc(textoUsoCorrecoes())}</span>
+        <button class="btn primary" data-corrigir="${esc(e.id)}" ${pr.enviando[e.id]?"disabled":""}>${pr.enviando[e.id]?"Corrigindo...":"Enviar para correção"}</button></div>
+      <div id="pr-resultado-${esc(e.id)}">${pr.enviando[e.id] ? `<div class="pr-carregando">Corrigindo sua peça item por item. Isso costuma levar até 1 minuto.</div>` : r ? (r.erro ? `<div class="notice">${esc(r.erro)}</div>` : renderResultadoCorrecao(r, e)) : ""}</div>`;
+  }
+  const lista = pr.enunciados.filter(x=>x.area===pr.area);
+  return `${intro}
+    <p class="cota-aviso">${esc(textoUsoCorrecoes())}</p>
+    <div class="code-tabs">${AREAS_PRATICA.map(a=>`<button class="code-tab ${pr.area===a?"active":""}" data-pr-area="${esc(a)}">${esc(a)}</button>`).join("")}</div>
+    ${lista.map(e=>`<div class="pr-card"><div><h3>${esc(e.titulo)}</h3><div class="nota-ant">${ult[e.id] ? `Última nota: ${fmtNota(ult[e.id].nota)} / ${fmtNota(ult[e.id].nota_maxima)}` : "Ainda não corrigido"}</div></div>
+      <button class="btn primary" data-pr-abrir="${esc(e.id)}">Praticar</button></div>`).join("") || `<p class="vm-status">Nenhum enunciado nesta área.</p>`}
+    ${(pr.historico||[]).length ? `<h2 class="dt-h2">Suas correções</h2>${pr.historico.slice(0,10).map(h=>{ const e = pr.enunciados.find(x=>x.id===h.enunciado_id);
+      return `<div class="pr-card"><div><h3>${esc(e ? e.titulo : h.enunciado_id)}</h3><div class="nota-ant">${new Date(h.created_at).toLocaleDateString("pt-BR")} · nota ${fmtNota(h.nota)} / ${fmtNota(h.nota_maxima)}</div></div>
+      <button class="btn ghost" data-pr-hist="${esc(h.id)}">${pr.verHist===h.id?"Fechar":"Ver correção"}</button></div>${pr.verHist===h.id ? renderResultadoCorrecao(h.resultado, e) : ""}`; }).join("")}` : ""}`;
+}
+async function enviarCorrecao(id){
+  const ed = document.getElementById(id.startsWith("disc-") ? "pr-editor-"+id.replace("disc-","disc-") : "pr-editor-"+id) || document.getElementById("pr-editor-"+id);
+  const texto = (ed ? ed.value : "").trim();
+  const tipo = id.startsWith("disc-") ? "discursiva" : "peca";
+  const alvo = ()=> document.getElementById("pr-resultado-"+id);
+  if(texto.length < MIN_CARACTERES[tipo]){
+    const a = alvo(); if(a) a.innerHTML = `<div class="notice">Sua resposta está muito curta para correção (mínimo de ${MIN_CARACTERES[tipo]} caracteres).</div>`;
+    return;
+  }
+  pr.enviando[id] = true; delete pr.resultados[id];
+  if(tipo === "peca") render(); else { const a = alvo(); if(a) a.innerHTML = `<div class="pr-carregando">Corrigindo sua resposta...</div>`; }
+  rastrear("correcao_enviada", { tipo, enunciado: id });
+  let r;
+  try{
+    const limite = new Promise((_, rej)=> setTimeout(()=> rej(new Error("tempo")), 120000));
+    const { data, error } = await Promise.race([supabaseClient.functions.invoke("corrigir-peca", { body: { enunciado_id: id, resposta: texto } }), limite]);
+    let corpo = data;
+    if(error && error.context && typeof error.context.json === "function"){ try{ corpo = await error.context.json(); }catch(e){} }
+    if(!corpo || corpo.erro || corpo.nota == null) throw new Error((corpo && corpo.erro) || "Não foi possível corrigir agora. Tente novamente em instantes.");
+    r = corpo;
+    if(corpo.uso){ state.cotas = state.cotas || {}; state.cotas.correcao_peca = corpo.uso; }
+    gravarRascunho(id, "");
+    if(pr.historico) pr.historico.unshift({ id: corpo.id, enunciado_id: id, nota: corpo.nota, nota_maxima: corpo.nota_maxima, resultado: corpo, created_at: corpo.created_at || new Date().toISOString() });
+    rastrear("correcao_concluida", { tipo, enunciado: id, nota: corpo.nota });
+  }catch(e){
+    r = { erro: e.message === "tempo" ? "A correção está demorando mais do que o normal. Tente de novo em instantes." : e.message };
+  }
+  delete pr.enviando[id];
+  pr.resultados[id] = r;
+  if(tipo === "peca"){ if(state.view === "pratica") render(); }
+  else { const a = alvo(); if(a) a.innerHTML = r.erro ? `<div class="notice">${esc(r.erro)}</div>` : renderResultadoCorrecao(r, null); }
+}
+function ligarEditoresPratica(){
+  document.querySelectorAll("textarea[id^='pr-editor-']").forEach(ed=>{
+    const id = ed.id.replace("pr-editor-","");
+    const cont = document.getElementById("pr-contador-"+id);
+    const atualizar = ()=>{ if(cont) cont.textContent = ed.value.length.toLocaleString("pt-BR") + " caracteres"; };
+    atualizar();
+    ed.addEventListener("input", ()=>{ atualizar(); gravarRascunho(id, ed.value); });
+  });
+  document.querySelectorAll("[data-corrigir]").forEach(b=> b.addEventListener("click", ()=> enviarCorrecao(b.dataset.corrigir)));
+}
+function attachPraticaEvents(){
+  document.querySelectorAll("[data-pr-area]").forEach(b=> b.addEventListener("click", ()=>{ pr.area = b.dataset.prArea; render(); }));
+  document.querySelectorAll("[data-pr-abrir]").forEach(b=> b.addEventListener("click", ()=>{ pr.aberto = b.dataset.prAbrir; render(); window.scrollTo && window.scrollTo(0,0); }));
+  document.querySelectorAll("[data-pr-hist]").forEach(b=> b.addEventListener("click", ()=>{ pr.verHist = pr.verHist===b.dataset.prHist ? null : b.dataset.prHist; render(); }));
+  const v = document.getElementById("prVoltar"); if(v) v.addEventListener("click", ()=>{ pr.aberto = null; render(); });
+  const t = document.getElementById("prTentar"); if(t) t.addEventListener("click", ()=>{ pr.erro = null; render(); });
+  ligarEditoresPratica();
 }
 
 /* ============================= PROVAS OFICIAIS ============================= */
