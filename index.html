@@ -267,6 +267,15 @@
   .pr-chips{display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 12px;}
   .pr-chips span{font-size:12.5px; padding:4px 10px; border-radius:14px; background:#F6E9E9; color:var(--burgundy);}
   .pr-carregando{padding:22px; text-align:center; color:var(--text-soft); font-size:14px;}
+  .badge{display:inline-block; min-width:20px; padding:1px 6px; border-radius:10px; background:var(--burgundy); color:#fff; font-size:11px; font-weight:600; text-align:center; margin-left:auto;}
+  .badge[hidden]{display:none;}
+  .bb-ico{position:relative;}
+  .bb-badge{position:absolute; top:-6px; right:-16px; margin:0; font-size:10px; min-width:16px; padding:0 4px;}
+  .rv-topo{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:12px;}
+  .rv-etapas{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:12px 0 20px;}
+  .rv-etapas div{background:var(--paper); border:1px solid var(--line); border-radius:3px; padding:12px; text-align:center;}
+  .rv-etapas b{display:block; font-family:var(--serif); font-size:24px; color:var(--ink-2);}
+  .rv-etapas span{font-size:12px; color:var(--text-soft);}
   .modal-fundo{position:fixed; inset:0; background:rgba(16,24,38,0.55); z-index:200; display:flex; align-items:center; justify-content:center; padding:16px;}
   .modal-fundo[hidden]{display:none;}
   .modal{background:var(--paper); border-radius:6px; padding:24px; max-width:440px; width:100%; box-shadow:0 10px 40px rgba(0,0,0,0.3);}
@@ -380,11 +389,12 @@
     .view{padding:20px 16px 24px;}
     .site-foot{padding:16px 16px 90px;}
     .planos-cards, .sim-modos{grid-template-columns:1fr;}
+    .rv-etapas{grid-template-columns:repeat(2,1fr);}
     .cookies{bottom:72px;}
     .prova-topo{top:118px;}
     .prova-acoes .direita{margin-left:0;}
     .modal-acoes .btn{flex:1 1 100%;}
-    .auth-links button{min-height:44px;}
+    .auth-links button, .site-foot .foot-link, .site-foot a{min-height:44px; display:inline-flex; align-items:center;}
     .landing-legal{padding:0 22px 24px;}
     .view h1{font-size:26px;}
     .panel, .q-card, .disc-card, .ia-panel, .import-box{padding:16px;}
@@ -523,6 +533,7 @@
       <div class="nav-group-label">PRÁTICA</div>
       <button class="nav-item" data-view="pecas"><span class="ico">✉</span> Peças processuais</button>
       <button class="nav-item" data-view="questoes"><span class="ico">✓</span> Banco de questões</button>
+      <button class="nav-item" data-view="revisar"><span class="ico">↻</span> Revisar hoje <span class="badge" data-badge-revisar hidden></span></button>
       <button class="nav-item" data-view="simulado"><span class="ico">⏱</span> Simulado OAB</button>
       <button class="nav-item" data-view="pratica"><span class="ico">✍</span> Correção de peças (IA)</button>
       <button class="nav-item" data-view="oficiais"><span class="ico">⇩</span> Provas oficiais (FGV)</button>
@@ -572,7 +583,7 @@
 </div>
 <nav class="bottom-bar" id="bottomBar" aria-label="Atalhos">
   <button type="button" data-view="dashboard"><span class="bb-ico">◆</span>Painel</button>
-  <button type="button" data-view="questoes"><span class="bb-ico">✓</span>Questões</button>
+  <button type="button" data-view="questoes"><span class="bb-ico">✓<span class="badge bb-badge" data-badge-revisar hidden></span></span>Questões</button>
   <button type="button" data-view="simulado"><span class="bb-ico">⏱</span>Simulado</button>
   <button type="button" data-view="vademecum"><span class="bb-ico">§</span>Vade Mecum</button>
 </nav>
@@ -699,6 +710,7 @@ const state = {
   ultimosResultados: [],
   respostasPorMateria: {},
   respostas: [],
+  caderno: {},
   quizSoErradas: false,
   assinatura: null,
   simuladoNivel: "todos",
@@ -1087,7 +1099,7 @@ document.getElementById("authSignOut").addEventListener("click", async ()=>{
   if(estava) try{ await supabaseClient.auth.signOut(); }catch(e){}
   state.questoesImportadas = [];
   state.ultimosResultados = [];
-  state.respostas = []; state.respostasPorMateria = {}; state.assinatura = null; state.cotas = null;
+  state.respostas = []; state.respostasPorMateria = {}; state.assinatura = null; state.cotas = null; state.caderno = lerCadernoLocal();
   identificarAnalise(null);
   aoMudarPlano();
   authToggle.textContent = "Entrar";
@@ -1122,6 +1134,7 @@ async function carregarDadosDoUsuario(){
   if(resultados) state.ultimosResultados = resultados;
 
   await carregarAssinatura();
+  await carregarCaderno();
 
   const { data: respostas } = await supabaseClient
     .from("respostas_usuario").select("*").eq("user_id", state.usuario.id);
@@ -1192,6 +1205,8 @@ function atualizarSelos(){
     document.getElementById("streakCount").textContent = n;
     document.getElementById("streakRotulo").textContent = n===1 ? "dia de estudo seguido" : "dias de estudo seguidos";
   }
+  const nRev = typeof revisoesDeHoje === "function" ? revisoesDeHoje().length : 0;
+  document.querySelectorAll("[data-badge-revisar]").forEach(b=>{ b.hidden = nRev === 0; b.textContent = nRev > 99 ? "99+" : String(nRev); });
   const pl = document.getElementById("planoRotulo");
   if(pl) pl.textContent = NOME_PLANO[planoAtual()] || "Plano gratuito";
 }
@@ -1337,6 +1352,7 @@ function render(){
     case "planos": root.innerHTML = renderPlanos(); attachPlanosEvents(); break;
     case "assinatura": root.innerHTML = renderMinhaAssinatura(); attachMinhaAssinaturaEvents(); break;
     case "pratica": root.innerHTML = renderPratica(); attachPraticaEvents(); break;
+    case "revisar": root.innerHTML = renderRevisar(); attachRevisarEvents(); break;
   }
 }
 
@@ -1386,13 +1402,18 @@ function diasAte(dataISO, agora){
   return Math.round((new Date(a, m-1, d) - hoje) / 86400000);
 }
 function proximosPassos(){
-  if(!state.usuario) return [{tag:"Simulado", texto:"Faça o simulado grátis de demonstração e descubra em quais matérias você precisa focar.", acao:"simulado", botao:"Fazer o simulado grátis"}];
+  if(!state.usuario){
+    const nRevAnon = revisoesDeHoje().length;
+    return (nRevAnon ? [{tag:"Revisão", texto:`${nRevAnon} ${nRevAnon===1?"questão":"questões"} do caderno de erros para revisar hoje.`, acao:"revisar", botao:"Revisar hoje"}] : [])
+      .concat([{tag:"Simulado", texto:"Faça o simulado grátis de demonstração e descubra em quais matérias você precisa focar.", acao:"simulado", botao:"Fazer o simulado grátis"}]);
+  }
   const itens = [];
   desempenhoPorMateria().filter(x=>x.total>=5).sort((a,b)=>a.taxa-b.taxa || b.total-a.total).slice(0,2).forEach(x=>{
     itens.push({tag:"Reforço", texto:`${x.materia}: ${Math.round(x.taxa*100)}% de acerto em ${x.total} respostas.`, acao:"materia", valor:x.materia, botao:"Praticar"});
   });
-  const erradas = enunciadosErrados().size;
-  if(erradas) itens.push({tag:"Revisão", texto:`${erradas} ${erradas===1?"questão errada":"questões erradas"} para revisar.`, acao:"erradas", botao:"Revisar erros"});
+  const nRev = revisoesDeHoje().length;
+  if(nRev) itens.push({tag:"Revisão", texto:`${nRev} ${nRev===1?"questão":"questões"} do caderno de erros para revisar hoje.`, acao:"revisar", botao:"Revisar hoje"});
+  else { const erradas = enunciadosErrados().size; if(erradas) itens.push({tag:"Revisão", texto:`${erradas} ${erradas===1?"questão errada":"questões erradas"} no histórico.`, acao:"erradas", botao:"Ver erros"}); }
   const ultimo = state.ultimosResultados[0];
   const diasDesde = ultimo ? (Date.now() - new Date(ultimo.created_at)) / 86400000 : Infinity;
   if(diasDesde > 7) itens.push({tag:"Simulado", texto: ultimo ? `Seu último simulado foi há ${Math.floor(diasDesde)} dias. Hora de medir de novo.` : "Você ainda não fez um simulado. Faça o primeiro para ter sua linha de base.", acao:"simulado", botao:"Fazer simulado"});
@@ -2446,6 +2467,7 @@ function bindQuestionCards(){
         });
         card.querySelector(".q-comment").classList.add("show");
         registrarResposta(q.materia, q.enunciado, idx===q.correta);
+        registrarNoCaderno(q, idx===q.correta, false);
       });
     });
   });
@@ -2605,7 +2627,10 @@ function finalizarProva(porTempo){
   so.resultado = { ...r, tempo, porTempo: !!porTempo, modo: so.modo };
   so.ativo = false;
   guardarProva();
-  so.questoes.forEach((q,i)=>{ if(so.respostas[i] !== null) registrarResposta(q.materia, q.enunciado, so.respostas[i]===q.correta); });
+  so.questoes.forEach((q,i)=>{
+    if(so.respostas[i] !== null) registrarResposta(q.materia, q.enunciado, so.respostas[i]===q.correta);
+    if(so.respostas[i] !== q.correta) registrarNoCaderno(q, false, false); // errada ou em branco
+  });
   rastrear("simulado_concluido", { modo: so.modo, acertos: r.acertos, total: r.total, tempo });
   salvarResultadoSimulado(r.acertos, r.total, tempo, { modo: so.modo, por_materia: r.porMateria, questoes: so.questoes.map(chaveQuestao) });
   render();
@@ -2889,6 +2914,7 @@ function attachSimuladoEvents(){
       const q = state.simuladoQuestoes[state.simuladoIndex];
       state.simuladoRespostas.push({materia:q.materia, correta: idx===q.correta, escolhida: idx, gabarito:q.correta, enunciado:q.enunciado, alternativas:q.alternativas, comentario:q.comentario, explicacoes:q.explicacoes || []});
       registrarResposta(q.materia, q.enunciado, idx===q.correta);
+      registrarNoCaderno(q, idx===q.correta, false);
       rastrear("questao_respondida", { materia: q.materia, nivel: q.nivel || null, acertou: idx===q.correta, origem: "treino" });
       state.simuladoIndex++;
       render();
@@ -3094,6 +3120,89 @@ function attachMinhaAssinaturaEvents(){
       if(m){ m.className = "auth-msg ok"; m.textContent = corpo.reembolso ? "Assinatura cancelada. O valor será devolvido pelo Mercado Pago." : "Assinatura cancelada. Você mantém o acesso até o fim do período pago."; }
     }catch(e){ msg.className = "auth-msg err"; msg.textContent = e.message; cancelarB.disabled = false; }
   });
+}
+
+/* ============================= CADERNO DE ERROS E REVISÃO ESPAÇADA ============================= */
+/* Errou: entra no caderno e volta em 1 dia. Acertou na revisão: 7 dias, depois 30, depois sai do caderno.
+   Errou de novo (em qualquer lugar): recomeça em 1 dia. Logado: tabela revisoes; sem login: navegador. */
+const INTERVALOS_REVISAO = [1, 7, 30];
+const rv = { fila: [], pos: 0, respondida: null, sessao: false };
+function somarDias(diaISO, n){ const [a,m,d] = diaISO.split("-").map(Number); const x = new Date(a, m-1, d); x.setDate(x.getDate()+n); return diaLocal(x); }
+function hojeISO(){ return diaLocal(Date.now()); }
+/* Regra pura de agendamento. Retorna a nova revisão, ou null quando a questão sai do caderno. */
+function agendarRevisao(atual, acertou, hoje, emRevisao){
+  if(!acertou) return { questao_id: atual && atual.questao_id, materia: atual && atual.materia, etapa: 0, proxima_em: somarDias(hoje, INTERVALOS_REVISAO[0]), erros: ((atual && atual.erros) || 0) + 1 };
+  if(!atual || !emRevisao) return atual || null;             // acerto fora da revisão não mexe na agenda
+  if(atual.etapa >= INTERVALOS_REVISAO.length - 1) return null; // acertou a revisão de 30 dias: dominada
+  const etapa = atual.etapa + 1;
+  return { ...atual, etapa, proxima_em: somarDias(hoje, INTERVALOS_REVISAO[etapa]) };
+}
+function lerCadernoLocal(){ try{ return JSON.parse(localStorage.getItem("lexunum.caderno") || "{}"); }catch(e){ return {}; } }
+function gravarCadernoLocal(){ if(state.usuario) return; try{ localStorage.setItem("lexunum.caderno", JSON.stringify(state.caderno)); }catch(e){} }
+async function carregarCaderno(){
+  if(!state.usuario){ state.caderno = lerCadernoLocal(); return; }
+  try{
+    const { data, error } = await supabaseClient.from("revisoes").select("questao_id,materia,etapa,proxima_em,erros").eq("user_id", state.usuario.id);
+    if(!error) state.caderno = Object.fromEntries((data||[]).map(r=>[r.questao_id, r]));
+  }catch(e){}
+}
+async function registrarNoCaderno(q, acertou, emRevisao){
+  if(!q) return;
+  const id = chaveQuestao(q);
+  const atual = state.caderno[id] || null;
+  if(acertou && !atual) return;
+  const novo = agendarRevisao(atual ? atual : { questao_id:id, materia:q.materia }, acertou, hojeISO(), emRevisao);
+  if(novo){ novo.questao_id = id; novo.materia = q.materia; state.caderno[id] = novo; } else delete state.caderno[id];
+  gravarCadernoLocal(); atualizarSelos();
+  if(!state.usuario) return;
+  try{
+    if(novo) await supabaseClient.from("revisoes").upsert({ user_id: state.usuario.id, questao_id:id, materia:q.materia, etapa:novo.etapa, proxima_em:novo.proxima_em, erros:novo.erros, atualizado_em: new Date().toISOString() });
+    else await supabaseClient.from("revisoes").delete().eq("user_id", state.usuario.id).eq("questao_id", id);
+  }catch(e){ /* sem rede: fica na sessão */ }
+}
+function revisoesDeHoje(){ const h = hojeISO(); return Object.values(state.caderno || {}).filter(r=> r.proxima_em <= h).sort((a,b)=> a.proxima_em.localeCompare(b.proxima_em)); }
+function questaoPorChave(id){ return todasObjetivas().find(q=> chaveQuestao(q) === id) || null; }
+function renderRevisar(){
+  if(!conteudo.questoes){ garantirQuestoes(); return telaCarregando("Revisar hoje", "questoes"); }
+  const caderno = Object.values(state.caderno || {});
+  const hoje = revisoesDeHoje();
+  const disponiveis = hoje.filter(r=> questaoPorChave(r.questao_id));
+  const porEtapa = [0,1,2].map(e=> caderno.filter(r=>r.etapa===e).length);
+  const resumo = `<div class="rv-etapas"><div><b>${caderno.length}</b><span>no caderno de erros</span></div><div><b>${porEtapa[0]}</b><span>revisão de 1 dia</span></div><div><b>${porEtapa[1]}</b><span>revisão de 7 dias</span></div><div><b>${porEtapa[2]}</b><span>revisão de 30 dias</span></div></div>`;
+  const intro = `<h1>Revisar hoje</h1><p class="lede">Toda questão que você erra entra no caderno e volta para revisão em 1, 7 e 30 dias. Errou de novo, a contagem recomeça. ${state.usuario ? "" : "Entre na sua conta para guardar o caderno em qualquer aparelho."}</p>`;
+  if(rv.sessao && rv.pos < rv.fila.length){
+    const q = questaoPorChave(rv.fila[rv.pos]);
+    if(!q){ rv.pos++; return renderRevisar(); }
+    const resp = rv.respondida;
+    return `${intro}<div class="rv-topo"><span style="font-size:13.5px; color:var(--text-soft);">Revisão ${rv.pos+1} de ${rv.fila.length}</span><button class="btn ghost" id="rvSair">Encerrar revisão</button></div>
+      <div class="q-card" id="rvCard"><div class="q-meta">${esc(q.materia)} · CADERNO DE ERROS</div><div class="q-stmt">${q.enunciado}</div>
+      ${q.alternativas.map((alt,i)=>`<div class="q-opt ${resp!==null ? (i===q.correta?"correct":(i===resp?"wrong":"")) : ""}" data-rv-opt="${i}"><span class="letter">${String.fromCharCode(65+i)}</span><span>${alt}</span></div>
+        ${resp!==null && q.explicacoes && q.explicacoes[i] ? `<div class="q-opt-explain show ${i===q.correta?"correct-expl":"wrong-expl"}">${q.explicacoes[i]}</div>` : ""}`).join("")}
+      ${resp!==null ? `<div class="q-comment show"><strong>Comentário geral:</strong> ${q.comentario||""}</div>
+        <p style="font-size:13.5px; margin:14px 0 0;">${resp===q.correta ? (state.caderno[chaveQuestao(q)] ? `Acertou! Próxima revisão em ${dataBR(state.caderno[chaveQuestao(q)].proxima_em+"T12:00:00")}.` : "Acertou a revisão de 30 dias: questão dominada e retirada do caderno.") : "Errou: a questão volta amanhã e a contagem recomeça."}</p>
+        <div style="margin-top:12px;"><button class="btn primary" id="rvProxima">${rv.pos+1 < rv.fila.length ? "Próxima questão" : "Concluir revisão"}</button></div>` : ""}</div>`;
+  }
+  if(rv.sessao){ rv.sessao = false; return `${intro}<div class="notice">Revisão de hoje concluída. Volte amanhã para as próximas.</div>${resumo}`; }
+  return `${intro}${resumo}
+    ${disponiveis.length ? `<div class="panel" style="max-width:560px;"><h2>${disponiveis.length} ${disponiveis.length===1?"questão":"questões"} para revisar hoje</h2>
+      <button class="btn primary" id="rvComecar">Começar revisão</button></div>`
+      : `<div class="notice">Nada para revisar hoje. ${caderno.length ? `Próxima revisão em ${dataBR(caderno.map(r=>r.proxima_em).sort()[0]+"T12:00:00")}.` : "Quando você errar uma questão, ela aparece aqui no dia seguinte."}</div>`}
+    ${hoje.length > disponiveis.length ? `<p class="cota-aviso">${hoje.length - disponiveis.length} revisões são de questões fora do seu plano atual e ficam guardadas.</p>` : ""}`;
+}
+function attachRevisarEvents(){
+  const c = document.getElementById("rvComecar");
+  if(c) c.addEventListener("click", ()=>{ rv.fila = revisoesDeHoje().map(r=>r.questao_id).filter(id=> questaoPorChave(id)); rv.pos = 0; rv.respondida = null; rv.sessao = true; render(); });
+  document.querySelectorAll("[data-rv-opt]").forEach(o=> o.addEventListener("click", ()=>{
+    if(rv.respondida !== null) return;
+    const q = questaoPorChave(rv.fila[rv.pos]); const idx = Number(o.dataset.rvOpt);
+    rv.respondida = idx;
+    registrarResposta(q.materia, q.enunciado, idx===q.correta);
+    rastrear("questao_respondida", { materia:q.materia, nivel:q.nivel||null, acertou: idx===q.correta, origem:"revisao" });
+    registrarNoCaderno(q, idx===q.correta, true);
+    render();
+  }));
+  const p = document.getElementById("rvProxima"); if(p) p.addEventListener("click", ()=>{ rv.pos++; rv.respondida = null; render(); });
+  const s = document.getElementById("rvSair"); if(s) s.addEventListener("click", ()=>{ rv.sessao = false; rv.fila = []; render(); });
 }
 
 /* ============================= CORREÇÃO DE PEÇAS POR IA (plano OAB) ============================= */
@@ -3336,6 +3445,7 @@ function attachNoticiasEvents(){
   if(params.get("assinatura") === "retorno"){ entrar("assinatura", false); aguardarConfirmacaoAssinatura(); try{ history.replaceState(null, "", location.pathname); }catch(e){} }
 })();
 
+state.caderno = lerCadernoLocal();
 modoAuth("entrar");
 mostrarAvisoCookies(false);
 carregarAnalise();
