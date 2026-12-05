@@ -19,7 +19,7 @@ import argparse, json, os, sys, urllib.error, urllib.request
 AQUI = os.path.dirname(os.path.abspath(__file__))
 FONTES = {
     "questoes": (os.path.join(AQUI, "questoes", "saida", "questoes.json"), "id",
-                 ["id", "materia", "nivel", "enunciado", "alternativas", "explicacoes", "correta", "comentario", "refs", "gratuita", "ordem"]),
+                 ["id", "materia", "tema", "nivel", "enunciado", "alternativas", "explicacoes", "correta", "comentario", "refs", "gratuita", "ordem"]),
     "doutrinas": (os.path.join(AQUI, "doutrinas", "saida", "doutrinas.json"), "materia,ordem",
                   ["materia", "ordem", "titulo", "dados", "gratuita"]),
     # prática de 2ª fase (gerada por scripts/pratica/build.py); os espelhos dependem dos enunciados

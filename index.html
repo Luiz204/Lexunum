@@ -276,6 +276,23 @@
   .rv-etapas div{background:var(--paper); border:1px solid var(--line); border-radius:3px; padding:12px; text-align:center;}
   .rv-etapas b{display:block; font-family:var(--serif); font-size:24px; color:var(--ink-2);}
   .rv-etapas span{font-size:12px; color:var(--text-soft);}
+  .est-num{font-family:var(--serif); font-size:20px; color:var(--ink-2);}
+  .est-num strong{font-size:44px; font-weight:600; margin:0 4px;}
+  .est-nota{font-size:13.5px; margin:4px 0 0;} .est-nota.ok{color:#43602F;} .est-nota.nao{color:var(--burgundy);}
+  .tm-linha{display:grid; grid-template-columns:minmax(0,1.4fr) minmax(60px,1fr) auto; gap:10px; align-items:center; padding:7px 0; border-top:1px solid var(--line); font-size:13.5px;}
+  .tm-linha:first-of-type{border-top:none;}
+  .tm-nome small{display:block; font-size:11.5px; color:var(--text-soft);}
+  .tm-barra{height:8px; background:var(--parchment-2); border-radius:4px; overflow:hidden;}
+  .tm-barra span{display:block; height:100%; background:var(--gold-bright); border-radius:0 4px 4px 0;}
+  .tm-pct{font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap;}
+  .tm-pct small{color:var(--text-soft); margin-left:4px;}
+  .tm-tabela{margin-top:12px; font-size:13px;}
+  .tm-tabela summary{cursor:pointer; color:var(--ink-2); min-height:32px;}
+  .sem-grafico{display:flex; align-items:flex-end; gap:6px; height:150px; padding-top:18px; border-bottom:1px solid var(--line); margin-bottom:24px;}
+  .sem-col{flex:1; height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; position:relative; min-width:0;}
+  .sem-barra{width:70%; max-width:28px; background:var(--gold-bright); border-radius:4px 4px 0 0;}
+  .sem-val{font-size:11px; color:var(--text-soft); font-variant-numeric:tabular-nums;}
+  .sem-rot{position:absolute; bottom:-18px; font-size:10.5px; color:var(--text-soft);}
   .modal-fundo{position:fixed; inset:0; background:rgba(16,24,38,0.55); z-index:200; display:flex; align-items:center; justify-content:center; padding:16px;}
   .modal-fundo[hidden]{display:none;}
   .modal{background:var(--paper); border-radius:6px; padding:24px; max-width:440px; width:100%; box-shadow:0 10px 40px rgba(0,0,0,0.3);}
@@ -588,7 +605,7 @@
   <button type="button" data-view="vademecum"><span class="bb-ico">§</span>Vade Mecum</button>
 </nav>
 
-<script type="application/json" id="contagens">{"doutrinas": 94, "materias_doutrina": 20, "materias_questoes": 20, "pecas": 88, "pratica": 21, "questoes": 455, "questoes_por_materia": {"Direito Administrativo": 25, "Direito Ambiental": 10, "Direito Civil": 32, "Direito Constitucional": 31, "Direito Eleitoral": 30, "Direito Empresarial": 26, "Direito Financeiro": 30, "Direito Internacional": 10, "Direito Penal": 31, "Direito Previdenciário": 11, "Direito Processual Civil": 31, "Direito Processual Penal": 29, "Direito Processual do Trabalho": 20, "Direito Tributário": 26, "Direito da Criança e do Adolescente": 12, "Direito do Consumidor": 13, "Direito do Trabalho": 26, "Direitos Humanos": 15, "Filosofia do Direito": 8, "Ética Profissional": 39}}</script>
+<script type="application/json" id="contagens">{"doutrinas": 94, "materias_doutrina": 20, "materias_questoes": 20, "pecas": 88, "pratica": 21, "questoes": 455, "questoes_por_materia": {"Direito Administrativo": 25, "Direito Ambiental": 10, "Direito Civil": 32, "Direito Constitucional": 31, "Direito Eleitoral": 30, "Direito Empresarial": 26, "Direito Financeiro": 30, "Direito Internacional": 10, "Direito Penal": 31, "Direito Previdenciário": 11, "Direito Processual Civil": 31, "Direito Processual Penal": 29, "Direito Processual do Trabalho": 20, "Direito Tributário": 26, "Direito da Criança e do Adolescente": 12, "Direito do Consumidor": 13, "Direito do Trabalho": 26, "Direitos Humanos": 15, "Filosofia do Direito": 8, "Ética Profissional": 39}, "temas": {"Direito Administrativo": ["Princípios e organização administrativa", "Atos administrativos", "Licitações e contratos", "Servidores públicos", "Responsabilidade civil do Estado", "Improbidade administrativa", "Bens públicos e intervenção na propriedade", "Serviços públicos e concessões", "Poderes e processo administrativo"], "Direito Ambiental": ["Princípios e competência", "Responsabilidade ambiental", "Licenciamento e instrumentos", "Áreas protegidas e flora", "Crimes ambientais"], "Direito Civil": ["Parte geral", "Prescrição e decadência", "Obrigações", "Contratos", "Responsabilidade civil", "Direitos reais", "Família", "Sucessões"], "Direito Constitucional": ["Direitos e garantias fundamentais", "Remédios constitucionais", "Organização do Estado", "Processo legislativo e Poder Legislativo", "Poder Executivo", "Poder Judiciário e funções essenciais", "Controle de constitucionalidade", "Direitos políticos e nacionalidade", "Ordem social e econômica"], "Direito Eleitoral": ["Direitos políticos e elegibilidade", "Inelegibilidades", "Partidos e registro de candidatura", "Propaganda e ilícitos eleitorais", "Ações e recursos eleitorais"], "Direito Empresarial": ["Empresário e sociedades", "Títulos de crédito", "Falência e recuperação", "Contratos empresariais", "Propriedade industrial"], "Direito Financeiro": ["Orçamento e leis orçamentárias", "Receita e despesa", "Créditos adicionais e vedações", "Responsabilidade fiscal (LRF)", "Precatórios e gestão de caixa"], "Direito Internacional": ["Tratados", "Direito internacional público", "Direito internacional privado", "Nacionalidade e estrangeiros", "Cooperação jurídica internacional"], "Direito Penal": ["Aplicação da lei penal", "Teoria do crime", "Concurso de pessoas e de crimes", "Penas e sua aplicação", "Extinção da punibilidade", "Crimes contra a pessoa", "Crimes contra o patrimônio", "Crimes contra a administração e leis especiais"], "Direito Previdenciário": ["Segurados e custeio", "Benefícios", "Aposentadorias", "Regimes e princípios"], "Direito Processual Civil": ["Normas fundamentais e jurisdição", "Partes, terceiros e advogados", "Petição inicial e resposta do réu", "Provas", "Tutelas provisórias", "Sentença e coisa julgada", "Recursos", "Execução e cumprimento de sentença", "Procedimentos especiais"], "Direito Processual Penal": ["Inquérito e investigação", "Ação penal", "Competência", "Prisões e medidas cautelares", "Provas", "Procedimentos e júri", "Nulidades", "Recursos e ações autônomas"], "Direito Processual do Trabalho": ["Princípios e competência", "Partes, audiência e provas", "Procedimentos", "Recursos", "Execução"], "Direito Tributário": ["Competência e limitações ao poder de tributar", "Espécies tributárias", "Obrigação e crédito tributário", "Suspensão, extinção e exclusão do crédito", "Prescrição e decadência", "Responsabilidade tributária", "Processo tributário e execução fiscal", "Impostos em espécie"], "Direito da Criança e do Adolescente": ["Direitos fundamentais", "Ato infracional e medidas socioeducativas", "Medidas de proteção e Conselho Tutelar", "Família substituta e adoção", "Acesso à justiça e crimes"], "Direito do Consumidor": ["Relação de consumo", "Responsabilidade do fornecedor", "Práticas e cláusulas abusivas", "Direitos básicos e proteção contratual", "Defesa em juízo"], "Direito do Trabalho": ["Relação de emprego", "Jornada e intervalos", "Remuneração e salário", "Férias e 13º salário", "Extinção do contrato e verbas", "Estabilidades e garantias", "Direito coletivo", "Segurança e saúde no trabalho"], "Direitos Humanos": ["Sistema global (ONU)", "Sistema interamericano", "Incorporação de tratados", "Grupos vulneráveis", "Proteção no direito interno"], "Filosofia do Direito": ["Jusnaturalismo e positivismo", "Teorias da justiça", "Hermenêutica e interpretação", "Teoria da norma e do ordenamento"], "Ética Profissional": ["Atividade de advocacia e inscrição", "Direitos e prerrogativas", "Honorários", "Infrações e sanções disciplinares", "Deveres éticos e sigilo", "Publicidade", "Sociedade de advogados", "Incompatibilidades e impedimentos", "Organização da OAB"]}}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -767,7 +784,7 @@ function garantir(tipo, carregar, telas){
 function garantirQuestoes(){
   return garantir("questoes", async (alvo)=>{
     QUESTOES = alvo === "completo"
-      ? await buscarTodas("questoes", "id,materia,nivel,enunciado,alternativas,explicacoes,correta,comentario,refs", "ordem")
+      ? await buscarTodas("questoes", "id,materia,tema,nivel,enunciado,alternativas,explicacoes,correta,comentario,refs", "ordem")
       : await buscarJSON("dados/questoes-gratis.json");
   }, ["questoes","simulado","dashboard"]);
 }
@@ -1138,7 +1155,7 @@ async function carregarDadosDoUsuario(){
 
   const { data: respostas } = await supabaseClient
     .from("respostas_usuario").select("*").eq("user_id", state.usuario.id);
-  state.respostas = (respostas || []).map(r=>({materia:r.materia, enunciado:r.enunciado, acertou: r.acertou, created_at:r.created_at}));
+  state.respostas = (respostas || []).map(r=>({materia:r.materia, enunciado:r.enunciado, acertou: r.acertou, tema: r.tema || null, created_at:r.created_at}));
   state.respostasPorMateria = {};
   state.respostas.forEach(r=>{
     if(!state.respostasPorMateria[r.materia]) state.respostasPorMateria[r.materia] = new Set();
@@ -1189,6 +1206,95 @@ function enunciadosErrados(){
   });
   return new Set(Object.keys(ultima).filter(e=>ultima[e]===false));
 }
+/* ---------- Desempenho por tema, evolução semanal e estimativa da prova (2.3) ---------- */
+function temaDaResposta(r){
+  if(r.tema) return r.tema;
+  const q = (QUESTOES || []).find(x=> x.enunciado === r.enunciado);
+  return q && q.tema ? q.tema : null;
+}
+function desempenhoPorTema(){
+  const m = {};
+  state.respostas.forEach(r=>{
+    if(typeof r.acertou !== "boolean") return;
+    const tema = temaDaResposta(r);
+    if(!tema) return;
+    const k = r.materia + "|" + tema;
+    const x = m[k] = m[k] || { materia:r.materia, tema, total:0, acertos:0 };
+    x.total++; if(r.acertou) x.acertos++;
+  });
+  return Object.values(m).map(x=>({...x, taxa: x.acertos/x.total}));
+}
+function inicioDaSemana(d){ const x = new Date(d); x.setHours(0,0,0,0); x.setDate(x.getDate() - ((x.getDay()+6)%7)); return x; } // segunda-feira
+function evolucaoSemanal(semanas, agora){
+  const n = semanas || 8;
+  const atual = inicioDaSemana(agora || Date.now());
+  const lista = [];
+  for(let i = n-1; i >= 0; i--){ const ini = new Date(atual); ini.setDate(ini.getDate() - 7*i); lista.push({ inicio: ini, total:0, acertos:0 }); }
+  state.respostas.forEach(r=>{
+    if(typeof r.acertou !== "boolean" || !r.created_at) return;
+    const s = inicioDaSemana(r.created_at).getTime();
+    const w = lista.find(x=> x.inicio.getTime() === s);
+    if(w){ w.total++; if(r.acertou) w.acertos++; }
+  });
+  return lista.map(w=>({ inicio: diaLocal(w.inicio), total: w.total, acertos: w.acertos, taxa: w.total ? w.acertos/w.total : null }));
+}
+/* "Hoje você faria X de 80": taxa de acerto de cada matéria × questões da matéria na prova.
+   Matérias sem respostas usam a sua média geral. */
+const MINIMO_ESTIMATIVA = 20;
+function estimativaProva(){
+  const porMateria = Object.fromEntries(desempenhoPorMateria().map(x=>[x.materia, x]));
+  const tot = desempenhoPorMateria().reduce((s,x)=>({ t: s.t + x.total, a: s.a + x.acertos }), { t:0, a:0 });
+  if(tot.t < MINIMO_ESTIMATIVA) return { suficiente:false, respostas: tot.t };
+  const media = tot.a / tot.t;
+  let pontos = 0, cobertas = 0;
+  DISTRIBUICAO_OAB.forEach(d=>{
+    const x = porMateria[d.materia];
+    if(x){ pontos += d.n * x.taxa; cobertas++; } else pontos += d.n * media;
+  });
+  return { suficiente:true, acertos: Math.round(pontos), respostas: tot.t, materiasCobertas: cobertas, totalMaterias: DISTRIBUICAO_OAB.length, media };
+}
+function pct(x){ return Math.round(x*100) + "%"; }
+function renderDesempenho(){
+  if(!state.usuario) return "";
+  if(!conteudo.questoes) garantirQuestoes(); // para achar o tema de respostas antigas
+  const est = estimativaProva();
+  const temas = desempenhoPorTema().filter(x=>x.total >= 3).sort((a,b)=> a.taxa-b.taxa || b.total-a.total);
+  const todos = desempenhoPorTema().sort((a,b)=> a.materia.localeCompare(b.materia) || a.tema.localeCompare(b.tema));
+  const sem = evolucaoSemanal(8);
+  const maxTotal = Math.max(1, ...sem.map(s=>s.total));
+  const barra = (x, rotulo)=> `<div class="tm-linha" title="${esc(rotulo)}: ${x.acertos} de ${x.total} (${pct(x.taxa)})"><span class="tm-nome">${esc(x.tema)}<small>${esc(x.materia)}</small></span>
+      <span class="tm-barra" role="img" aria-label="${pct(x.taxa)} de acerto"><span style="width:${Math.max(2, Math.round(x.taxa*100))}%"></span></span><span class="tm-pct">${pct(x.taxa)} <small>${x.acertos}/${x.total}</small></span></div>`;
+  return `
+    <h2 class="dt-h2">Seu desempenho</h2>
+    <div class="grid-2" style="margin-bottom:18px;">
+      <div class="panel">
+        <h2>Estimativa para a 1ª fase</h2>
+        ${est.suficiente ? `<div class="est-num">Hoje você faria <strong>${est.acertos}</strong> de 80</div>
+          <p class="est-nota ${est.acertos >= CORTE_OAB ? "ok" : "nao"}">${est.acertos >= CORTE_OAB ? `Acima da nota de corte (${CORTE_OAB}).` : `Faltam ${CORTE_OAB - est.acertos} acertos para a nota de corte (${CORTE_OAB}).`}</p>
+          <p class="cota-aviso" style="margin:8px 0 0;">Cálculo: sua taxa de acerto em cada matéria × número de questões da matéria na prova. Base: ${est.respostas} respostas.${est.totalMaterias > est.materiasCobertas ? ` ${est.totalMaterias - est.materiasCobertas} das ${est.totalMaterias} matérias ainda sem respostas usam sua média geral (${pct(est.media)}).` : ""}</p>`
+        : `<p style="font-size:13.5px; color:var(--text-soft);">Responda pelo menos ${MINIMO_ESTIMATIVA} questões para ver quantas você acertaria na prova (você tem ${est.respostas}).</p>`}
+      </div>
+      <div class="panel">
+        <h2>Evolução semanal</h2>
+        <div class="sem-grafico" role="img" aria-label="Taxa de acerto por semana nas últimas 8 semanas">
+          ${sem.map(s=>`<div class="sem-col" title="Semana de ${s.inicio.split("-").reverse().join("/")}: ${s.total ? `${s.acertos} de ${s.total} (${pct(s.taxa)})` : "sem respostas"}">
+            <span class="sem-val">${s.total ? pct(s.taxa) : ""}</span>
+            <span class="sem-barra" style="height:${s.total ? Math.max(3, Math.round(s.taxa*100)) : 0}%"></span>
+            <span class="sem-rot">${s.inicio.slice(8,10)}/${s.inicio.slice(5,7)}</span></div>`).join("")}
+        </div>
+        <details class="tm-tabela"><summary>Ver em tabela</summary><table class="res-tabela"><thead><tr><th>Semana</th><th class="num">Respostas</th><th class="num">Acerto</th></tr></thead>
+          <tbody>${sem.map(s=>`<tr><td>${s.inicio.split("-").reverse().join("/")}</td><td class="num">${s.total}</td><td class="num">${s.total ? pct(s.taxa) : "—"}</td></tr>`).join("")}</tbody></table></details>
+      </div>
+    </div>
+    <div class="panel" style="margin-bottom:18px;">
+      <h2>Acerto por tema</h2>
+      ${temas.length ? `<p class="cota-aviso" style="margin:0 0 10px;">Temas com pelo menos 3 respostas, do pior para o melhor.</p>${temas.slice(0,8).map(x=>barra(x, x.tema)).join("")}`
+        : `<p style="font-size:13.5px; color:var(--text-soft);">Responda questões para ver em quais temas você precisa focar.</p>`}
+      ${todos.length ? `<details class="tm-tabela"><summary>Ver todos os temas (${todos.length})</summary><div class="tabela-rolagem"><table class="res-tabela"><thead><tr><th>Matéria</th><th>Tema</th><th class="num">Acertos</th><th class="num">Taxa</th></tr></thead>
+        <tbody>${todos.map(x=>`<tr><td>${esc(x.materia)}</td><td>${esc(x.tema)}</td><td class="num">${x.acertos}/${x.total}</td><td class="num">${pct(x.taxa)}</td></tr>`).join("")}</tbody></table></div></details>` : ""}
+    </div>`;
+}
+
 const NOME_PLANO = { gratuito:"Plano gratuito", estudante:"Plano Estudante", oab:"Plano OAB" };
 function planoAtual(){
   const a = state.assinatura;
@@ -1222,17 +1328,28 @@ function progressoPercentual(nomeMateria){
   const respondidas = state.respostasPorMateria[nomeMateria] ? state.respostasPorMateria[nomeMateria].size : 0;
   return Math.min(100, Math.round((respondidas/total)*100));
 }
+function temaDaQuestao(enunciado){
+  const q = (QUESTOES || []).find(x=> x.enunciado === enunciado);
+  return q ? { tema: q.tema || null, questao_id: q.id || null } : { tema: null, questao_id: null };
+}
 async function registrarResposta(nomeMateria, enunciado, acertou){
   if(!state.usuario) return;
+  const ref = temaDaQuestao(enunciado);
   if(!state.respostasPorMateria[nomeMateria]) state.respostasPorMateria[nomeMateria] = new Set();
   state.respostasPorMateria[nomeMateria].add(enunciado);
-  state.respostas.push({materia:nomeMateria, enunciado, acertou, created_at:new Date().toISOString()});
+  state.respostas.push({materia:nomeMateria, enunciado, acertou, tema: ref.tema, created_at:new Date().toISOString()});
   atualizarSelos();
   try{
     const linha = { user_id: state.usuario.id, materia: nomeMateria, enunciado: enunciado };
     if(typeof acertou === "boolean") linha.acertou = acertou;
+    if(ref.tema) linha.tema = ref.tema;
+    if(ref.questao_id) linha.questao_id = ref.questao_id;
     const { error } = await supabaseClient.from("respostas_usuario").insert(linha);
-    if(error && /acertou/.test(error.message||"")){ delete linha.acertou; await supabaseClient.from("respostas_usuario").insert(linha); }
+    if(error && /acertou|tema|questao_id|column/i.test(error.message||"")){ // migração ainda não aplicada
+      delete linha.tema; delete linha.questao_id;
+      const r2 = await supabaseClient.from("respostas_usuario").insert(linha);
+      if(r2.error && /acertou/.test(r2.error.message||"")){ delete linha.acertou; await supabaseClient.from("respostas_usuario").insert(linha); }
+    }
   }catch(e){ /* sem rede: a resposta fica só nesta sessão */ }
 }
 
@@ -1380,6 +1497,7 @@ function renderDashboard(){
       <div class="stat-card"><div class="num">${(CONTAGENS.questoes||0) + QUESTOES_DISCURSIVAS.length}</div><div class="label">Questões no banco (objetivas + discursivas)</div><div class="delta">${MATERIAS.length} matérias cobertas</div></div>
       <div class="stat-card"><div class="num">${CONTAGENS.pecas||0}</div><div class="label">Modelos de peças processuais</div><div class="delta">com passo a passo</div></div>
     </div>
+    ${renderDesempenho()}
     <div class="grid-2">
       <div class="panel">
         <h2>Trilhas por matéria</h2>
