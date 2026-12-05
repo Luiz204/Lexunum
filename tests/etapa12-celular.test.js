@@ -40,7 +40,8 @@ test("barra inferior tem 4 atalhos e marca a tela ativa", async () => {
 
 test("CSS: abaixo de 880px há menu recolhível, barra inferior e alvos de 44px", () => {
   const app = carregarApp();
-  const css = app.doc.querySelector("style").textContent;
+  const css = require("fs").readFileSync(require("path").join(__dirname, "..", "estilos.css"), "utf8");
+  assert.ok(app.doc.querySelector('link[rel="stylesheet"][href="estilos.css"]'));
   const bloco = css.slice(css.indexOf("@media (max-width: 880px)"));
   assert.match(bloco, /\.sidebar\{position:fixed/);
   assert.match(bloco, /\.bottom-bar\{display:flex; position:fixed/);
