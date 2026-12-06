@@ -182,6 +182,8 @@ function carregarApp(op = {}) {
     url: op.url || "https://lexunum.vercel.app/",
     beforeParse(w) {
       w.supabase = { createClient: () => supa };
+      // vendas abertas nos testes do checkout; op.vendasFechadas testa o modo "Assinaturas em breve"
+      w.LEXUNUM_VENDAS_ABERTAS = !op.vendasFechadas;
       w.pdfjsLib = { GlobalWorkerOptions: {}, getDocument: () => ({ promise: Promise.reject(new Error("pdf não simulado")) }) };
       w.scrollTo = () => {};
       w.HTMLElement.prototype.scrollIntoView = function () {};

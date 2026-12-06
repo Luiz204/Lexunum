@@ -496,15 +496,22 @@ const TEXTOS_LIMITE = {
   doutrina: "Este tópico faz parte dos planos Estudante e OAB. No plano gratuito você lê o 1º tópico de cada matéria.",
   copiar: "Copiar os modelos de peças é um recurso dos planos Estudante e OAB. No plano gratuito você pode ver o modelo.",
 };
+/* Vendas: false enquanto o Mercado Pago não estiver configurado (CNPJ da empresa pendente).
+   Com false, somem os botões de assinar e de teste grátis e os planos mostram "Assinaturas em breve".
+   Para abrir as vendas, troque false por true (depois de configurar docs/configurar-pagamentos.md). */
+const VENDAS_ABERTAS = window.LEXUNUM_VENDAS_ABERTAS ?? false;
+const TEXTO_EM_BREVE = "Assinaturas em breve. Por enquanto, aproveite o plano gratuito.";
+
 function mostrarLimite(recurso){
   rastrear("limite_atingido", { recurso });
   document.getElementById("limiteTexto").textContent = TEXTOS_LIMITE[recurso] || "Este recurso faz parte dos planos pagos.";
   const a = state.assinatura;
-  document.getElementById("limiteTeste").hidden = !!(a && a.teste_usado);
+  document.getElementById("limiteTeste").hidden = !VENDAS_ABERTAS || !!(a && a.teste_usado);
+  document.getElementById("limitePlanos").textContent = VENDAS_ABERTAS ? "Ver planos" : "Conhecer os planos";
   document.getElementById("limiteModal").hidden = false;
 }
 function blocoPlanos(titulo, texto){
-  const podeTestar = !(state.assinatura && state.assinatura.teste_usado);
+  const podeTestar = VENDAS_ABERTAS && !(state.assinatura && state.assinatura.teste_usado);
   return `<div class="bloqueio"><h3>${esc(titulo)}</h3><p>${esc(texto)}</p><div class="acoes">
     ${podeTestar ? `<button class="btn primary" data-assinar="oab_mensal" data-teste="1">Experimentar 7 dias grátis do OAB</button>` : ""}
     <button class="btn ghost" data-ir="planos">Ver planos</button></div></div>`;
@@ -2593,7 +2600,8 @@ function renderEscolhaSimulado(){
         <h2>Simulado OAB</h2>
         <p>80 questões, 5 horas, na ordem e na distribuição da prova. Resultado com acertos por matéria e revisão dos erros.${planoAtual()==="estudante" ? " Plano Estudante: 1 por mês." : ""}</p>
         ${podeOficial ? `<button class="btn primary" id="simOficial">Começar simulado (80 questões)</button>`
-          : `<button class="btn primary" data-assinar="oab_mensal" data-teste="1">Experimentar 7 dias grátis do OAB</button><button class="btn ghost" data-ir="planos">Ver planos</button>`}
+          : VENDAS_ABERTAS ? `<button class="btn primary" data-assinar="oab_mensal" data-teste="1">Experimentar 7 dias grátis do OAB</button><button class="btn ghost" data-ir="planos">Ver planos</button>`
+          : `<p class="nota">O simulado de 80 questões faz parte dos planos pagos. ${esc(TEXTO_EM_BREVE)}</p><button class="btn ghost" data-ir="planos">Conhecer os planos</button>`}
       </div>
       <div class="sim-modo">
         <h2>Demonstração</h2>
@@ -2808,8 +2816,8 @@ function renderPlanos(){
   const podeTestar = !(a && a.teste_usado);
   return `
     <h1>Planos</h1>
-    <p class="lede">Comece grátis e assine quando quiser mais. Cancele quando quiser em Minha assinatura.</p>
-    ${PRECOS_A_CONFIRMAR ? `<div class="notice">Preços em revisão: os valores abaixo ainda podem mudar antes do lançamento.</div>` : ""}
+    <p class="lede">${VENDAS_ABERTAS ? "Comece grátis e assine quando quiser mais. Cancele quando quiser em Minha assinatura." : "Comece grátis. Os planos pagos abrem em breve; veja abaixo o que cada um vai incluir."}</p>
+    ${!VENDAS_ABERTAS ? `<div class="notice">${esc(TEXTO_EM_BREVE)}</div>` : PRECOS_A_CONFIRMAR ? `<div class="notice">Preços em revisão: os valores abaixo ainda podem mudar antes do lançamento.</div>` : ""}
     <div class="planos-cards">
       ${PLANOS.map(p=>`
         <div class="plano-card ${p.destaque?"destaque":""}">
@@ -2818,6 +2826,7 @@ function renderPlanos(){
           <ul>${RESUMO_PLANOS[p.id].map(r=>`<li>${esc(r)}</li>`).join("")}</ul>
           ${p.id==="gratuito" ? `<p class="nota">Sem cartão. ${state.usuario ? "" : "Crie sua conta para salvar seu progresso."}</p>` :
             p.id===atual ? `<button class="btn ghost" data-ir="assinatura">Minha assinatura</button>` :
+            !VENDAS_ABERTAS ? `<p class="nota em-breve">Em breve</p>` :
             `${p.id==="oab" && podeTestar ? `<button class="btn primary" data-assinar="oab_mensal" data-teste="1">Experimentar 7 dias grátis</button>` : ""}
              ${p.precos.map(x=>`<button class="btn ${p.id==="oab" && podeTestar ? "ghost" : "primary"}" data-assinar="${x.id}">Assinar · ${esc(x.rotulo)}</button>`).join("")}
              <p class="nota">Mensal: cartão de crédito, renovação automática. ${p.precos[1] ? ({12:"Anual", 6:"Semestral"}[p.precos[1].meses] || p.precos[1].meses+" meses") + ": " : ""}Pix ou cartão, pagamento único.</p>`}
@@ -2839,6 +2848,7 @@ function precoPorId(id){ for(const p of PLANOS) for(const x of p.precos) if(x.id
 function iniciarCheckout(precoId, teste){
   const preco = precoPorId(precoId);
   if(!preco) return;
+  if(!VENDAS_ABERTAS){ goToView("planos"); return; }
   if(!state.usuario){
     document.getElementById("landing").classList.add("hide");
     abrirPainelAuth("cadastrar");
@@ -3284,9 +3294,10 @@ function renderLandingPlanos(){
       <div class="lp-preco">${p.precos.length ? p.precos.map(x=>esc(x.rotulo)).join("<br><small>ou</small> ") : "R$ 0"}</div>
       <ul>${RESUMO_PLANOS[p.id].map(r=>`<li>${esc(r)}</li>`).join("")}</ul>
       ${p.id === "gratuito" ? `<button class="alt" data-lp="simulado" type="button">Começar grátis</button>`
+        : !VENDAS_ABERTAS ? `<p class="lp-em-breve">Em breve</p>`
         : p.id === "oab" ? `<button class="go" data-lp-assinar="oab_mensal" data-teste="1" type="button">Experimentar 7 dias grátis</button>`
         : `<button class="alt" data-lp-assinar="${esc(p.precos[0].id)}" type="button">Assinar o ${esc(p.nome)}</button>`}
-    </div>`).join("") + (PRECOS_A_CONFIRMAR ? `<p class="lp-nota">Preços em revisão: podem mudar antes do lançamento.</p>` : "");
+    </div>`).join("") + (!VENDAS_ABERTAS ? `<p class="lp-nota">${esc(TEXTO_EM_BREVE)}</p>` : PRECOS_A_CONFIRMAR ? `<p class="lp-nota">Preços em revisão: podem mudar antes do lançamento.</p>` : "");
 }
 function renderLandingContagem(){
   const el = document.getElementById("landingContagem");

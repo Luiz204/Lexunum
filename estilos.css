@@ -529,3 +529,6 @@
     .landing-link{min-height:44px;}
     .landing-cta .go, .landing-cta .alt{min-height:48px; flex:1 1 100%;}
   }
+
+/* Vendas fechadas: rótulo no lugar do botão de assinar */
+.lp-em-breve, .em-breve { margin: 12px 0 0; font-weight: 600; color: var(--text-soft); }
