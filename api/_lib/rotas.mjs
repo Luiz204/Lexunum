@@ -8,6 +8,13 @@ import { json, lerJson, env, siteUrl, usuarioDaRequisicao, banco, bancoAssinatur
 
 export const TEMPO_LIMITE_IA_MS = 110_000;
 
+/* Variável de ambiente ausente na Vercel: resposta clara (503) em vez de erro genérico. */
+function faltaConfiguracao(e) {
+  return e && /variável de ambiente (\w+) não configurada/.test(String(e.message))
+    ? json({ erro: "Este recurso ainda não foi ativado no servidor. Tente mais tarde.", codigo: "configuracao" }, 503)
+    : null;
+}
+
 export function depsReais() {
   let sql = null;
   return {
@@ -52,6 +59,7 @@ export async function assinar(req, d) {
     return json({ url, teste: usarTeste });
   } catch (e) {
     console.error("mp-assinar", e);
+    const falta = faltaConfiguracao(e); if (falta) return falta;
     return json({ erro: "Não foi possível iniciar o pagamento agora. Tente novamente em instantes." }, 500);
   }
 }
@@ -60,12 +68,14 @@ export async function assinar(req, d) {
    Idempotente: o estado é recalculado a partir do objeto oficial no Mercado Pago. */
 export async function webhook(req, d) {
   const url = new URL(req.url);
+  let segredo;
+  try { segredo = d.segredoWebhook(); } catch (e) { console.error("mp-webhook", e); return faltaConfiguracao(e) || new Response("erro", { status: 500 }); }
   const corpo = await lerJson(req);
   const tipo = url.searchParams.get("type") ?? url.searchParams.get("topic") ?? corpo.type ?? corpo.topic;
   const dataId = url.searchParams.get("data.id") ?? url.searchParams.get("id") ?? (corpo.data && corpo.data.id);
   const valida = await validarAssinaturaMP({
     xSignature: req.headers.get("x-signature"), xRequestId: req.headers.get("x-request-id"),
-    dataId, segredo: d.segredoWebhook(),
+    dataId, segredo,
   });
   if (!valida) {
     console.warn("mp-webhook: assinatura inválida", { tipo, dataId });
@@ -93,6 +103,7 @@ export async function cancelarAssinatura(req, d) {
     return json({ assinatura: r.linha, reembolso: r.reembolso });
   } catch (e) {
     console.error("mp-cancelar", e);
+    const falta = faltaConfiguracao(e); if (falta) return falta;
     return json({ erro: "Não foi possível cancelar agora. Tente novamente ou fale com o suporte." }, 500);
   }
 }
@@ -160,6 +171,7 @@ export async function corrigir(req, d) {
     return json({ ...resultado, id: salvo.id, created_at: criado, uso: { usado: consumo.usado, limite: consumo.limite } });
   } catch (e) {
     console.error("corrigir-peca", e);
+    const falta = faltaConfiguracao(e); if (falta) return falta;
     return json({ erro: "Não foi possível corrigir agora. Tente novamente em instantes.", codigo: "erro" }, 500);
   }
 }
@@ -193,6 +205,7 @@ export async function assistente(req, d) {
     return json({ content: [{ type: "text", text: texto }] });
   } catch (e) {
     console.error("peca-assistant", e);
+    const falta = faltaConfiguracao(e); if (falta) return falta;
     return json({ erro: "Não foi possível falar com o assistente agora. Tente novamente em instantes." }, 500);
   }
 }

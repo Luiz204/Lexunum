@@ -156,3 +156,15 @@ test("proxy de login: repassa rota, corpo, origem e cookies; devolve JWT e cooki
   assert.strictEqual(fora.status, 404);
   assert.strictEqual(vistos.length, 2);
 });
+
+test("chave ausente na Vercel: as funções respondem 503 com mensagem clara", async () => {
+  const { assistente, webhook } = await rotas();
+  const e = novoEstado({ cotas: { plano: "gratuito", assistente_ia: { usado: 0, limite: 20 } } });
+  const semChave = () => { throw new Error("variável de ambiente ANTHROPIC_API_KEY não configurada"); };
+  const r = await assistente(req({ mensagens: [{ role: "user", content: "oi" }] }), deps(e, { ia: semChave }));
+  assert.strictEqual(r.status, 503);
+  assert.match((await r.json()).erro, /ainda não foi ativado/);
+  const w = await webhook(new Request("https://lexunum.vercel.app/api/mp-webhook?type=payment&data.id=1", { method: "POST", body: "{}" }),
+    deps(novoEstado(), { segredoWebhook: () => { throw new Error("variável de ambiente MP_WEBHOOK_SECRET não configurada"); } }));
+  assert.strictEqual(w.status, 503);
+});
