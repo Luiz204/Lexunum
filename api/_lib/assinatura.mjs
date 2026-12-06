@@ -1,5 +1,5 @@
 // Núcleo das assinaturas do Lex Unum com o Mercado Pago.
-// Módulo ES sem dependências: usado pelas Edge Functions (Deno) e pelos testes (Node).
+// Módulo ES sem dependências: usado pelas funções da Vercel (api/) e pelos testes.
 // As funções recebem as dependências (API do Mercado Pago, banco, relógio) por parâmetro.
 
 /* Catálogo de preços — a fonte da verdade é o servidor; o front-end só mostra. PREÇOS A CONFIRMAR. */

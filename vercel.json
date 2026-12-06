@@ -1,0 +1,6 @@
+{
+  "functions": {
+    "api/corrigir-peca.mjs": { "maxDuration": 150 },
+    "api/peca-assistant.mjs": { "maxDuration": 120 }
+  }
+}

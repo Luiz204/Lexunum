@@ -6,7 +6,7 @@ const fs = require("fs");
 const { execFileSync } = require("child_process");
 const { pathToFileURL } = require("url");
 const { carregarApp, estabilizar, clicar, ir, texto, RAIZ } = require("./helpers");
-const nucleo = () => import(pathToFileURL(path.join(RAIZ, "supabase", "functions", "_shared", "correcao.js")).href);
+const nucleo = () => import(pathToFileURL(path.join(RAIZ, "api", "_lib", "correcao.mjs")).href);
 
 const $ = (app, id) => app.doc.getElementById(id);
 const futuro = (d) => new Date(Date.now() + d * 86400000).toISOString();

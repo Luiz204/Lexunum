@@ -3,7 +3,7 @@ const test = require("node:test");
 const assert = require("node:assert");
 const path = require("path");
 const { pathToFileURL } = require("url");
-const nucleo = () => import(pathToFileURL(path.join(__dirname, "..", "supabase", "functions", "_shared", "assinatura.js")).href);
+const nucleo = () => import(pathToFileURL(path.join(__dirname, "..", "api", "_lib", "assinatura.mjs")).href);
 
 const DIA = 86400000;
 const AGORA = Date.parse("2026-12-10T12:00:00Z");

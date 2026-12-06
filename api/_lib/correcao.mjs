@@ -1,4 +1,4 @@
-// Núcleo da correção de peças e discursivas por IA (módulo ES sem dependências: Deno e Node).
+// Núcleo da correção de peças e discursivas por IA (módulo ES sem dependências: funções da Vercel e testes).
 // O modelo avalia cada item do espelho; o servidor limita as notas e calcula o total.
 
 export const MODELO = "claude-opus-5-5";

@@ -2,7 +2,6 @@ scripts/
 tests/
 node_modules/
 supabase/
+neon/
 docs/
 deno.lock
-package.json
-package-lock.json
