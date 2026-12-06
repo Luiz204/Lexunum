@@ -26,7 +26,7 @@ test("errar no banco de questões põe a questão no caderno para amanhã", asyn
   const app = carregarApp();
   ir(app, "questoes");
   await estabilizar(15);
-  const card = app.doc.querySelector(".q-card");
+  const card = app.doc.querySelector("#viewRoot .q-card");
   const q = json(app, `questoesFiltradas()[${card.dataset.qi}]`);
   clicar(app.w, card.querySelectorAll(".q-opt")[(q.correta + 1) % 4]);
   await estabilizar();
@@ -74,7 +74,7 @@ test("logado: o caderno é carregado e gravado na tabela revisoes", async () => 
   assert.ok(json(app, "state.caderno").x1);
   ir(app, "questoes");
   await estabilizar(15);
-  const card = app.doc.querySelector(".q-card");
+  const card = app.doc.querySelector("#viewRoot .q-card");
   const q = json(app, `questoesFiltradas()[${card.dataset.qi}]`);
   clicar(app.w, card.querySelectorAll(".q-opt")[(q.correta + 1) % 4]);
   await estabilizar(5);

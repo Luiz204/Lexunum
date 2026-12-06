@@ -3,7 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lex Unum — Plataforma de Estudos Jurídicos</title>
+<title>Lex Unum — Passe na 1ª fase do Exame de Ordem</title>
+<meta name="description" content="Simulado de 80 questões na distribuição da FGV, questões autorais com o comentário de cada alternativa, caderno de erros, Vade Mecum com 277 leis e jurisprudência do STF e do STJ. Comece grátis.">
+<link rel="canonical" href="https://lexunum.vercel.app/">
+<meta name="theme-color" content="#101826">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Lex Unum">
+<meta property="og:title" content="Lex Unum — Passe na 1ª fase do Exame de Ordem">
+<meta property="og:description" content="Simulado de 80 questões na distribuição da FGV, questões comentadas alternativa por alternativa e a estimativa de quantas você acertaria hoje. Comece grátis.">
+<meta property="og:url" content="https://lexunum.vercel.app/">
+<meta property="og:image" content="https://lexunum.vercel.app/og-imagem.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lex Unum: preparação para a 1ª fase do Exame de Ordem">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lex Unum — Passe na 1ª fase do Exame de Ordem">
+<meta name="twitter:description" content="Simulado no formato da prova, questões comentadas e caderno de erros. Comece grátis.">
+<meta name="twitter:image" content="https://lexunum.vercel.app/og-imagem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
@@ -20,24 +37,80 @@
 <div class="landing" id="landing">
   <div class="landing-top">
     <div class="landing-brand">Lex <em>Unum</em></div>
-    <button class="landing-link" id="landingLogin">Já tenho conta</button>
+    <div class="landing-top-acoes"><button class="landing-link" id="landingPlanosTopo" type="button">Planos</button><button class="landing-link" id="landingLogin" type="button">Já tenho conta</button></div>
   </div>
-  <div class="landing-hero">
-    <div class="landing-kicker">Estudos jurídicos em um só lugar</div>
-    <h1>Da faculdade à <em>aprovação na OAB</em>, sem trocar de plataforma.</h1>
-    <p>Vade Mecum, doutrinas, jurisprudência, modelos de peças processuais e simulados com cada alternativa explicada.</p>
+  <section class="landing-hero">
+    <div class="landing-kicker">Preparação para a 1ª fase da OAB</div>
+    <h1>Passe na <em>1ª fase</em> do próximo Exame de Ordem</h1>
+    <p>Treine com 80 questões na distribuição da prova, entenda o erro de cada alternativa e veja quantas você acertaria hoje.</p>
     <div class="landing-cta">
-      <button class="go" id="landingEnter">Entrar na plataforma</button>
-      <button class="alt" id="landingSimulado">Fazer um simulado</button>
+      <button class="go" id="landingSimulado" type="button">Fazer simulado grátis</button>
+      <button class="alt" id="landingEnter" type="button">Explorar a plataforma</button>
     </div>
-    <div class="landing-feats">
-      <div class="landing-feat"><b>Vade Mecum completo</b><span>277 leis e códigos na íntegra, com busca por artigo ou palavra-chave.</span></div>
-      <div class="landing-feat"><b>Peças processuais</b><span>Modelos completos, remédios constitucionais e assistente de IA.</span></div>
-      <div class="landing-feat"><b>Simulados</b><span>Níveis fácil, médio e difícil, com comentário em cada alternativa.</span></div>
-      <div class="landing-feat"><b>Jurisprudência</b><span>Súmulas, temas, teses e informativos do STF e do STJ, com fonte oficial.</span></div>
-    </div>
-  </div>
+    <p class="landing-micro">20 questões, uma de cada disciplina da prova. Sem cadastro e sem cartão.</p>
+    <div class="landing-contagem" id="landingContagem" hidden></div>
+  </section>
   <div class="landing-stats" id="landingStats"></div>
+
+  <section class="lp-sec lp-claro" id="lpDemo" hidden>
+    <div class="lp-in">
+      <h2>Responda uma questão agora</h2>
+      <p class="lp-sub">Toda questão traz o motivo de cada alternativa estar certa ou errada, com o artigo de lei.</p>
+      <div id="lpDemoQuestao"></div>
+    </div>
+  </section>
+
+  <section class="lp-sec">
+    <div class="lp-in">
+      <h2>Como funciona</h2>
+      <ol class="lp-passos">
+        <li><b>Faça o simulado.</b> 80 questões na distribuição da FGV, 5 horas de prova e a nota de corte de 40 acertos. Comece pela demonstração de 20 questões.</li>
+        <li><b>Veja onde perde pontos.</b> Acerto por matéria e por tema, e a estimativa "Hoje você faria X de 80" a partir das suas respostas.</li>
+        <li><b>Treine o que falta.</b> Cada questão errada volta para revisão em 1, 7 e 30 dias, e o plano de estudo divide suas horas até a data da prova.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="lp-sec lp-claro">
+    <div class="lp-in">
+      <h2>O que você tem na plataforma</h2>
+      <div class="lp-recursos" id="lpRecursos"></div>
+    </div>
+  </section>
+
+  <section class="lp-sec" id="lpDepoimentos" hidden>
+    <div class="lp-in"><h2>Quem estuda com o Lex Unum</h2><div id="lpDepoimentosLista"></div></div>
+  </section>
+
+  <section class="lp-sec lp-claro" id="lpPlanos">
+    <div class="lp-in">
+      <h2>Planos</h2>
+      <p class="lp-sub">Comece grátis. Se assinar e desistir em até 7 dias, devolvemos o valor pago (Código de Defesa do Consumidor, art. 49).</p>
+      <div class="lp-planos" id="lpPlanosLista"></div>
+    </div>
+  </section>
+
+  <section class="lp-sec">
+    <div class="lp-in">
+      <h2>Perguntas frequentes</h2>
+      <div class="lp-faq">
+        <details><summary>As questões são de provas da FGV?</summary><p>Não. As questões do Lex Unum são autorais, escritas no estilo e no formato da 1ª fase, com o comentário de cada alternativa e a indicação do artigo de lei. As provas oficiais da FGV são protegidas por direitos autorais; na plataforma você encontra os links para baixá-las nos sites oficiais.</p></details>
+        <details><summary>Como funciona a garantia de 7 dias?</summary><p>Se você assinar e desistir em até 7 dias depois do pagamento, cancele em Minha assinatura: o valor é devolvido e o acesso pago termina na hora (Código de Defesa do Consumidor, art. 49).</p></details>
+        <details><summary>Posso cancelar quando quiser?</summary><p>Sim, em Minha assinatura, sem falar com ninguém. Depois dos 7 dias, as cobranças futuras param e você continua com o acesso até o fim do período já pago.</p></details>
+        <details><summary>Quais são as formas de pagamento?</summary><p>O pagamento é feito pelo Mercado Pago. Os planos mensais são cobrados no cartão de crédito, com renovação automática. Os planos de 6 e 12 meses podem ser pagos com Pix ou cartão, em pagamento único.</p></details>
+        <details><summary>Preciso de cartão para usar o plano gratuito?</summary><p>Não. O plano gratuito não pede cartão: você usa o Vade Mecum, a jurisprudência com limite diário, o 1º tópico de cada doutrina, 10 questões por dia e o simulado de demonstração.</p></details>
+        <details><summary>A correção de peças por IA substitui um professor?</summary><p>Não. A correção é automática, feita a partir de um espelho de correção escrito para cada enunciado, e serve para treino. Ela não substitui a correção da banca nem a orientação de um professor.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-sec lp-final">
+    <div class="lp-in">
+      <h2>Descubra hoje onde você está</h2>
+      <p class="lp-sub">Faça o simulado de demonstração e veja seu resultado em menos de uma hora e meia.</p>
+      <button class="go" id="landingSimulado2" type="button">Fazer simulado grátis</button>
+    </div>
+  </section>
   <div class="landing-legal"><a href="termos.html">Termos de uso</a> · <a href="privacidade.html">Política de privacidade</a></div>
 </div>
 <div class="cookies" id="avisoCookies" role="dialog" aria-label="Aviso de cookies" hidden>
@@ -2117,7 +2190,7 @@ function attachQuestoesEvents(){
   });
 }
 function bindQuestionCards(){
-  document.querySelectorAll(".q-card:not([data-bound])").forEach(card=>{
+  document.querySelectorAll("#viewRoot .q-card:not([data-bound])").forEach(card=>{
     card.dataset.bound = "1";
     const opts = card.querySelectorAll(".q-opt");
     const explains = card.querySelectorAll(".q-opt-explain");
@@ -3101,27 +3174,115 @@ function attachNoticiasEvents(){
 }
 
 /* ============================= INIT ============================= */
-/* ============================= TELA DE ENTRADA ============================= */
+/* ============================= TELA DE ENTRADA (VENDAS) ============================= */
+/* Data do próximo Exame de Ordem para a contagem regressiva. Preencha quando a OAB/FGV divulgar o edital,
+   por exemplo: { nome: "48º Exame de Ordem — 1ª fase", data: "2027-03-14" }. Vazio: a contagem não aparece. */
+const PROXIMA_PROVA = { nome: "", data: "" };
+/* Depoimentos: só reais e com autorização por escrito de quem deu. Ex.: { nome:"Ana S.", texto:"...", detalhe:"Aprovada no 48º Exame" } */
+const DEPOIMENTOS = [];
+const DEMO_QUESTAO_ID = "q-29043d075a45";
+function renderLandingRecursos(){
+  const n = (x, padrao)=> (x || padrao).toLocaleString("pt-BR");
+  const itens = [
+    [n(CONTAGENS.questoes, 0) + " questões", `Autorais, em ${CONTAGENS.materias_questoes || 20} matérias, com o comentário de cada alternativa e o tema de cada questão.`],
+    ["Simulado no formato da prova", "80 questões na distribuição da FGV, 5 horas, nota de corte de 40 e resultado por matéria."],
+    ["Caderno de erros", "As questões que você erra voltam para revisão em 1, 7 e 30 dias."],
+    ["Vade Mecum completo", "277 leis e códigos na íntegra, com busca por artigo ou palavra-chave."],
+    ["Jurisprudência", "Súmulas, temas, teses e informativos do STF e do STJ, com link para a fonte oficial."],
+    [n(CONTAGENS.doutrinas, 0) + " tópicos de doutrina", "Resumos por matéria, com os artigos e os precedentes de cada tópico."],
+    [n(CONTAGENS.pecas, 0) + " modelos de peças", "Com cabimento, prazo, fundamento, requisitos e dicas."],
+    ["Correção de peças por IA", `${CONTAGENS.pratica || 21} enunciados de 2ª fase com espelho de correção e nota por item (plano OAB).`],
+    ["Plano de estudo", "Agenda semanal até a data da prova, com mais tempo para as matérias que você mais erra (plano OAB)."]
+  ];
+  document.getElementById("lpRecursos").innerHTML = itens.map(([t, d])=>`<div class="lp-recurso"><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join("");
+}
+function renderLandingPlanos(){
+  document.getElementById("lpPlanosLista").innerHTML = PLANOS.map(p=>`
+    <div class="lp-plano ${p.destaque ? "destaque" : ""}">
+      <h3>${esc(p.nome)}</h3>
+      <div class="lp-preco">${p.precos.length ? p.precos.map(x=>esc(x.rotulo)).join("<br><small>ou</small> ") : "R$ 0"}</div>
+      <ul>${RESUMO_PLANOS[p.id].map(r=>`<li>${esc(r)}</li>`).join("")}</ul>
+      ${p.id === "gratuito" ? `<button class="alt" data-lp="simulado" type="button">Começar grátis</button>`
+        : p.id === "oab" ? `<button class="go" data-lp-assinar="oab_mensal" data-teste="1" type="button">Experimentar 7 dias grátis</button>`
+        : `<button class="alt" data-lp-assinar="${esc(p.precos[0].id)}" type="button">Assinar o ${esc(p.nome)}</button>`}
+    </div>`).join("") + (PRECOS_A_CONFIRMAR ? `<p class="lp-nota">Preços em revisão: podem mudar antes do lançamento.</p>` : "");
+}
+function renderLandingContagem(){
+  const el = document.getElementById("landingContagem");
+  const dias = PROXIMA_PROVA.data ? diasAte(PROXIMA_PROVA.data) : null;
+  if(dias === null || dias < 0){ el.hidden = true; return; }
+  el.hidden = false;
+  el.innerHTML = `<strong>${dias === 0 ? "É hoje" : dias}</strong><span>${dias === 0 ? "" : (dias === 1 ? "dia para a " : "dias para a ")}${esc(PROXIMA_PROVA.nome || "próxima prova")}</span>`;
+}
+function renderLandingDepoimentos(){
+  const sec = document.getElementById("lpDepoimentos");
+  sec.hidden = !DEPOIMENTOS.length;
+  if(DEPOIMENTOS.length) document.getElementById("lpDepoimentosLista").innerHTML = DEPOIMENTOS.map(d=>`<blockquote class="lp-depo"><p>${esc(d.texto)}</p><cite>${esc(d.nome)}${d.detalhe ? " · " + esc(d.detalhe) : ""}</cite></blockquote>`).join("");
+}
+async function renderLandingDemo(){
+  try{
+    const lista = await buscarJSON("dados/questoes-gratis.json");
+    const q = lista.find(x=>x.id === DEMO_QUESTAO_ID) || lista[0];
+    if(!q) return;
+    document.getElementById("lpDemoQuestao").innerHTML = `<div class="q-card lp-demo" id="lpDemoCard">
+      <div class="q-meta">${esc(q.materia)} · 1ª FASE</div><div class="q-stmt">${esc(q.enunciado)}</div>
+      ${q.alternativas.map((alt,i)=>`<div class="q-opt" data-lp-opt="${i}" role="button" tabindex="0"><span class="letter">${String.fromCharCode(65+i)}</span><span>${esc(alt)}</span></div>
+        <div class="q-opt-explain">${esc((q.explicacoes||[])[i] || "")}</div>`).join("")}
+      <div class="q-comment"><strong>Comentário geral:</strong> ${esc(q.comentario || "")}</div>
+      <div class="lp-demo-fim" hidden><button class="go" data-lp="simulado" type="button">Fazer o simulado grátis completo</button></div>
+    </div>`;
+    document.getElementById("lpDemo").hidden = false;
+    const card = document.getElementById("lpDemoCard");
+    card.querySelectorAll("[data-lp-opt]").forEach(o=>{
+      const responder = ()=>{
+        if(card.dataset.respondida) return;
+        card.dataset.respondida = "1";
+        const idx = Number(o.dataset.lpOpt);
+        card.querySelectorAll("[data-lp-opt]").forEach((x,i)=>{ if(i===q.correta) x.classList.add("correct"); else if(i===idx) x.classList.add("wrong"); });
+        card.querySelectorAll(".q-opt-explain").forEach((x,i)=>{ if(x.textContent) x.classList.add("show", i===q.correta ? "correct-expl" : "wrong-expl"); });
+        card.querySelector(".q-comment").classList.add("show");
+        card.querySelector(".lp-demo-fim").hidden = false;
+        rastrear("questao_respondida", { materia:q.materia, nivel:q.nivel, acertou: idx===q.correta, origem:"pagina_inicial" });
+      };
+      o.addEventListener("click", responder);
+      o.addEventListener("keydown", e=>{ if(e.key==="Enter" || e.key===" "){ e.preventDefault(); responder(); } });
+    });
+  }catch(e){ /* sem a demonstração, o resto da página continua */ }
+}
 (function(){
   const land = document.getElementById("landing");
   const stats = document.getElementById("landingStats");
   if(stats){
-    const nq = CONTAGENS.questoes || 0;
     stats.innerHTML =
-      `<span><strong>${nq}</strong>questões comentadas</span>`+
+      `<span><strong>${(CONTAGENS.questoes || 0).toLocaleString("pt-BR")}</strong>questões comentadas</span>`+
       `<span><strong id="statLeis">277</strong>leis e códigos na íntegra</span>`+
-      `<span><strong id="statPrec">33 mil+</strong>precedentes</span>`+
+      `<span><strong id="statPrec">33 mil+</strong>precedentes do STF e do STJ</span>`+
       `<span><strong>${MATERIAS.length}</strong>matérias</span>`+
       `<span><strong>${CONTAGENS.pecas || 0}</strong>modelos de peças</span>`;
   }
+  renderLandingRecursos(); renderLandingPlanos(); renderLandingContagem(); renderLandingDepoimentos();
+  if(!land.classList.contains("hide")) renderLandingDemo();
   function entrar(view, abrirLogin){
     land.classList.add("hide");
     if(view) goToView(view);
     if(abrirLogin){ abrirPainelAuth(abrirLogin === "cadastrar" ? "cadastrar" : "entrar"); }
   }
+  function simuladoGratis(){
+    rastrear("cta_simulado_gratis", {});
+    entrar("simulado", false);
+    iniciarSimuladoOficial("demo");
+  }
   document.getElementById("landingEnter").addEventListener("click", ()=>entrar(null,false));
-  document.getElementById("landingSimulado").addEventListener("click", ()=>entrar("simulado",false));
+  document.getElementById("landingSimulado").addEventListener("click", simuladoGratis);
+  document.getElementById("landingSimulado2").addEventListener("click", simuladoGratis);
   document.getElementById("landingLogin").addEventListener("click", ()=>entrar(null,true));
+  document.getElementById("landingPlanosTopo").addEventListener("click", ()=>{ const el = document.getElementById("lpPlanos"); if(el.scrollIntoView) el.scrollIntoView({behavior:"smooth"}); });
+  land.addEventListener("click", (e)=>{
+    const s = e.target.closest("[data-lp]");
+    if(s && s.dataset.lp === "simulado"){ simuladoGratis(); return; }
+    const a = e.target.closest("[data-lp-assinar]");
+    if(a){ entrar(null, false); setTimeout(()=> iniciarCheckout(a.dataset.lpAssinar, a.dataset.teste === "1"), 0); }
+  });
   const params = new URLSearchParams(location.search);
   if(params.has("planos")) entrar("planos", false);
   if(params.get("assinatura") === "retorno"){ entrar("assinatura", false); aguardarConfirmacaoAssinatura(); try{ history.replaceState(null, "", location.pathname); }catch(e){} }

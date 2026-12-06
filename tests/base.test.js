@@ -94,7 +94,7 @@ test("Questões: responder mostra gabarito e explicações", async () => {
   ir(app, "questoes");
   await estabilizar();
   await estabilizar(15);
-  const card = app.doc.querySelector(".q-card");
+  const card = app.doc.querySelector("#viewRoot .q-card");
   clicar(app.w, card.querySelector(".q-opt"));
   await estabilizar();
   assert.ok(card.querySelector(".q-opt.correct"));

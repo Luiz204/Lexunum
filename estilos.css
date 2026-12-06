@@ -481,3 +481,51 @@
   .pe-dias{display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:8px; font-weight:400;}
   .pe-dias label{display:inline-flex; gap:6px; align-items:center; min-height:44px;}
   @media (max-width: 880px){ .pe-semana{grid-template-columns:1fr;} .pe-dia{min-height:0;} }
+
+  /* ---------- Página inicial de vendas (2.5) ---------- */
+  .landing-top-acoes{display:flex; gap:8px;}
+  .landing-micro{font-size:13px !important; color:#A89F86 !important; margin:-30px 0 26px !important;}
+  .landing-contagem{display:inline-flex; align-items:baseline; gap:10px; border:1px solid rgba(237,231,214,0.22); border-radius:6px; padding:10px 16px; margin-bottom:10px; width:fit-content;}
+  .landing-contagem[hidden]{display:none;}
+  .landing-contagem strong{font-family:var(--serif); font-size:30px; color:var(--gold-bright);}
+  .landing-contagem span{font-size:14px; color:#C9C1AA;}
+  .lp-sec{padding:56px 44px; border-top:1px solid rgba(237,231,214,0.12);}
+  .lp-sec[hidden]{display:none;}
+  .lp-in{max-width:980px; margin:0 auto;}
+  .lp-sec h2{font-family:var(--serif); font-size:clamp(24px,3.4vw,34px); font-weight:600; color:#F4EFE1; margin:0 0 10px;}
+  .lp-sub{font-size:16px; line-height:1.6; color:#C9C1AA; max-width:680px; margin:0 0 26px;}
+  .lp-claro{background:var(--parchment); border-top:none; color:var(--text);}
+  .lp-claro h2{color:var(--ink-2);} .lp-claro .lp-sub{color:var(--text-soft);}
+  .lp-passos{margin:0; padding-left:22px; display:grid; gap:16px; color:#D9D2BE; font-size:16px; line-height:1.6; max-width:760px;}
+  .lp-passos b{color:#F4EFE1;}
+  .lp-recursos{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+  .lp-recurso{background:var(--paper); border:1px solid var(--line); border-radius:4px; padding:16px 18px;}
+  .lp-recurso b{display:block; font-family:var(--serif); font-size:17px; color:var(--ink-2); margin-bottom:6px;}
+  .lp-recurso span{font-size:13.5px; line-height:1.55; color:var(--text-soft);}
+  .lp-planos{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  .lp-plano{background:var(--paper); border:1px solid var(--line); border-radius:6px; padding:22px; display:flex; flex-direction:column; gap:10px;}
+  .lp-plano.destaque{border:2px solid var(--gold-bright);}
+  .lp-plano h3{font-family:var(--serif); font-size:22px; margin:0; color:var(--ink-2);}
+  .lp-preco{font-family:var(--serif); font-size:20px; color:var(--ink-2); line-height:1.3;}
+  .lp-preco small{font-family:var(--sans); font-size:12px; color:var(--text-soft);}
+  .lp-plano ul{margin:0; padding-left:18px; font-size:13.5px; line-height:1.6; flex:1;}
+  .lp-plano .go, .lp-plano .alt, .lp-final .go, .lp-demo-fim .go{font-family:var(--sans); font-weight:600; font-size:15px; padding:13px 20px; border-radius:6px; cursor:pointer; min-height:48px;}
+  .lp-plano .go, .lp-final .go, .lp-demo-fim .go{background:var(--gold-bright); color:var(--ink); border:none;}
+  .lp-plano .alt{background:none; border:1px solid var(--ink-2); color:var(--ink-2);}
+  .lp-nota{grid-column:1/-1; font-size:12.5px; color:var(--text-soft); margin:0;}
+  .lp-faq details{border-bottom:1px solid rgba(237,231,214,0.16); padding:4px 0;}
+  .lp-faq summary{cursor:pointer; font-size:16px; color:#F4EFE1; padding:12px 0; min-height:44px; font-weight:600;}
+  .lp-faq p{font-size:15px; line-height:1.65; color:#C9C1AA; margin:0 0 14px; max-width:760px;}
+  .lp-demo{max-width:760px; margin:0;}
+  .lp-demo-fim{margin-top:16px;}
+  .lp-demo-fim[hidden]{display:none;}
+  .lp-final{text-align:center;} .lp-final .lp-sub{margin-left:auto; margin-right:auto;}
+  .lp-depo{background:rgba(237,231,214,0.06); border-left:3px solid var(--gold-bright); padding:14px 18px; margin:0 0 12px; color:#D9D2BE;}
+  .lp-depo cite{display:block; font-size:13px; color:#A89F86; margin-top:8px; font-style:normal;}
+  @media (max-width:760px){
+    .lp-sec{padding:40px 22px;}
+    .lp-recursos, .lp-planos{grid-template-columns:1fr;}
+    .landing-top{padding:16px 22px !important;}
+    .landing-link{min-height:44px;}
+    .landing-cta .go, .landing-cta .alt{min-height:48px; flex:1 1 100%;}
+  }

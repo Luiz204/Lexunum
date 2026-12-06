@@ -61,7 +61,7 @@ test("eventos de questões, limite, checkout e login", async () => {
   assert.deepStrictEqual(ph.ids, ["u9"], "identifica pelo id, não pelo e-mail");
   ir(app, "questoes");
   await estabilizar(15);
-  clicar(app.w, app.doc.querySelector(".q-card .q-opt"));
+  clicar(app.w, app.doc.querySelector("#viewRoot .q-card .q-opt"));
   await estabilizar(5);
   ir(app, "planos");
   clicar(app.w, app.doc.querySelector('[data-assinar="estudante_mensal"]'));

@@ -71,7 +71,7 @@ test("a resposta é gravada com o tema e o id da questão", async () => {
   await estabilizar(15);
   app.w.eval("goToView('questoes')");
   await estabilizar(15);
-  const card = app.doc.querySelector(".q-card");
+  const card = app.doc.querySelector("#viewRoot .q-card");
   card.querySelector(".q-opt").dispatchEvent(new app.w.MouseEvent("click", { bubbles: true }));
   await estabilizar(5);
   const ins = app.supa.chamadas.find((c) => c.tabela === "respostas_usuario" && c.acao === "insert");

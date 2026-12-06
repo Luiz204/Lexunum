@@ -105,7 +105,7 @@ test("responder questão grava acertou no Supabase", async () => {
   await estabilizar(15);
   ir(app, "questoes");
   await estabilizar(15);
-  const card = app.doc.querySelector(".q-card");
+  const card = app.doc.querySelector("#viewRoot .q-card");
   const correta = app.w.eval(`questoesFiltradas()[${card.dataset.qi}].correta`);
   clicar(app.w, card.querySelectorAll(".q-opt")[correta]);
   await estabilizar();

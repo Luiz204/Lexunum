@@ -77,7 +77,7 @@ test("sem login: 10 questões por dia; a 11ª mostra o aviso de limite e a ofert
   ir(app, "questoes");
   await estabilizar(15);
   app.w.eval("state.quizLimite = 40; render();");
-  const cards = [...app.doc.querySelectorAll(".q-card")];
+  const cards = [...app.doc.querySelectorAll("#viewRoot .q-card")];
   for (let i = 0; i < 10; i++) { clicar(app.w, cards[i].querySelector(".q-opt")); await estabilizar(2); }
   assert.strictEqual(app.doc.querySelectorAll(".q-card[data-answered]").length, 10);
   clicar(app.w, cards[10].querySelector(".q-opt"));
@@ -95,7 +95,7 @@ test("logado no gratuito: a cota vem do servidor (rpc consumir_cota)", async () 
   await estabilizar(15);
   ir(app, "questoes");
   await estabilizar(15);
-  const cards = app.doc.querySelectorAll(".q-card");
+  const cards = app.doc.querySelectorAll("#viewRoot .q-card");
   clicar(app.w, cards[0].querySelector(".q-opt")); await estabilizar(3);
   clicar(app.w, cards[1].querySelector(".q-opt")); await estabilizar(3);
   assert.ok(cards[0].dataset.answered);
