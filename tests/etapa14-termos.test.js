@@ -37,7 +37,7 @@ test("cadastro exige o aceite e envia a data do aceite", async () => {
   const hrefs = [...$(app, "authTermosWrap").querySelectorAll("a")].map((a) => a.getAttribute("href"));
   assert.deepStrictEqual(hrefs, ["termos.html", "privacidade.html"]);
   $(app, "authEmail").value = "novo@exemplo.com";
-  $(app, "authPassword").value = $(app, "authPassword2").value = "segredo1";
+  $(app, "authPassword").value = $(app, "authPassword2").value = "segredo12";
   clicar(app.w, $(app, "authAcao"));
   await estabilizar();
   assert.match($(app, "authMsg").textContent, /aceite os Termos/);
@@ -45,9 +45,19 @@ test("cadastro exige o aceite e envia a data do aceite", async () => {
   $(app, "authTermos").checked = true;
   clicar(app.w, $(app, "authAcao"));
   await estabilizar();
-  const c = app.supa.chamadas.find((x) => x.auth === "signUp");
-  assert.strictEqual(c.options.data.termos_versao, app.w.eval("TERMOS_VERSAO"));
-  assert.ok(!isNaN(Date.parse(c.options.data.termos_aceitos_em)));
+  assert.ok(app.supa.chamadas.some((x) => x.auth === "signUp"));
+  // a conta só existe depois da confirmação do e-mail: o aceite fica pendente e é gravado no primeiro login
+  const pend = JSON.parse(app.w.localStorage.getItem("lexunum.aceitePendente"));
+  assert.strictEqual(pend.email, "novo@exemplo.com");
+  assert.strictEqual(pend.termos_versao, app.w.eval("TERMOS_VERSAO"));
+  assert.ok(!isNaN(Date.parse(pend.termos_aceitos_em)));
+  $(app, "authCodigo").value = "123456";
+  clicar(app.w, $(app, "authAcao"));
+  await estabilizar(15);
+  const perfil = (app.db.perfis || []).find((x) => x.user_id === "u-novo");
+  assert.ok(perfil && perfil.termos_versao === app.w.eval("TERMOS_VERSAO"), "aceite gravado em perfis");
+  assert.strictEqual(app.w.localStorage.getItem("lexunum.aceitePendente"), null);
+  assert.strictEqual($(app, "aceiteModal").hidden, true);
 });
 
 test("Google no modo cadastro também exige o aceite", async () => {
@@ -72,7 +82,7 @@ test("conta sem aceite registrado vê o pedido de aceite e grava ao aceitar", as
   assert.ok(perfil && perfil.termos_aceitos_em);
 });
 
-test("conta com aceite nos metadados não vê o pedido", async () => {
+test("conta com aceite registrado em perfis não vê o pedido", async () => {
   const app = carregarApp({ usuario: { id: "u1", email: "a@b.com", user_metadata: { termos_aceitos_em: "2026-12-04T10:00:00Z" } } });
   await estabilizar(15);
   assert.strictEqual($(app, "aceiteModal").hidden, true);

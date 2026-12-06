@@ -95,7 +95,7 @@ async function carregarPlanoEstudo() {
   if (pe.carregando || pe.carregado) return;
   pe.carregando = true;
   try {
-    var r = await supabaseClient.from("planos_estudo").select("*").eq("user_id", state.usuario.id).maybeSingle();
+    var r = await bd.from("planos_estudo").select("*").eq("user_id", state.usuario.id).maybeSingle();
     if (r.error) throw r.error;
     pe.plano = r.data || null;
   } catch (e) {
@@ -109,7 +109,7 @@ async function salvarPlanoEstudo() {
   var p = pe.plano;
   try { localStorage.setItem(chaveLocalPlano(), JSON.stringify(p)); } catch (e) { }
   try {
-    await supabaseClient.from("planos_estudo").upsert({ user_id: state.usuario.id, data_prova: p.data_prova, horas_dia: p.horas_dia, dias_semana: p.dias_semana, agenda: p.agenda, atualizado_em: new Date().toISOString() });
+    await bd.from("planos_estudo").upsert({ user_id: state.usuario.id, data_prova: p.data_prova, horas_dia: p.horas_dia, dias_semana: p.dias_semana, agenda: p.agenda, atualizado_em: new Date().toISOString() });
   } catch (e) { /* fica a cópia local */ }
 }
 

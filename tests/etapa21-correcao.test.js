@@ -115,7 +115,7 @@ test("plano OAB: escolhe área, escreve, envia e vê a nota por item; rascunho �
 });
 
 test("erros da correção (limite do mês, texto curto) aparecem em português", async () => {
-  const app = carregarApp({ ...OAB, db: { assinaturas: [ASS_OAB], pratica_enunciados: [ENUN] }, funcoes: { "corrigir-peca": async () => ({ data: null, error: { context: { json: async () => ({ erro: "Você já usou as 10 correções deste mês. A cota renova no dia 1º.", codigo: "limite" }) } } }) } });
+  const app = carregarApp({ ...OAB, db: { assinaturas: [ASS_OAB], pratica_enunciados: [ENUN] }, funcoes: { "corrigir-peca": async () => ({ data: { erro: "Você já usou as 10 correções deste mês. A cota renova no dia 1º.", codigo: "limite" }, error: { status: 429 } }) } });
   await estabilizar(15);
   ir(app, "pratica");
   await estabilizar(10);

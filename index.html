@@ -190,6 +190,7 @@
               <div class="auth-ou" id="authOu"><span>ou</span></div>
               <input type="email" id="authEmail" placeholder="E-mail" autocomplete="email">
               <input type="password" id="authPassword" placeholder="Senha" autocomplete="current-password">
+              <input type="text" id="authCodigo" placeholder="Código de 6 dígitos" inputmode="numeric" autocomplete="one-time-code" maxlength="6" hidden>
               <input type="password" id="authPassword2" placeholder="Repita a senha" autocomplete="new-password" hidden>
               <div id="authTermosWrap" hidden><label class="aceite-check"><input type="checkbox" id="authTermos"> <span>Li e aceito os <a href="termos.html" target="_blank" rel="noopener">Termos de uso</a> e a <a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a>.</span></label></div>
               <button class="btn primary" id="authAcao" type="button">Entrar</button>
@@ -219,12 +220,15 @@
 
 <script type="application/json" id="contagens">{"doutrinas": 94, "materias_doutrina": 20, "materias_questoes": 20, "pecas": 88, "pratica": 21, "questoes": 455, "questoes_por_materia": {"Direito Administrativo": 25, "Direito Ambiental": 10, "Direito Civil": 32, "Direito Constitucional": 31, "Direito Eleitoral": 30, "Direito Empresarial": 26, "Direito Financeiro": 30, "Direito Internacional": 10, "Direito Penal": 31, "Direito Previdenciário": 11, "Direito Processual Civil": 31, "Direito Processual Penal": 29, "Direito Processual do Trabalho": 20, "Direito Tributário": 26, "Direito da Criança e do Adolescente": 12, "Direito do Consumidor": 13, "Direito do Trabalho": 26, "Direitos Humanos": 15, "Filosofia do Direito": 8, "Ética Profissional": 39}, "temas": {"Direito Administrativo": ["Princípios e organização administrativa", "Atos administrativos", "Licitações e contratos", "Servidores públicos", "Responsabilidade civil do Estado", "Improbidade administrativa", "Bens públicos e intervenção na propriedade", "Serviços públicos e concessões", "Poderes e processo administrativo"], "Direito Ambiental": ["Princípios e competência", "Responsabilidade ambiental", "Licenciamento e instrumentos", "Áreas protegidas e flora", "Crimes ambientais"], "Direito Civil": ["Parte geral", "Prescrição e decadência", "Obrigações", "Contratos", "Responsabilidade civil", "Direitos reais", "Família", "Sucessões"], "Direito Constitucional": ["Direitos e garantias fundamentais", "Remédios constitucionais", "Organização do Estado", "Processo legislativo e Poder Legislativo", "Poder Executivo", "Poder Judiciário e funções essenciais", "Controle de constitucionalidade", "Direitos políticos e nacionalidade", "Ordem social e econômica"], "Direito Eleitoral": ["Direitos políticos e elegibilidade", "Inelegibilidades", "Partidos e registro de candidatura", "Propaganda e ilícitos eleitorais", "Ações e recursos eleitorais"], "Direito Empresarial": ["Empresário e sociedades", "Títulos de crédito", "Falência e recuperação", "Contratos empresariais", "Propriedade industrial"], "Direito Financeiro": ["Orçamento e leis orçamentárias", "Receita e despesa", "Créditos adicionais e vedações", "Responsabilidade fiscal (LRF)", "Precatórios e gestão de caixa"], "Direito Internacional": ["Tratados", "Direito internacional público", "Direito internacional privado", "Nacionalidade e estrangeiros", "Cooperação jurídica internacional"], "Direito Penal": ["Aplicação da lei penal", "Teoria do crime", "Concurso de pessoas e de crimes", "Penas e sua aplicação", "Extinção da punibilidade", "Crimes contra a pessoa", "Crimes contra o patrimônio", "Crimes contra a administração e leis especiais"], "Direito Previdenciário": ["Segurados e custeio", "Benefícios", "Aposentadorias", "Regimes e princípios"], "Direito Processual Civil": ["Normas fundamentais e jurisdição", "Partes, terceiros e advogados", "Petição inicial e resposta do réu", "Provas", "Tutelas provisórias", "Sentença e coisa julgada", "Recursos", "Execução e cumprimento de sentença", "Procedimentos especiais"], "Direito Processual Penal": ["Inquérito e investigação", "Ação penal", "Competência", "Prisões e medidas cautelares", "Provas", "Procedimentos e júri", "Nulidades", "Recursos e ações autônomas"], "Direito Processual do Trabalho": ["Princípios e competência", "Partes, audiência e provas", "Procedimentos", "Recursos", "Execução"], "Direito Tributário": ["Competência e limitações ao poder de tributar", "Espécies tributárias", "Obrigação e crédito tributário", "Suspensão, extinção e exclusão do crédito", "Prescrição e decadência", "Responsabilidade tributária", "Processo tributário e execução fiscal", "Impostos em espécie"], "Direito da Criança e do Adolescente": ["Direitos fundamentais", "Ato infracional e medidas socioeducativas", "Medidas de proteção e Conselho Tutelar", "Família substituta e adoção", "Acesso à justiça e crimes"], "Direito do Consumidor": ["Relação de consumo", "Responsabilidade do fornecedor", "Práticas e cláusulas abusivas", "Direitos básicos e proteção contratual", "Defesa em juízo"], "Direito do Trabalho": ["Relação de emprego", "Jornada e intervalos", "Remuneração e salário", "Férias e 13º salário", "Extinção do contrato e verbas", "Estabilidades e garantias", "Direito coletivo", "Segurança e saúde no trabalho"], "Direitos Humanos": ["Sistema global (ONU)", "Sistema interamericano", "Incorporação de tratados", "Grupos vulneráveis", "Proteção no direito interno"], "Filosofia do Direito": ["Jusnaturalismo e positivismo", "Teorias da justiça", "Hermenêutica e interpretação", "Teoria da norma e do ordenamento"], "Ética Profissional": ["Atividade de advocacia e inscrição", "Direitos e prerrogativas", "Honorários", "Infrações e sanções disciplinares", "Deveres éticos e sigilo", "Publicidade", "Sociedade de advogados", "Incompatibilidades e impedimentos", "Organização da OAB"]}}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script>
 <script>
-/* ============================= SUPABASE ============================= */
-const SUPABASE_URL = "https://xqlloqquxwyrrkeduzkx.supabase.co";
-const SUPABASE_KEY = "sb_publishable_7Rh9-m8hpysaLbY5nCOzZA_ss8Ej0yY";
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+/* ============================= BANCO (NEON) ============================= */
+/* Banco do aluno: Data API do Neon (compatível com PostgREST), lida pelo cliente de consultas do supabase-js.
+   Cada consulta leva o token do login (Neon Auth) ou o token anônimo; as regras de acesso (RLS) ficam no banco. */
+const NEON_DADOS = "https://ep-fancy-water-b60a2f2t.apirest.c-2.sa-east-1.aws.neon.tech/neondb";
+const NEON_AUTH  = "https://ep-fancy-water-b60a2f2t.neonauth.c-2.sa-east-1.aws.neon.tech/neondb/auth"; // token anônimo
+const CONTA_URL  = "/api/auth"; // login: proxy do Neon Auth no domínio do site (cookie de sessão do próprio site)
+const bd = window.supabase.createClient(NEON_DADOS, "neon", { accessToken: () => tokenDeAcesso() });
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
@@ -365,7 +369,7 @@ function carregarModulo(nome){
 
 /* ============================= CONTEÚDO SOB DEMANDA ============================= */
 /* O conteúdo pago não fica no código do site. Plano gratuito: amostra em dados/*.json.
-   Planos pagos: tabelas questoes e doutrinas do Supabase, liberadas pelas regras de acesso (RLS). */
+   Planos pagos: tabelas questoes e doutrinas do Neon, liberadas pelas regras de acesso (RLS). */
 let CONTAGENS = {};
 try{ CONTAGENS = JSON.parse(document.getElementById("contagens").textContent); }catch(e){}
 let QUESTOES = [];
@@ -382,7 +386,7 @@ async function buscarJSON(url){
 async function buscarTodas(tabela, colunas, ordem){
   let todas = [], de = 0;
   for(;;){
-    const { data, error } = await supabaseClient.from(tabela).select(colunas).order(ordem).range(de, de+999);
+    const { data, error } = await bd.from(tabela).select(colunas).order(ordem).range(de, de+999);
     if(error) throw new Error(error.message || "erro ao carregar "+tabela);
     todas = todas.concat(data || []);
     if(!data || data.length < 1000) break;
@@ -474,7 +478,7 @@ async function consumirCota(recurso, item){
     return { permitido:true, usado:lista.length, limite:lim };
   }
   try{
-    const { data, error } = await supabaseClient.rpc("consumir_cota", { p_recurso: recurso, p_item: item || null });
+    const { data, error } = await bd.rpc("consumir_cota", { p_recurso: recurso, p_item: item || null });
     if(error) throw error;
     state.cotas = state.cotas || {}; state.cotas[recurso] = { usado:data.usado, limite:data.limite };
     return data;
@@ -560,7 +564,7 @@ document.getElementById("cookiesRecusar").addEventListener("click", ()=>{
 });
 document.getElementById("abrirCookies").addEventListener("click", ()=> mostrarAvisoCookies(true));
 
-/* ============================= AUTENTICAÇÃO (SUPABASE) ============================= */
+/* ============================= AUTENTICAÇÃO (NEON AUTH) ============================= */
 const authToggle = document.getElementById("authToggle");
 const authPanel = document.getElementById("authPanel");
 authToggle.addEventListener("click", ()=> authPanel.classList.toggle("open"));
@@ -574,22 +578,23 @@ function setAuthMsg(text, ok){
   el.className = "auth-msg " + (ok ? "ok" : "err");
 }
 
-/* Mensagens de erro do Supabase Auth traduzidas para o usuário */
+/* Mensagens de erro do Neon Auth traduzidas para o usuário */
 function traduzirErroAuth(err){
   const m = String((err && (err.message || err.error_description)) || err || "");
-  const code = err && err.code;
-  if(code==="invalid_credentials" || /invalid login credentials/i.test(m)) return "E-mail ou senha incorretos.";
-  if(code==="email_not_confirmed" || /email not confirmed/i.test(m)) return "Confirme seu e-mail antes de entrar.";
-  if(code==="user_already_exists" || /already registered|already exists/i.test(m)) return "Já existe uma conta com este e-mail. Entre ou recupere sua senha.";
-  if(code==="weak_password" || /password should be|at least \d+ char/i.test(m)) return "A senha precisa ter ao menos 6 caracteres.";
-  if(code==="same_password" || /different from the old/i.test(m)) return "A nova senha precisa ser diferente da anterior.";
-  if(code==="email_address_invalid" || /invalid format|valid email|email address .* is invalid/i.test(m)) return "Este e-mail não é válido.";
-  if(code==="over_email_send_rate_limit" || code==="over_request_rate_limit" || /rate limit|too many/i.test(m)) return "Muitas tentativas seguidas. Aguarde alguns minutos e tente de novo.";
-  if(code==="signup_disabled" || /signups? not allowed/i.test(m)) return "O cadastro está temporariamente indisponível.";
-  if(/expired|invalid.*(token|link)|otp/i.test(m)) return "Este link expirou ou já foi usado. Peça um novo.";
-  if(/provider is not enabled|unsupported provider/i.test(m)) return "O login com Google ainda não está disponível. Use e-mail e senha.";
+  const code = String((err && err.code) || "").toUpperCase();
+  if(code==="INVALID_EMAIL_OR_PASSWORD" || code==="INVALID_CREDENTIALS" || /invalid (email or password|login credentials)/i.test(m)) return "E-mail ou senha incorretos.";
+  if(code==="EMAIL_NOT_VERIFIED" || /email not (verified|confirmed)/i.test(m)) return "Confirme seu e-mail antes de entrar.";
+  if(code.startsWith("USER_ALREADY_EXISTS") || /already registered|already exists/i.test(m)) return "Já existe uma conta com este e-mail. Entre ou recupere sua senha.";
+  if(code==="PASSWORD_TOO_SHORT" || /password too short|at least \d+ char/i.test(m)) return "A senha precisa ter ao menos " + SENHA_MIN + " caracteres.";
+  if(code==="PASSWORD_TOO_LONG") return "A senha é longa demais.";
+  if(code==="INVALID_EMAIL" || /invalid email|valid email/i.test(m)) return "Este e-mail não é válido.";
+  if(code==="INVALID_OTP" || /invalid otp/i.test(m)) return "Código incorreto. Confira o e-mail e tente de novo.";
+  if(code==="OTP_EXPIRED" || /expired/i.test(m)) return "Este código ou link expirou. Peça um novo.";
+  if(code==="TOO_MANY_ATTEMPTS" || (err && err.status===429) || /rate limit|too many/i.test(m)) return "Muitas tentativas seguidas. Aguarde alguns minutos e tente de novo.";
+  if(code==="INVALID_ORIGIN") return "O login não está liberado neste endereço do site.";
+  if(/provider.*(not found|not enabled)|unsupported provider/i.test(m)) return "O login com Google ainda não está disponível. Use e-mail e senha.";
   if(/failed to fetch|network|load failed/i.test(m)) return "Sem conexão. Verifique sua internet e tente de novo.";
-  console.warn("Erro de autenticação:", m);
+  console.warn("Erro de autenticação:", code, m);
   return "Não foi possível concluir agora. Tente novamente em instantes.";
 }
 
@@ -603,22 +608,24 @@ function validarAceiteTermos(){
 }
 function dadosAceiteTermos(){ return { termos_versao: TERMOS_VERSAO, termos_aceitos_em: new Date().toISOString() }; }
 async function gravarAceite(user, dados){
-  try{
-    await supabaseClient.auth.updateUser({ data: dados });
-    await supabaseClient.from("perfis").upsert({ user_id: user.id, ...dados });
-  }catch(e){ /* tenta de novo no próximo login */ }
+  try{ await bd.from("perfis").upsert({ user_id: user.id, ...dados }); }catch(e){ /* tenta de novo no próximo login */ }
 }
 function registrarAceiteGoogle(user, json){
   let dados = null; try{ dados = JSON.parse(json); }catch(e){}
-  if(dados && dados.termos_aceitos_em) gravarAceite(user, dados);
+  if(dados && dados.termos_aceitos_em) return gravarAceite(user, dados);
+}
+/* Aceite marcado no cadastro por e-mail: gravado no primeiro login (a conta só existe depois da confirmação). */
+async function aplicarAceitePendente(u){
+  let p = null; try{ p = JSON.parse(localStorage.getItem("lexunum.aceitePendente") || "null"); }catch(e){}
+  if(!p || !p.termos_aceitos_em || String(p.email).toLowerCase() !== String(u.email).toLowerCase()) return;
+  try{ localStorage.removeItem("lexunum.aceitePendente"); }catch(e){}
+  await gravarAceite(u, { termos_versao: p.termos_versao, termos_aceitos_em: p.termos_aceitos_em });
 }
 /* Contas sem aceite registrado (ex.: criadas pelo Google na tela de entrar) precisam aceitar antes de usar. */
 async function verificarAceite(user){
-  const meta = (user && user.user_metadata) || {};
-  if(meta.termos_aceitos_em) return true;
   let linha = null;
   try{
-    const { data, error } = await supabaseClient.from("perfis").select("termos_aceitos_em").eq("user_id", user.id).maybeSingle();
+    const { data, error } = await bd.from("perfis").select("termos_aceitos_em").eq("user_id", user.id).maybeSingle();
     if(error) return true; // tabela ainda não criada: não bloqueia o uso
     linha = data;
   }catch(e){ return true; }
@@ -638,19 +645,80 @@ document.getElementById("aceiteModalSair").addEventListener("click", ()=>{
   document.getElementById("authSignOut").click();
 });
 
-const auth = { modo: "entrar" }; // entrar | cadastrar | esqueci | nova-senha
+/* ---------- Conta (Neon Auth) ----------
+   O login é do Neon Auth, acessado por /api/auth (proxy no domínio do site, para o cookie de sessão não ser de terceiros).
+   Para ler e gravar os dados do aluno, o site pega um token curto (JWT, 15 min) em get-session e o envia à Data API
+   e às funções /api. */
+const sessao = { jwt: null, jwtExp: 0, promessa: null };
+async function authReq(caminho, corpo){
+  const r = await fetch(CONTA_URL + caminho, {
+    method: corpo ? "POST" : "GET", credentials: "include",
+    headers: corpo ? { "Content-Type": "application/json" } : {},
+    body: corpo ? JSON.stringify(corpo) : undefined,
+  });
+  let data = null; try{ data = await r.json(); }catch(e){}
+  if(!r.ok){
+    const e = new Error((data && data.message) || ("Erro " + r.status));
+    e.code = data && data.code; e.status = r.status; throw e;
+  }
+  return { data, jwt: r.headers.get("set-auth-jwt") };
+}
+function expiracaoJwt(t){
+  try{ return JSON.parse(atob(t.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).exp * 1000 - 60000; }
+  catch(e){ return Date.now() + 10*60000; }
+}
+async function buscarSessao(verificador){
+  const q = verificador ? "?neon_auth_session_verifier=" + encodeURIComponent(verificador) : "";
+  const { data, jwt } = await authReq("/get-session" + q);
+  if(data && data.user){
+    if(jwt){ sessao.jwt = jwt; sessao.jwtExp = expiracaoJwt(jwt); }
+    return { id: data.user.id, email: data.user.email, nome: data.user.name || "" };
+  }
+  sessao.jwt = null; sessao.jwtExp = 0;
+  return null;
+}
+/* Token do aluno logado (renova sozinho); null sem login. */
+async function tokenDoUsuario(){
+  if(!state.usuario) return null;
+  if(sessao.jwt && Date.now() < sessao.jwtExp) return sessao.jwt;
+  if(!sessao.promessa) sessao.promessa = buscarSessao().catch(()=>null).finally(()=>{ sessao.promessa = null; });
+  await sessao.promessa;
+  return sessao.jwt;
+}
+/* Token para a Data API: o do aluno ou, sem login, o anônimo (só lê o conteúdo grátis). */
+async function tokenDeAcesso(){ return (await tokenDoUsuario()) || neonTokenAnonimo(); }
+
+/* Funções do servidor (/api na Vercel), com o token do aluno. Devolve { data, error } com o corpo da resposta em data. */
+async function chamarApi(nome, corpo){
+  try{
+    const tok = await tokenDoUsuario();
+    const r = await fetch("/api/" + nome, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...(tok ? { "Authorization": "Bearer " + tok } : {}) },
+      body: JSON.stringify(corpo || {}),
+    });
+    let data = null; try{ data = await r.json(); }catch(e){}
+    if(!r.ok) return { data: data || { erro: "Erro " + r.status }, error: { message: (data && data.erro) || ("Erro " + r.status), status: r.status } };
+    return { data, error: null };
+  }catch(e){ return { data: null, error: { message: e.message } }; }
+}
+
+const auth = { modo: "entrar", email: "" }; // entrar | cadastrar | confirmar | esqueci | nova-senha
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const SENHA_MIN = 8;
 function urlRetorno(extra){ return location.origin + location.pathname + (extra || ""); }
 function modoAuth(modo){
   auth.modo = modo;
   const $ = id => document.getElementById(id);
-  const titulos = {entrar:"Entrar", cadastrar:"Criar conta", esqueci:"Recuperar senha", "nova-senha":"Definir nova senha"};
-  const acoes = {entrar:"Entrar", cadastrar:"Criar conta", esqueci:"Enviar link de redefinição", "nova-senha":"Salvar nova senha"};
+  const titulos = {entrar:"Entrar", cadastrar:"Criar conta", confirmar:"Confirmar e-mail", esqueci:"Recuperar senha", "nova-senha":"Definir nova senha"};
+  const acoes = {entrar:"Entrar", cadastrar:"Criar conta", confirmar:"Confirmar", esqueci:"Enviar código", "nova-senha":"Salvar nova senha"};
   $("authTitulo").textContent = titulos[modo];
   $("authAcao").textContent = acoes[modo];
   $("authGoogle").hidden = $("authOu").hidden = !(modo==="entrar" || modo==="cadastrar");
-  $("authEmail").hidden = modo==="nova-senha";
-  $("authPassword").hidden = modo==="esqueci";
+  $("authEmail").hidden = modo==="confirmar" || modo==="nova-senha";
+  $("authCodigo").hidden = !(modo==="confirmar" || modo==="nova-senha");
+  $("authCodigo").value = "";
+  $("authPassword").hidden = modo==="esqueci" || modo==="confirmar";
   $("authPassword").placeholder = modo==="nova-senha" ? "Nova senha" : "Senha";
   $("authPassword").autocomplete = modo==="entrar" ? "current-password" : "new-password";
   $("authPassword2").hidden = !(modo==="cadastrar" || modo==="nova-senha");
@@ -658,89 +726,111 @@ function modoAuth(modo){
   const links = {
     entrar: [["cadastrar","Não tem conta? Criar conta"],["esqueci","Esqueci minha senha"]],
     cadastrar: [["entrar","Já tenho conta"]],
+    confirmar: [["reenviar","Reenviar código"],["entrar","Voltar para entrar"]],
     esqueci: [["entrar","Voltar para entrar"]],
-    "nova-senha": []
+    "nova-senha": [["esqueci","Pedir outro código"],["entrar","Voltar para entrar"]]
   }[modo];
   $("authLinks").innerHTML = links.map(([m,t])=>`<button type="button" data-auth-modo="${m}">${t}</button>`).join("");
   setAuthMsg("");
 }
 document.getElementById("authLinks").addEventListener("click", e=>{
   const b = e.target.closest("[data-auth-modo]");
-  if(b){ e.stopPropagation(); modoAuth(b.dataset.authModo); }
+  if(!b) return;
+  e.stopPropagation();
+  if(b.dataset.authModo === "reenviar") reenviarCodigo();
+  else modoAuth(b.dataset.authModo);
 });
 function abrirPainelAuth(modo){ modoAuth(modo || "entrar"); authPanel.classList.add("open"); }
 
-async function reenviarConfirmacao(email){
-  const { error } = await supabaseClient.auth.resend({ type:"signup", email, options:{ emailRedirectTo: urlRetorno() } });
-  setAuthMsg(error ? traduzirErroAuth(error) : "Enviamos um novo link de confirmação para "+email+".", !error);
+function pedirCodigo(email, texto){
+  auth.email = email;
+  modoAuth("confirmar");
+  setAuthMsg(texto || ("Enviamos um código de 6 dígitos para " + email + ". Digite-o abaixo para confirmar o e-mail."), true);
+  document.getElementById("authCodigo").focus();
+}
+async function reenviarCodigo(){
+  try{
+    await authReq("/email-otp/send-verification-otp", { email: auth.email, type: "email-verification" });
+    setAuthMsg("Enviamos um novo código para " + auth.email + ".", true);
+  }catch(e){ setAuthMsg(traduzirErroAuth(e), false); }
+}
+/* Depois de entrar: guarda o aceite feito no cadastro (se houver) e carrega a conta. */
+async function concluirEntrada(metodo){
+  const u = await buscarSessao();
+  if(!u){ setAuthMsg("Não foi possível manter a sessão neste navegador. Libere os cookies do site e tente de novo.", false); return false; }
+  setAuthMsg("Login realizado!", true);
+  state.usuario = u;
+  await aplicarAceitePendente(u);
+  await onAuthChanged(u);
+  if(metodo) rastrear("login", { metodo });
+  return true;
 }
 
 document.getElementById("authAcao").addEventListener("click", async ()=>{
   const $ = id => document.getElementById(id);
   const email = $("authEmail").value.trim();
   const password = $("authPassword").value;
+  const codigo = $("authCodigo").value.replace(/\D/g, "");
   const botao = $("authAcao");
-  if(auth.modo!=="nova-senha" && !EMAIL_RE.test(email)){ setAuthMsg("Informe um e-mail válido.", false); return; }
-  if((auth.modo==="entrar") && !password){ setAuthMsg("Informe sua senha.", false); return; }
-  if((auth.modo==="cadastrar" || auth.modo==="nova-senha")){
-    if(password.length < 6){ setAuthMsg("A senha precisa ter ao menos 6 caracteres.", false); return; }
+  if((auth.modo==="entrar" || auth.modo==="cadastrar" || auth.modo==="esqueci") && !EMAIL_RE.test(email)){ setAuthMsg("Informe um e-mail válido.", false); return; }
+  if(auth.modo==="entrar" && !password){ setAuthMsg("Informe sua senha.", false); return; }
+  if((auth.modo==="confirmar" || auth.modo==="nova-senha") && codigo.length !== 6){ setAuthMsg("Digite o código de 6 dígitos que enviamos por e-mail.", false); return; }
+  if(auth.modo==="cadastrar" || auth.modo==="nova-senha"){
+    if(password.length < SENHA_MIN){ setAuthMsg("A senha precisa ter ao menos " + SENHA_MIN + " caracteres.", false); return; }
     if(password !== $("authPassword2").value){ setAuthMsg("As senhas não conferem.", false); return; }
   }
   if(auth.modo==="cadastrar" && typeof validarAceiteTermos==="function" && !validarAceiteTermos()) return;
   botao.disabled = true;
   try{
     if(auth.modo==="entrar"){
-      const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-      if(error){
-        const msg = traduzirErroAuth(error);
-        setAuthMsg(msg, false);
-        if(/Confirme seu e-mail/.test(msg)){
-          const el = $("authMsg"); el.insertAdjacentHTML("beforeend", ' <button type="button" id="authReenviar">Reenviar link</button>');
-          $("authReenviar").addEventListener("click", (e)=>{ e.stopPropagation(); reenviarConfirmacao(email); });
-        }
-        return;
+      try{ await authReq("/sign-in/email", { email, password }); }
+      catch(e){
+        if(e.code === "EMAIL_NOT_VERIFIED"){ pedirCodigo(email, "Confirme seu e-mail antes de entrar: enviamos um código de 6 dígitos para " + email + "."); return; }
+        throw e;
       }
-      setAuthMsg("Login realizado!", true);
-      await onAuthChanged(data.user);
-      rastrear("login", { metodo: "email" });
+      await concluirEntrada("email");
     }else if(auth.modo==="cadastrar"){
-      const meta = typeof dadosAceiteTermos==="function" ? dadosAceiteTermos() : {};
-      const { data, error } = await supabaseClient.auth.signUp({ email, password, options:{ emailRedirectTo: urlRetorno(), data: meta } });
-      if(error){ setAuthMsg(traduzirErroAuth(error), false); return; }
-      if(data.user && Array.isArray(data.user.identities) && data.user.identities.length===0){
-        setAuthMsg("Já existe uma conta com este e-mail. Entre ou recupere sua senha.", false); return;
-      }
+      try{ localStorage.setItem("lexunum.aceitePendente", JSON.stringify({ email, ...dadosAceiteTermos() })); }catch(e){}
+      const { data } = await authReq("/sign-up/email", { email, password, name: email.split("@")[0] });
       rastrear("cadastro", { metodo: "email" });
-      if(data.session && data.user){ setAuthMsg("Conta criada!", true); await onAuthChanged(data.user); return; }
-      setAuthMsg("Conta criada! Enviamos um link de confirmação para "+email+". Confirme seu e-mail para entrar.", true);
+      if(data && data.token){ await concluirEntrada(null); return; }
+      pedirCodigo(email, "Conta criada! Enviamos um código de 6 dígitos para " + email + ". Confirme seu e-mail para entrar.");
+    }else if(auth.modo==="confirmar"){
+      await authReq("/email-otp/verify-email", { email: auth.email, otp: codigo });
+      const ok = await concluirEntrada(null);
+      if(!ok){ modoAuth("entrar"); $("authEmail").value = auth.email; setAuthMsg("E-mail confirmado! Entre com sua senha.", true); }
     }else if(auth.modo==="esqueci"){
-      const { error } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: urlRetorno() });
-      if(error){ setAuthMsg(traduzirErroAuth(error), false); return; }
-      setAuthMsg("Se houver uma conta com "+email+", você vai receber um link para criar uma nova senha.", true);
+      await authReq("/forget-password/email-otp", { email });
+      auth.email = email;
+      modoAuth("nova-senha");
+      setAuthMsg("Se houver uma conta com " + email + ", você vai receber um código para criar uma nova senha.", true);
     }else if(auth.modo==="nova-senha"){
-      const { error } = await supabaseClient.auth.updateUser({ password });
-      if(error){ setAuthMsg(traduzirErroAuth(error), false); return; }
-      setAuthMsg("Senha alterada! Você já está conectado.", true);
+      await authReq("/email-otp/reset-password", { email: auth.email, otp: codigo, password });
+      modoAuth("entrar");
+      $("authEmail").value = auth.email;
       $("authPassword").value = $("authPassword2").value = "";
-      setTimeout(()=>{ authPanel.classList.remove("open"); }, 1500);
+      setAuthMsg("Senha alterada! Entre com a nova senha.", true);
     }
   }catch(err){ setAuthMsg(traduzirErroAuth(err), false); }
   finally{ botao.disabled = false; }
 });
-["authEmail","authPassword","authPassword2"].forEach(id=> document.getElementById(id).addEventListener("keydown", e=>{ if(e.key==="Enter") document.getElementById("authAcao").click(); }));
+["authEmail","authPassword","authPassword2","authCodigo"].forEach(id=> document.getElementById(id).addEventListener("keydown", e=>{ if(e.key==="Enter") document.getElementById("authAcao").click(); }));
 
 document.getElementById("authGoogle").addEventListener("click", async ()=>{
   if(auth.modo==="cadastrar" && typeof validarAceiteTermos==="function" && !validarAceiteTermos()) return;
   try{ localStorage.setItem("lexunum.loginGoogle", auth.modo==="cadastrar" ? JSON.stringify(dadosAceiteTermos()) : "entrar"); }catch(e){}
-  const { error } = await supabaseClient.auth.signInWithOAuth({ provider:"google", options:{ redirectTo: urlRetorno() } });
-  if(error) setAuthMsg(traduzirErroAuth(error), false);
+  try{
+    const { data } = await authReq("/sign-in/social", { provider: "google", callbackURL: urlRetorno() });
+    if(data && data.url) location.href = data.url;
+  }catch(err){ setAuthMsg(traduzirErroAuth(err), false); }
 });
 
 document.getElementById("authMinhaAssinatura").addEventListener("click", ()=>{ authPanel.classList.remove("open"); goToView("assinatura"); });
 document.getElementById("authSignOut").addEventListener("click", async ()=>{
   const estava = state.usuario;
   state.usuario = null;
-  if(estava) try{ await supabaseClient.auth.signOut(); }catch(e){}
+  sessao.jwt = null; sessao.jwtExp = 0;
+  if(estava) try{ await authReq("/sign-out", {}); }catch(e){}
   state.questoesImportadas = [];
   state.ultimosResultados = [];
   state.respostas = []; state.respostasPorMateria = {}; state.assinatura = null; state.cotas = null; state.caderno = lerCadernoLocal();
@@ -766,13 +856,13 @@ async function onAuthChanged(user){
 
 async function carregarDadosDoUsuario(){
   if(!state.usuario) return;
-  const { data: questoes } = await supabaseClient
+  const { data: questoes } = await bd
     .from("questoes_importadas").select("*").eq("user_id", state.usuario.id);
   if(questoes) state.questoesImportadas = questoes.map(q=>({
     materia:q.materia, enunciado:q.enunciado, alternativas:q.alternativas, correta:q.correta, comentario:q.comentario, importada:true
   }));
 
-  const { data: resultados } = await supabaseClient
+  const { data: resultados } = await bd
     .from("resultados_simulado").select("*").eq("user_id", state.usuario.id)
     .order("created_at", { ascending:false }).limit(10);
   if(resultados) state.ultimosResultados = resultados;
@@ -780,7 +870,7 @@ async function carregarDadosDoUsuario(){
   await carregarAssinatura();
   await carregarCaderno();
 
-  const { data: respostas } = await supabaseClient
+  const { data: respostas } = await bd
     .from("respostas_usuario").select("*").eq("user_id", state.usuario.id);
   state.respostas = (respostas || []).map(r=>({materia:r.materia, enunciado:r.enunciado, acertou: r.acertou, tema: r.tema || null, created_at:r.created_at}));
   state.respostasPorMateria = {};
@@ -794,11 +884,11 @@ async function carregarAssinatura(){
   if(!state.usuario) return;
   const antes = planoAtual();
   try{
-    const { data, error } = await supabaseClient.from("assinaturas").select("*").eq("user_id", state.usuario.id).maybeSingle();
+    const { data, error } = await bd.from("assinaturas").select("*").eq("user_id", state.usuario.id).maybeSingle();
     if(!error) state.assinatura = data || null;
   }catch(e){}
   try{
-    const { data, error } = await supabaseClient.rpc("minhas_cotas");
+    const { data, error } = await bd.rpc("minhas_cotas");
     if(!error && data) state.cotas = data;
   }catch(e){}
   if(planoAtual() !== antes) aoMudarPlano();
@@ -971,18 +1061,18 @@ async function registrarResposta(nomeMateria, enunciado, acertou){
     if(typeof acertou === "boolean") linha.acertou = acertou;
     if(ref.tema) linha.tema = ref.tema;
     if(ref.questao_id) linha.questao_id = ref.questao_id;
-    const { error } = await supabaseClient.from("respostas_usuario").insert(linha);
+    const { error } = await bd.from("respostas_usuario").insert(linha);
     if(error && /acertou|tema|questao_id|column/i.test(error.message||"")){ // migração ainda não aplicada
       delete linha.tema; delete linha.questao_id;
-      const r2 = await supabaseClient.from("respostas_usuario").insert(linha);
-      if(r2.error && /acertou/.test(r2.error.message||"")){ delete linha.acertou; await supabaseClient.from("respostas_usuario").insert(linha); }
+      const r2 = await bd.from("respostas_usuario").insert(linha);
+      if(r2.error && /acertou/.test(r2.error.message||"")){ delete linha.acertou; await bd.from("respostas_usuario").insert(linha); }
     }
   }catch(e){ /* sem rede: a resposta fica só nesta sessão */ }
 }
 
 async function salvarQuestaoImportada(q){
   if(!state.usuario) return;
-  await supabaseClient.from("questoes_importadas").insert({
+  await bd.from("questoes_importadas").insert({
     user_id: state.usuario.id, materia:q.materia, enunciado:q.enunciado,
     alternativas:q.alternativas, correta:q.correta, comentario:q.comentario || ""
   });
@@ -992,34 +1082,32 @@ async function salvarResultadoSimulado(acertos, total, tempo, extra){
   if(!state.usuario) return;
   const linha = { user_id: state.usuario.id, acertos, total, tempo_segundos: tempo, ...(extra || {}) };
   try{
-    let { error } = await supabaseClient.from("resultados_simulado").insert(linha);
+    let { error } = await bd.from("resultados_simulado").insert(linha);
     if(error && /modo|por_materia|questoes|column/i.test(error.message || "")){
-      ({ error } = await supabaseClient.from("resultados_simulado").insert({ user_id: linha.user_id, acertos, total, tempo_segundos: tempo }));
+      ({ error } = await bd.from("resultados_simulado").insert({ user_id: linha.user_id, acertos, total, tempo_segundos: tempo }));
     }
     if(!error) state.ultimosResultados = [{...linha, created_at: new Date().toISOString()}, ...state.ultimosResultados].slice(0,10);
   }catch(e){ /* sem rede: o resultado fica só na tela */ }
 }
 
-/* Sessão: estado inicial, login por link/Google e retorno do e-mail de redefinição de senha */
-supabaseClient.auth.getSession().then(({ data })=>{
-  if(data.session && data.session.user) onAuthChanged(data.session.user);
-});
-supabaseClient.auth.onAuthStateChange((evento, sessao)=>{
-  if(evento === "PASSWORD_RECOVERY"){
-    document.getElementById("landing").classList.add("hide");
-    abrirPainelAuth("nova-senha");
-    setAuthMsg("Crie sua nova senha.", true);
-  }
-  if((evento === "SIGNED_IN" || evento === "INITIAL_SESSION") && sessao && sessao.user && (!state.usuario || state.usuario.id !== sessao.user.id)){
-    onAuthChanged(sessao.user);
-    let google = null; try{ google = localStorage.getItem("lexunum.loginGoogle"); localStorage.removeItem("lexunum.loginGoogle"); }catch(e){}
-    if(google){
-      rastrear(google==="entrar" ? "login" : "cadastro", { metodo:"google" });
-      if(google!=="entrar" && typeof registrarAceiteGoogle==="function") registrarAceiteGoogle(sessao.user, google);
-    }
-  }
-  if(evento === "SIGNED_OUT" && state.usuario) document.getElementById("authSignOut").click();
-});
+/* Sessão ao abrir o site e volta do login com Google (o Neon Auth devolve um verificador na URL). */
+(async function iniciarSessao(){
+  let verificador = null;
+  try{
+    const url = new URL(location.href);
+    verificador = url.searchParams.get("neon_auth_session_verifier");
+    if(verificador){ url.searchParams.delete("neon_auth_session_verifier"); history.replaceState(null, "", url.pathname + url.search + url.hash); }
+  }catch(e){}
+  let u = null;
+  try{ u = await buscarSessao(verificador); }catch(e){ return; }
+  if(!u || (state.usuario && state.usuario.id === u.id)) return;
+  let google = null; try{ google = localStorage.getItem("lexunum.loginGoogle"); localStorage.removeItem("lexunum.loginGoogle"); }catch(e){}
+  state.usuario = u;
+  await aplicarAceitePendente(u);
+  if(google && google !== "entrar") await registrarAceiteGoogle(u, google);
+  await onAuthChanged(u);
+  if(google) rastrear(google==="entrar" ? "login" : "cadastro", { metodo:"google" });
+})();
 /* Erros devolvidos na URL (link expirado, login cancelado) */
 (function(){
   const h = new URLSearchParams((location.hash||"").replace(/^#/,"") + "&" + (location.search||"").replace(/^\?/,""));
@@ -1205,8 +1293,7 @@ function renderHistoricoSimulados(){
 /* ============================= ACERVO (NEON) ============================= */
 /* Leis e precedentes ficam no Neon (Data API, leitura pública com token anônimo).
    Se o acervo estiver fora do ar, o app volta para a seleção curada (dados/curadoria.json). */
-const NEON_API  = "https://ep-fancy-water-b60a2f2t.apirest.c-2.sa-east-1.aws.neon.tech/neondb/rest/v1";
-const NEON_AUTH = "https://ep-fancy-water-b60a2f2t.neonauth.c-2.sa-east-1.aws.neon.tech/neondb/auth";
+const NEON_API  = NEON_DADOS + "/rest/v1";
 
 let neonToken = null, neonTokenExp = 0, neonTokenPromise = null;
 async function neonTokenAnonimo(forcar){
@@ -1636,7 +1723,7 @@ function renderJurisprudenciaCurada(){
 }
 
 /* ============================= DOUTRINAS ============================= */
-/* Conteúdo autoral de estudo por tópico (gerado por scripts/doutrinas/build.py; 1º tópico grátis em dados/, o resto no Supabase).
+/* Conteúdo autoral de estudo por tópico (gerado por scripts/doutrinas/build.py; 1º tópico grátis em dados/, o resto no Neon).
    Artigos e precedentes citados são carregados do acervo no Neon quando o tópico é aberto. */
 const dt = { aberto: null, artigos: {}, artigoAberto: {}, precedentes: {}, carregandoPrec: {} };
 
@@ -1852,16 +1939,10 @@ function renderPecas(){
   `;
 }
 async function chamarAssistenteIA(mensagens, tipoPeca){
-  const resp = await fetch(SUPABASE_URL + "/functions/v1/peca-assistant", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "Authorization": "Bearer " + SUPABASE_KEY, "apikey": SUPABASE_KEY },
-    body: JSON.stringify({ mensagens, tipoPeca })
-  });
-  if(!resp.ok){
-    const texto = await resp.text();
-    throw new Error("Erro "+resp.status+": "+texto.slice(0,200));
-  }
-  return resp.json();
+  if(!state.usuario) throw new Error("Entre na sua conta para usar o assistente de IA.");
+  const { data, error } = await chamarApi("peca-assistant", { mensagens, tipoPeca });
+  if(error) throw new Error((data && data.erro) || error.message);
+  return data;
 }
 function ligarListaPecas(){
   document.querySelectorAll("[data-peca]").forEach(head=>{
@@ -1916,7 +1997,7 @@ function attachPecasEvents(){
         const textoResposta = (data.content && data.content[0] && data.content[0].text) ? data.content[0].text : (data.error ? ("Erro: "+data.error) : "Não foi possível obter resposta da IA.");
         state.iaChat.mensagens.push({ role:"assistant", content: textoResposta });
       }catch(err){
-        state.iaChat.mensagens.push({ role:"assistant", content: "Erro ao conectar com o assistente de IA: "+err.message+". Confira se a Edge Function 'peca-assistant' está publicada no seu projeto Supabase e se a chave da Anthropic está configurada." });
+        state.iaChat.mensagens.push({ role:"assistant", content: err.message || "Não foi possível falar com o assistente agora. Tente novamente em instantes." });
       }
       state.iaChat.carregando = false;
       render();
@@ -2783,7 +2864,7 @@ document.getElementById("checkoutIr").addEventListener("click", async ()=>{
   botao.disabled = true; msg.className = "auth-msg ok"; msg.textContent = "Abrindo o pagamento...";
   rastrear("checkout_iniciado", { preco: checkoutPendente.precoId, teste: checkoutPendente.teste });
   try{
-    const { data, error } = await supabaseClient.functions.invoke("mp-assinar", { body: { preco_id: checkoutPendente.precoId, teste: checkoutPendente.teste } });
+    const { data, error } = await chamarApi("mp-assinar", { preco_id: checkoutPendente.precoId, teste: checkoutPendente.teste });
     let corpo = data;
     if(error && error.context && typeof error.context.json === "function"){ try{ corpo = await error.context.json(); }catch(e){} }
     if(corpo && corpo.url){ location.href = corpo.url; return; }
@@ -2864,7 +2945,7 @@ function attachMinhaAssinaturaEvents(){
     }
     cancelarB.disabled = true; msg.className = "auth-msg ok"; msg.textContent = "Cancelando...";
     try{
-      const { data, error } = await supabaseClient.functions.invoke("mp-cancelar", { body: {} });
+      const { data, error } = await chamarApi("mp-cancelar", {});
       let corpo = data;
       if(error && error.context && typeof error.context.json === "function"){ try{ corpo = await error.context.json(); }catch(e){} }
       if(!corpo || !corpo.assinatura) throw new Error((corpo && corpo.erro) || "Não foi possível cancelar agora.");
@@ -2897,7 +2978,7 @@ function gravarCadernoLocal(){ if(state.usuario) return; try{ localStorage.setIt
 async function carregarCaderno(){
   if(!state.usuario){ state.caderno = lerCadernoLocal(); return; }
   try{
-    const { data, error } = await supabaseClient.from("revisoes").select("questao_id,materia,etapa,proxima_em,erros").eq("user_id", state.usuario.id);
+    const { data, error } = await bd.from("revisoes").select("questao_id,materia,etapa,proxima_em,erros").eq("user_id", state.usuario.id);
     if(!error) state.caderno = Object.fromEntries((data||[]).map(r=>[r.questao_id, r]));
   }catch(e){}
 }
@@ -2911,8 +2992,8 @@ async function registrarNoCaderno(q, acertou, emRevisao){
   gravarCadernoLocal(); atualizarSelos();
   if(!state.usuario) return;
   try{
-    if(novo) await supabaseClient.from("revisoes").upsert({ user_id: state.usuario.id, questao_id:id, materia:q.materia, etapa:novo.etapa, proxima_em:novo.proxima_em, erros:novo.erros, atualizado_em: new Date().toISOString() });
-    else await supabaseClient.from("revisoes").delete().eq("user_id", state.usuario.id).eq("questao_id", id);
+    if(novo) await bd.from("revisoes").upsert({ user_id: state.usuario.id, questao_id:id, materia:q.materia, etapa:novo.etapa, proxima_em:novo.proxima_em, erros:novo.erros, atualizado_em: new Date().toISOString() });
+    else await bd.from("revisoes").delete().eq("user_id", state.usuario.id).eq("questao_id", id);
   }catch(e){ /* sem rede: fica na sessão */ }
 }
 function revisoesDeHoje(){ const h = hojeISO(); return Object.values(state.caderno || {}).filter(r=> r.proxima_em <= h).sort((a,b)=> a.proxima_em.localeCompare(b.proxima_em)); }
@@ -2976,10 +3057,10 @@ async function carregarPratica(){
   if(pr.carregando || pr.enunciados) return;
   pr.carregando = true; pr.erro = null;
   try{
-    const { data, error } = await supabaseClient.from("pratica_enunciados").select("id,tipo,area,titulo,peca,enunciado,nota_maxima,ordem").eq("tipo","peca").order("ordem");
+    const { data, error } = await bd.from("pratica_enunciados").select("id,tipo,area,titulo,peca,enunciado,nota_maxima,ordem").eq("tipo","peca").order("ordem");
     if(error) throw new Error(error.message);
     pr.enunciados = data || [];
-    const h = await supabaseClient.from("correcoes").select("id,enunciado_id,nota,nota_maxima,resultado,created_at").eq("user_id", state.usuario.id).order("created_at", {ascending:false}).limit(30);
+    const h = await bd.from("correcoes").select("id,enunciado_id,nota,nota_maxima,resultado,created_at").eq("user_id", state.usuario.id).order("created_at", {ascending:false}).limit(30);
     pr.historico = h.error ? [] : (h.data || []);
   }catch(e){ pr.erro = e.message || "erro ao carregar"; }
   pr.carregando = false;
@@ -3050,7 +3131,7 @@ async function enviarCorrecao(id){
   let r;
   try{
     const limite = new Promise((_, rej)=> setTimeout(()=> rej(new Error("tempo")), 120000));
-    const { data, error } = await Promise.race([supabaseClient.functions.invoke("corrigir-peca", { body: { enunciado_id: id, resposta: texto } }), limite]);
+    const { data, error } = await Promise.race([chamarApi("corrigir-peca", { enunciado_id: id, resposta: texto }), limite]);
     let corpo = data;
     if(error && error.context && typeof error.context.json === "function"){ try{ corpo = await error.context.json(); }catch(e){} }
     if(!corpo || corpo.erro || corpo.nota == null) throw new Error((corpo && corpo.erro) || "Não foi possível corrigir agora. Tente novamente em instantes.");

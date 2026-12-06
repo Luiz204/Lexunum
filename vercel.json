@@ -1,4 +1,7 @@
 {
+  "rewrites": [
+    { "source": "/api/auth/:caminho*", "destination": "/api/auth?caminho=:caminho*" }
+  ],
   "functions": {
     "api/corrigir-peca.mjs": { "maxDuration": 150 },
     "api/peca-assistant.mjs": { "maxDuration": 120 }

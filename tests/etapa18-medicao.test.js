@@ -76,7 +76,7 @@ test("login e cadastro geram eventos", async () => {
   const app = carregarApp({ ...comChave, localStorage: { "lexunum.cookies": "aceito" } });
   await estabilizar();
   const ph = posthogFalso(app);
-  $(app, "authEmail").value = "a@b.com"; $(app, "authPassword").value = "123456";
+  $(app, "authEmail").value = "a@b.com"; $(app, "authPassword").value = "segredo12";
   clicar(app.w, $(app, "authAcao"));
   await estabilizar();
   assert.ok(ph.eventos.some(([e, p]) => e === "login" && p.metodo === "email"));

@@ -27,11 +27,11 @@ function jwtFalso() {
   return b({ alg: "none" }) + "." + b({ exp: Math.floor(Date.now() / 1000) + 3600 }) + ".x";
 }
 
-function resposta(corpo, status = 200, tipo = "application/json") {
+function resposta(corpo, status = 200, tipo = "application/json", extras = {}) {
   const texto = typeof corpo === "string" ? corpo : JSON.stringify(corpo);
   return {
     ok: status >= 200 && status < 300, status,
-    headers: { get: (h) => (h.toLowerCase() === "content-type" ? tipo : null) },
+    headers: { get: (h) => (h.toLowerCase() === "content-type" ? tipo : (extras[h.toLowerCase()] ?? null)) },
     json: async () => JSON.parse(texto), text: async () => texto,
   };
 }
@@ -74,9 +74,6 @@ function neonFetch(url, opcoes = {}, log) {
 function criarSupabaseFalso(cfg) {
   const db = cfg.db; // { tabela: [linhas] }
   const chamadas = [];
-  let ouvinteAuth = null;
-  const usuario = cfg.usuario || null;
-  const sessao = usuario ? { user: usuario, access_token: "tok-" + usuario.id } : null;
 
   function consulta(tabela) {
     const filtros = [];
@@ -122,34 +119,45 @@ function criarSupabaseFalso(cfg) {
       if (cfg.rpc && cfg.rpc[fn]) return cfg.rpc[fn](args, db);
       return { data: null, error: { message: "rpc não simulada: " + fn } };
     },
-    functions: {
-      invoke: async (nome, op) => {
-        chamadas.push({ funcao: nome, body: op && op.body });
-        if (cfg.funcoes && cfg.funcoes[nome]) return cfg.funcoes[nome](op && op.body);
-        return { data: null, error: { message: "função não simulada" } };
-      },
-    },
-    auth: {
-      getSession: async () => ({ data: { session: sessao } }),
-      getUser: async () => ({ data: { user: usuario } }),
-      onAuthStateChange: (cb) => { ouvinteAuth = cb; return { data: { subscription: { unsubscribe() {} } } }; },
-      signInWithPassword: async ({ email, password }) => {
-        chamadas.push({ auth: "signIn", email });
-        if (cfg.erroLogin) return { data: {}, error: { message: cfg.erroLogin } };
-        return { data: { user: { id: "u-login", email } }, error: null };
-      },
-      signUp: async (args) => {
-        chamadas.push({ auth: "signUp", ...args });
-        if (cfg.erroCadastro) return { data: {}, error: { message: cfg.erroCadastro } };
-        return { data: { user: { id: "u-novo", email: args.email, identities: [{}] }, session: null }, error: null };
-      },
-      signInWithOAuth: async (args) => { chamadas.push({ auth: "oauth", ...args }); return { data: {}, error: null }; },
-      resetPasswordForEmail: async (email, op) => { chamadas.push({ auth: "reset", email, op }); return { data: {}, error: null }; },
-      resend: async (args) => { chamadas.push({ auth: "resend", ...args }); return { data: {}, error: null }; },
-      updateUser: async (args) => { chamadas.push({ auth: "updateUser", ...args }); return { data: { user: usuario }, error: null }; },
-      signOut: async () => { chamadas.push({ auth: "signOut" }); return { error: null }; },
-      _disparar: (evento, s) => ouvinteAuth && ouvinteAuth(evento, s),
-    },
+    auth: new Proxy({}, { get() { throw new Error("o site não deve usar o login do Supabase"); } }),
+  };
+}
+
+/* ---------- Neon Auth simulado ----------
+   cfg.usuario: sessão já aberta; cfg.erroLogin / cfg.erroCadastro: código de erro do Neon Auth (ex.: INVALID_EMAIL_OR_PASSWORD).
+   Código de e-mail válido nos testes: 123456. As chamadas ficam em supa.chamadas como { auth, ...corpo }. */
+function criarAuthFalso(cfg, chamadas) {
+  let logado = cfg.usuario || null;
+  const nomes = { "/sign-in/email": "signIn", "/sign-up/email": "signUp", "/sign-in/social": "oauth", "/sign-out": "signOut",
+    "/email-otp/verify-email": "verificar", "/email-otp/send-verification-otp": "reenviar", "/forget-password/email-otp": "esqueci",
+    "/email-otp/reset-password": "redefinir", "/get-session": "sessao" };
+  const erro = (code, status = 400) => resposta({ code, message: code }, status);
+  return (u, opcoes) => {
+    const rota = u.pathname.replace(/.*\/auth/, "");
+    const corpo = opcoes.body ? JSON.parse(opcoes.body) : {};
+    if (rota !== "/token/anonymous") chamadas.push({ auth: nomes[rota] || rota, endereco: u.origin + u.pathname, credenciais: opcoes.credentials, verificador: u.searchParams.get("neon_auth_session_verifier"), ...corpo });
+    switch (rota) {
+      case "/token/anonymous": return resposta({ token: jwtFalso() });
+      case "/get-session":
+        if (u.searchParams.get("neon_auth_session_verifier") && cfg.usuarioGoogle) logado = cfg.usuarioGoogle;
+        return logado ? resposta({ session: { id: "s1" }, user: logado }, 200, "application/json", { "set-auth-jwt": jwtFalso() }) : resposta("null");
+      case "/sign-in/email":
+        if (cfg.erroLogin) return erro(cfg.erroLogin, cfg.erroLogin === "EMAIL_NOT_VERIFIED" ? 403 : 401);
+        logado = { id: "u-login", email: corpo.email, name: "x" };
+        return resposta({ redirect: false, token: "t", user: logado });
+      case "/sign-up/email":
+        if (cfg.erroCadastro) return erro(cfg.erroCadastro);
+        return resposta({ token: null, user: { id: "u-novo", email: corpo.email, emailVerified: false } });
+      case "/email-otp/verify-email":
+        if (corpo.otp !== "123456") return erro("INVALID_OTP");
+        logado = { id: "u-novo", email: corpo.email, name: "x" };
+        return resposta({ status: true, token: "t", user: logado });
+      case "/email-otp/reset-password":
+        return corpo.otp === "123456" ? resposta({ success: true }) : erro("INVALID_OTP");
+      case "/sign-in/social": return resposta({ url: "https://accounts.google.test/o/oauth", redirect: true });
+      case "/sign-out": logado = null; return resposta({ success: true });
+      default: return resposta({ success: true });
+    }
   };
 }
 
@@ -160,8 +168,14 @@ try { require("node:test").after(() => JANELAS.forEach((w) => { try { w.close();
 function carregarApp(op = {}) {
   const neonLog = [];
   const outrosFetch = [];
-  const cfgSupa = { db: op.db || {}, usuario: op.usuario, rpc: op.rpc, funcoes: op.funcoes, erroLogin: op.erroLogin, erroCadastro: op.erroCadastro, falharTabelas: op.falharTabelas };
+  const cfgSupa = { db: op.db || {}, usuario: op.usuario, usuarioGoogle: op.usuarioGoogle, rpc: op.rpc, funcoes: op.funcoes, erroLogin: op.erroLogin, erroCadastro: op.erroCadastro, falharTabelas: op.falharTabelas };
+  // aceite dos termos já registrado (antes ficava nos metadados do usuário do Supabase)
+  if (op.usuario && op.usuario.user_metadata && op.usuario.user_metadata.termos_aceitos_em) {
+    cfgSupa.db.perfis = cfgSupa.db.perfis || [];
+    cfgSupa.db.perfis.push({ user_id: op.usuario.id, termos_aceitos_em: op.usuario.user_metadata.termos_aceitos_em });
+  }
   const supa = criarSupabaseFalso(cfgSupa);
+  const authFalso = criarAuthFalso(cfgSupa, supa.chamadas);
   const dom = new JSDOM(HTML, {
     runScripts: "dangerously",
     pretendToBeVisual: true,
@@ -177,11 +191,32 @@ function carregarApp(op = {}) {
       if (op.localStorage) Object.entries(op.localStorage).forEach(([k, v]) => w.localStorage.setItem(k, v));
       w.fetch = async (url, opcoes = {}) => {
         const s = String(url);
+        if (/^(https?:\/\/[^/]+)?\/api\/auth\//.test(s)) { // login: proxy do Neon Auth no domínio do site
+          if (op.semRede) throw new TypeError("Failed to fetch");
+          return authFalso(new URL(s, "https://lexunum.vercel.app"), opcoes);
+        }
         if (s.includes("neon.tech")) {
-          if (op.semRede || op.neonFora) throw new TypeError("Failed to fetch");
+          if (op.semRede) throw new TypeError("Failed to fetch");
+          if (s.includes("neonauth")) {
+            const u = new URL(s);
+            if (op.neonFora && u.pathname.endsWith("/token/anonymous")) throw new TypeError("Failed to fetch");
+            return authFalso(u, opcoes);
+          }
+          if (op.neonFora) throw new TypeError("Failed to fetch");
           return neonFetch(s, opcoes, neonLog);
         }
         outrosFetch.push({ url: s, opcoes });
+        // funções do servidor (/api): respondem com cfg.funcoes[nome](corpo) -> { data, error }
+        const api = s.match(/\/api\/([a-z-]+)/);
+        if (api && api[1] !== "noticias" && !(op.rotas && Object.keys(op.rotas).some((k) => s.includes(k)))) {
+          const corpo = opcoes.body ? JSON.parse(opcoes.body) : undefined;
+          supa.chamadas.push({ funcao: api[1], body: corpo, autorizacao: (opcoes.headers || {}).Authorization || null });
+          if (op.semRede) throw new TypeError("Failed to fetch");
+          if (!(op.funcoes && op.funcoes[api[1]])) return resposta({ erro: "função não simulada" }, 404);
+          const r = await op.funcoes[api[1]](corpo);
+          if (r && r.error) return resposta(r.data || { erro: r.error.message }, r.error.status || 400);
+          return resposta(r ? r.data : null);
+        }
         if (op.rotas) for (const [padrao, fn] of Object.entries(op.rotas)) if (s.includes(padrao)) return fn(s, opcoes);
         // arquivos estáticos do próprio site (carregamento sob demanda)
         const rel = s.replace(/^https?:\/\/[^/]+\//, "").replace(/^\//, "").split("?")[0];

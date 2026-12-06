@@ -116,3 +116,43 @@ test("assistente: conversa vazia ou terminando na resposta da IA é recusada; hi
   assert.ok(r.mensagens.length <= LIMITE_MENSAGENS);
   assert.strictEqual(r.mensagens[0].role, "user");
 });
+
+/* ---------- Proxy do Neon Auth (/api/auth) ---------- */
+const proxy = () => import(pathToFileURL(path.join(RAIZ, "api", "_lib", "proxy-auth.mjs")).href);
+
+test("proxy de login: cookie do Neon vira cookie do site (sem Domain/Partitioned, SameSite=Lax)", async () => {
+  const { cookieDoSite, cookiesDoNeon } = await proxy();
+  assert.strictEqual(
+    cookieDoSite("__Secure-neon-auth.session_token=abc; Max-Age=604800; Path=/; HttpOnly; Secure; SameSite=None; Partitioned; Domain=neon.tech"),
+    "__Secure-neon-auth.session_token=abc; Max-Age=604800; Path=/; HttpOnly; Secure; SameSite=Lax");
+  assert.strictEqual(cookiesDoNeon("ph_x=1; __Secure-neon-auth.session_token=abc; outro=2"), "__Secure-neon-auth.session_token=abc");
+});
+
+test("proxy de login: repassa rota, corpo, origem e cookies; devolve JWT e cookies; recusa rotas fora da lista", async () => {
+  const { proxyAuth } = await proxy();
+  const vistos = [];
+  const buscar = async (url, op) => {
+    vistos.push({ url, op });
+    const h = new Headers({ "content-type": "application/json", "set-auth-jwt": "jwt.de.teste" });
+    h.append("set-cookie", "__Secure-neon-auth.session_token=novo; Path=/; HttpOnly; Secure; SameSite=None; Partitioned");
+    return new Response(JSON.stringify({ ok: 1 }), { status: 200, headers: h });
+  };
+  const req = new Request("https://lexunum.vercel.app/api/auth?caminho=get-session&neon_auth_session_verifier=v1", {
+    headers: { origin: "https://lexunum.vercel.app", cookie: "__Secure-neon-auth.session_challenge=c; ph=1" } });
+  const r = await proxyAuth(req, { base: "https://auth.teste/neondb/auth", buscar });
+  assert.strictEqual(vistos[0].url, "https://auth.teste/neondb/auth/get-session?neon_auth_session_verifier=v1");
+  assert.strictEqual(vistos[0].op.headers.get("cookie"), "__Secure-neon-auth.session_challenge=c");
+  assert.strictEqual(vistos[0].op.headers.get("origin"), "https://lexunum.vercel.app");
+  assert.strictEqual(r.headers.get("set-auth-jwt"), "jwt.de.teste");
+  assert.match(r.headers.get("set-cookie"), /SameSite=Lax$/);
+  assert.doesNotMatch(r.headers.get("set-cookie"), /Partitioned/);
+
+  const post = await proxyAuth(new Request("https://lexunum.vercel.app/api/auth/sign-in/email", { method: "POST", body: '{"email":"a@b.com"}', headers: { "content-type": "application/json" } }), { base: "https://auth.teste/neondb/auth", buscar });
+  assert.strictEqual(post.status, 200);
+  assert.strictEqual(vistos[1].url, "https://auth.teste/neondb/auth/sign-in/email");
+  assert.strictEqual(vistos[1].op.body, '{"email":"a@b.com"}');
+
+  const fora = await proxyAuth(new Request("https://lexunum.vercel.app/api/auth?caminho=admin/list-users"), { buscar });
+  assert.strictEqual(fora.status, 404);
+  assert.strictEqual(vistos.length, 2);
+});
