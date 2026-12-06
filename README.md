@@ -145,8 +145,8 @@ A importação é idempotente. Não commite a connection string.
    `docs/configurar-neon.md` (banco, conteúdo pago e login já estão configurados no Neon).
 2. Login: remetente próprio dos e-mails e, de preferência, credencial própria do Google —
    `docs/configurar-autenticacao.md`; testar cadastro e login no computador e no iPhone.
-3. Mercado Pago: aplicação, webhook (`https://lexunum.vercel.app/api/mp-webhook`) e teste no sandbox —
-   `docs/configurar-pagamentos.md`.
+3. Mercado Pago (depois do CNPJ): aplicação, webhook (`https://lexunum.vercel.app/api/mp-webhook`), teste no
+   sandbox e `VENDAS_ABERTAS = true` no `index.html` (hoje as vendas estão fechadas) — `docs/configurar-pagamentos.md`.
 4. PostHog: chave pública em `ANALISE` — `docs/configurar-analise.md`.
 5. Correção por IA e assistente de peças: chave da Anthropic — `docs/configurar-correcao-ia.md`.
 6. Página inicial: data do próximo Exame em `PROXIMA_PROVA` (contagem regressiva) e, quando houver, depoimentos

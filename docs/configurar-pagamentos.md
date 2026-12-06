@@ -4,6 +4,10 @@ O site, as tabelas (no Neon) e as funções de pagamento (na Vercel, em `/api`) 
 publicados junto com o site. As tabelas e o conteúdo pago já estão no Neon (`docs/configurar-neon.md`).
 Falta: (1) criar a aplicação no Mercado Pago, (2) colocar os segredos na Vercel e (3) testar no sandbox.
 
+> **Vendas fechadas por enquanto.** No `index.html`, `VENDAS_ABERTAS = false` esconde todos os botões de
+> assinar e mostra "Assinaturas em breve" (decisão de 6/12/2026, até sair o CNPJ da empresa). Depois de
+> concluir os passos abaixo e testar no sandbox, troque para `true`, rode `npm test` e publique.
+
 ## Como funciona
 
 | Preço | Como é cobrado | Meios |
