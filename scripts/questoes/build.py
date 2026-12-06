@@ -1,7 +1,7 @@
 """Gera o banco de questões.
 - dados/questoes-gratis.json: amostra gratuita (2 por matéria), publicada no site.
-- scripts/questoes/saida/questoes.json: banco completo, publicado no Supabase (tabela questoes) por
-  scripts/publicar_supabase.py. O conteúdo pago não vai para o site.
+- scripts/questoes/saida/questoes.json: banco completo, publicado no Neon (tabela questoes) por
+  scripts/publicar_neon.py. O conteúdo pago não vai para o site.
 Uso (cmd):  python scripts\\questoes\\build.py"""
 import json, os, sys, importlib
 from collections import Counter, defaultdict

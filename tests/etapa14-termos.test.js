@@ -17,7 +17,7 @@ test("páginas legais existem, estão marcadas como rascunho e cobrem os temas e
   assert.match(termos, /7 dias/);
   assert.match(termos, /Código de Defesa do Consumidor, art\. 49/);
   assert.match(termos, /Cancelamento a qualquer tempo/);
-  for (const termo of ["E-mail", "respostas", "Resultados de simulados", "Supabase", "Neon", "Vercel", "Mercado Pago", "PROVEDOR DE IA", "art. 18", "revogar o consentimento"]) {
+  for (const termo of ["E-mail", "respostas", "Resultados de simulados", "Neon", "Vercel", "Mercado Pago", "Anthropic", "art. 18", "revogar o consentimento"]) {
     assert.ok(priv.includes(termo), "privacidade deveria citar: " + termo);
   }
 });

@@ -1,7 +1,7 @@
 """Gera as doutrinas.
 - dados/doutrinas-gratis.json: o 1º tópico de cada matéria (plano gratuito), publicado no site.
-- scripts/doutrinas/saida/doutrinas.json: todos os tópicos, publicados no Supabase (tabela doutrinas)
-  por scripts/publicar_supabase.py.
+- scripts/doutrinas/saida/doutrinas.json: todos os tópicos, publicados no Neon (tabela doutrinas)
+  por scripts/publicar_neon.py.
 Uso (cmd):  python scripts\\doutrinas\\build.py"""
 import os, sys, importlib
 AQUI = os.path.dirname(os.path.abspath(__file__))

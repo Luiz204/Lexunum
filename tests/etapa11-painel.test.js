@@ -100,7 +100,7 @@ test("botão Revisar erros filtra só as questões erradas", async () => {
   assert.strictEqual(app.w.eval("questoesFiltradas()[0].enunciado"), enun);
 });
 
-test("responder questão grava acertou no Supabase", async () => {
+test("responder questão grava acertou no banco (Neon)", async () => {
   const app = carregarApp({ usuario: USUARIO });
   await estabilizar(15);
   ir(app, "questoes");

@@ -1,20 +1,12 @@
-r"""Publica o conteúdo pago (questões e doutrinas) nas tabelas do Supabase.
+r"""Conteúdo pago (questões, doutrinas, enunciados e espelhos da prática): leitura dos builds e geração de SQL.
 
-Rode antes os build.py (eles geram scripts/*/saida/*.json). Duas formas de publicar:
-
-1) Direto pela API (recomendado). No cmd do Windows:
-     set SUPABASE_URL=https://xqlloqquxwyrrkeduzkx.supabase.co
-     set SUPABASE_SERVICE_ROLE_KEY=cole-aqui-a-chave-service_role
-     python scripts\publicar_conteudo.py
-   A chave service_role fica em Supabase > Project Settings > API Keys. Nunca coloque essa chave no
-   index.html nem no Git: ela ignora as regras de acesso (RLS).
-
-2) Gerando um arquivo SQL para colar no SQL Editor do Supabase:
+Para publicar direto no Neon, use scripts\publicar_neon.py. Este arquivo também gera um SQL para colar no
+SQL Editor do painel do Neon (útil sem a connection string). No cmd do Windows:
      python scripts\publicar_conteudo.py --sql conteudo.sql
 
 Opções: --so questoes | doutrinas | pratica_enunciados | pratica_espelhos ; --remover-antigos (apaga linhas que não existem mais no build).
 """
-import argparse, json, os, sys, urllib.error, urllib.request
+import argparse, json, os, sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 FONTES = {
@@ -55,7 +47,7 @@ def literal(v, coluna):
 
 def gerar_sql(tabelas, arquivo, remover):
     with open(arquivo, "w", encoding="utf-8", newline="\n") as f:
-        f.write("-- Gerado por scripts/publicar_supabase.py. Cole no SQL Editor do Supabase e execute.\nbegin;\n")
+        f.write("-- Gerado por scripts/publicar_conteudo.py. Cole no SQL Editor do Neon e execute.\nbegin;\n")
         for t in tabelas:
             linhas, chave, colunas = ler(t)
             sets = ", ".join(f"{c} = excluded.{c}" for c in colunas if c not in chave.split(","))
@@ -76,43 +68,11 @@ def gerar_sql(tabelas, arquivo, remover):
     print("SQL gravado em", arquivo)
 
 
-def publicar_api(tabelas, remover):
-    url = os.environ.get("SUPABASE_URL", "").rstrip("/")
-    chave_api = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "")
-    if not url or not chave_api:
-        sys.exit("Defina SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY (veja o topo deste arquivo) ou use --sql.")
-    cab = {"apikey": chave_api, "Authorization": "Bearer " + chave_api, "Content-Type": "application/json"}
-
-    def req(metodo, caminho, corpo=None, extra=None):
-        r = urllib.request.Request(url + "/rest/v1/" + caminho, method=metodo, headers={**cab, **(extra or {})},
-                                   data=None if corpo is None else json.dumps(corpo, ensure_ascii=False).encode())
-        try:
-            with urllib.request.urlopen(r, timeout=120) as resp:
-                t = resp.read().decode()
-                return json.loads(t) if t else None
-        except urllib.error.HTTPError as e:
-            sys.exit(f"Erro {e.code} em {metodo} {caminho}: {e.read().decode()[:500]}")
-
-    for t in tabelas:
-        linhas, chave, _ = ler(t)
-        for i in range(0, len(linhas), 200):
-            req("POST", f"{t}?on_conflict={chave}", linhas[i:i + 200], {"Prefer": "resolution=merge-duplicates,return=minimal"})
-        if remover:
-            existentes = req("GET", f"{t}?select={chave}")
-            novos = {tuple(str(l[c]) for c in chave.split(",")) for l in linhas}
-            for e in existentes:
-                k = tuple(str(e[c]) for c in chave.split(","))
-                if k not in novos:
-                    filtro = "&".join(f"{c}=eq.{urllib.request.quote(str(e[c]))}" for c in chave.split(","))
-                    req("DELETE", f"{t}?{filtro}")
-        print(f"{t}: {len(linhas)} linhas publicadas")
-
-
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--so", choices=list(FONTES))
-    ap.add_argument("--sql", metavar="ARQUIVO")
+    ap.add_argument("--sql", metavar="ARQUIVO", required=True)
     ap.add_argument("--remover-antigos", action="store_true")
     a = ap.parse_args()
     tabelas = [a.so] if a.so else list(FONTES)
-    gerar_sql(tabelas, a.sql, a.remover_antigos) if a.sql else publicar_api(tabelas, a.remover_antigos)
+    gerar_sql(tabelas, a.sql, a.remover_antigos)

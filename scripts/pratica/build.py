@@ -2,7 +2,7 @@ r"""Valida e gera os enunciados e espelhos da prática de 2ª fase.
 Uso (cmd):  python scripts\pratica\build.py
 Confere: soma dos itens (peça 5,00; discursiva 1,25), artigos citados no acervo
 (scripts/acervo_indice.json), pelo menos 3 enunciados por área e um espelho para cada discursiva.
-Gera scripts/pratica/saida/pratica.json, publicado no Supabase por scripts/publicar_supabase.py."""
+Gera scripts/pratica/saida/pratica.json, publicado no Neon por scripts/publicar_neon.py."""
 import json, os, re, sys
 from collections import Counter
 AQUI = os.path.dirname(os.path.abspath(__file__))

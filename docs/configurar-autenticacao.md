@@ -1,80 +1,68 @@
-# Configurar a autenticação (Supabase Auth + Google)
+# Login (Neon Auth)
 
-O código do site já está pronto para: confirmação de e-mail no cadastro, "Esqueci minha senha",
-login com Google e mensagens de erro em português. Faltam só as configurações abaixo, que ficam
-no painel do Supabase e no Google Cloud (não dá para fazer pelo código).
+O site já faz: cadastro com confirmação de e-mail por **código de 6 dígitos**, "Esqueci minha senha"
+(código por e-mail + nova senha), login com Google e mensagens de erro em português. Senha mínima: 8
+caracteres. As contas ficam no Neon (tabela `neon_auth.user`).
 
-Projeto Supabase: `xqlloqquxwyrrkeduzkx` — https://supabase.com/dashboard/project/xqlloqquxwyrrkeduzkx
+Painel: https://console.neon.tech → projeto `lex-unum` → **Auth**.
 
-## 1. URLs do site (obrigatório)
+## Já configurado
 
-Supabase → **Authentication → URL Configuration**
+- **Domínios autorizados:** `https://lexunum.vercel.app` (e `localhost` para testes). Se você passar a
+  usar um domínio próprio (ex.: `lexunum.com.br`), adicione-o em **Auth**, na seção de domínios autorizados (trusted domains),
+  senão o login responde "O login não está liberado neste endereço do site".
+- **E-mail e senha:** cadastro aberto; **verificação de e-mail obrigatória** por código (OTP); entrada
+  automática depois de confirmar.
 
-- **Site URL:** `https://lexunum.vercel.app`
-- **Redirect URLs** (adicione as duas):
-  - `https://lexunum.vercel.app/**`
-  - `http://localhost:3000/**` (só se for testar localmente)
+## 1. Remetente dos e-mails (antes de lançar)
 
-Sem isso, os links de confirmação e de redefinição de senha voltam para o endereço errado.
+Hoje os códigos saem de `auth@mail.myneon.app`, com o nome "Neon Auth". Para sair com o nome e o
+domínio do Lex Unum:
 
-## 2. Confirmação de e-mail (obrigatório)
+1. Crie uma conta num serviço de e-mail transacional com SMTP (por exemplo Resend, Brevo ou Amazon SES)
+   e verifique o seu domínio lá.
+2. Neon → **Auth**, na seção de e-mail (provedor SMTP próprio): servidor, porta, usuário, senha,
+   remetente (ex.: `nao-responda@seudominio.com.br`) e nome (`Lex Unum`).
+3. Envie um e-mail de teste pelo próprio painel e confira se o código chega (inclusive na caixa de spam).
+4. Se o painel permitir editar os modelos, deixe-os em português (ex.: assunto "Seu código do Lex Unum").
 
-Supabase → **Authentication → Sign In / Providers → Email**
+## 2. Google com credencial própria
 
-- Ative **Confirm email**.
-- Mínimo de senha: 6 caracteres (o site valida o mesmo valor).
+Hoje o botão "Continuar com Google" usa uma credencial compartilhada do Neon (funciona, mas a tela do
+Google mostra o Neon). Para mostrar "Lex Unum":
 
-Supabase → **Authentication → Emails → Templates**: traduza os modelos. Sugestões:
+1. Google Cloud → https://console.cloud.google.com/ → crie um projeto ("Lex Unum").
+2. **APIs e serviços → Tela de consentimento OAuth**: tipo **Externo**; nome `Lex Unum`; e-mail de
+   suporte; links `https://lexunum.vercel.app`, `https://lexunum.vercel.app/privacidade.html` e
+   `https://lexunum.vercel.app/termos.html`; escopos `email`, `profile`, `openid`; publique o app.
+3. **Credenciais → Criar credenciais → ID do cliente OAuth → Aplicativo da Web**:
+   - URI de redirecionamento autorizado: copie o que o Neon mostra em **Auth**, na configuração do provedor
+     Google (fica no domínio `...neonauth...neon.tech`).
+4. No Neon, troque o Google de "shared" para as suas credenciais (Client ID e Client Secret). O segredo
+   fica só no Neon: nunca no `index.html`.
 
-| Modelo | Assunto | Corpo (mantenha o `{{ .ConfirmationURL }}`) |
-|---|---|---|
-| Confirm signup | Confirme seu cadastro no Lex Unum | `<p>Olá! Clique para confirmar seu e-mail e começar a estudar:</p><p><a href="{{ .ConfirmationURL }}">Confirmar meu e-mail</a></p>` |
-| Reset password | Redefinição de senha do Lex Unum | `<p>Recebemos um pedido para trocar sua senha. Se foi você, clique abaixo:</p><p><a href="{{ .ConfirmationURL }}">Criar nova senha</a></p><p>Se não foi você, ignore este e-mail.</p>` |
+## 3. Testar (depois do deploy)
 
-O servidor de e-mail padrão do Supabase tem limite baixo (poucos e-mails por hora). Antes de
-lançar, configure um SMTP próprio em **Authentication → Emails → SMTP Settings** (por exemplo
-Resend, Amazon SES ou Brevo).
+1. https://lexunum.vercel.app → **Entrar → Não tem conta? Criar conta** → aceite os termos → **Criar conta**.
+2. Chega um código por e-mail; digite-o. Você entra na conta (o nome aparece no canto superior direito).
+3. **Sair** e **Entrar** de novo com a senha. Recarregue a página: continua conectado.
+4. **Esqueci minha senha**: chega um código; digite-o com a nova senha; entre com ela.
+5. **Continuar com Google**: escolha a conta e volte ao site já conectado.
+6. Repita no Safari do iPhone.
+7. Neon → **Auth → Users**: as contas aparecem lá.
 
-## 3. Login com Google — passo a passo [DECISÃO do dono]
+## Como funciona no código
 
-### 3.1 No Google Cloud
+- `index.html` (bloco "Conta (Neon Auth)") chama `/api/auth/<rota>`; `api/_lib/proxy-auth.mjs` repassa
+  para o Neon Auth só as rotas usadas pelo site e devolve o cookie de sessão como cookie do próprio site.
+- O site pega o token (JWT de 15 min) em `get-session` e o usa na Data API e nas funções `/api`.
+- Na volta do Google, a URL traz `neon_auth_session_verifier`; o site troca esse verificador pela
+  sessão e limpa a URL.
+- O aceite dos termos marcado no cadastro é gravado na tabela `perfis` no primeiro login. Contas sem
+  aceite registrado (ex.: criadas pelo Google na tela de entrar) veem o pedido de aceite.
 
-1. Acesse https://console.cloud.google.com/ e crie um projeto (ex.: "Lex Unum").
-2. **APIs e serviços → Tela de consentimento OAuth**:
-   - Tipo de usuário: **Externo**.
-   - Nome do app: `Lex Unum`; e-mail de suporte: o seu.
-   - Domínios autorizados: `vercel.app` e `supabase.co` (e o seu domínio próprio, se tiver).
-   - Links: página inicial `https://lexunum.vercel.app`, política de privacidade
-     `https://lexunum.vercel.app/privacidade.html`, termos `https://lexunum.vercel.app/termos.html`.
-   - Escopos: só `email`, `profile` e `openid` (não precisam de verificação do Google).
-   - Publique o app (**Publicar aplicativo**) para sair do modo de teste.
-3. **APIs e serviços → Credenciais → Criar credenciais → ID do cliente OAuth**:
-   - Tipo: **Aplicativo da Web**.
-   - Origens JavaScript autorizadas: `https://lexunum.vercel.app`
-   - URIs de redirecionamento autorizados:
-     `https://xqlloqquxwyrrkeduzkx.supabase.co/auth/v1/callback`
-4. Copie o **ID do cliente** e a **Chave secreta do cliente**.
+## Conferência rápida
 
-### 3.2 No Supabase
-
-Supabase → **Authentication → Sign In / Providers → Google**
-
-- Ative o Google.
-- Cole o **Client ID** e o **Client Secret**. A chave secreta fica só no Supabase: **nunca** no `index.html`.
-- Salve.
-
-### 3.3 Testar
-
-1. Abra https://lexunum.vercel.app, clique em **Entrar → Continuar com Google**.
-2. Escolha a conta; você volta ao site já conectado (o nome aparece no canto superior direito).
-3. No Supabase → **Authentication → Users** o usuário aparece com o provedor `google`.
-
-Enquanto o Google não estiver configurado, o botão mostra a mensagem
-"O login com Google ainda não está disponível. Use e-mail e senha."
-
-## 4. Conferência rápida
-
-- [ ] Site URL e Redirect URLs configurados
-- [ ] Confirm email ativado e modelos traduzidos
-- [ ] SMTP próprio configurado
-- [ ] Google: credencial criada, provedor ativado no Supabase, login testado
+- [ ] Remetente próprio configurado e código chegando
+- [ ] Google com credencial própria (opcional, recomendado)
+- [ ] Cadastro, login, recuperação de senha e Google testados no computador e no iPhone

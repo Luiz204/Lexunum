@@ -1,4 +1,4 @@
-// Harness de testes headless do Lex Unum: carrega o index.html no jsdom com Supabase, Neon e pdf.js simulados.
+// Harness de testes headless do Lex Unum: carrega o index.html no jsdom com Neon (Data API pelo cliente supabase-js, Neon Auth, /api) e pdf.js simulados.
 const fs = require("fs");
 const path = require("path");
 const { JSDOM } = require("jsdom");

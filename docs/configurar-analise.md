@@ -49,4 +49,4 @@ Todos os eventos levam também a propriedade `plano` (gratuito, estudante ou oab
 - **Retenção:** pessoas com `questao_respondida` em semanas seguidas.
 
 `assinatura_ativa` é registrado no navegador, na volta do pagamento. Para números financeiros
-exatos, use a tabela `assinaturas` do Supabase como fonte da verdade.
+exatos, use a tabela `assinaturas` do Neon como fonte da verdade.

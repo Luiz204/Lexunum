@@ -43,7 +43,7 @@ test("index.html ficou abaixo de 250 KB", () => {
   assert.ok(kb < 250, `index.html tem ${kb.toFixed(0)} KB`);
 });
 
-test("plano gratuito carrega só a amostra; plano pago carrega o banco do Supabase", async () => {
+test("plano gratuito carrega só a amostra; plano pago carrega o banco do Neon", async () => {
   const anon = carregarApp();
   ir(anon, "questoes");
   await estabilizar(15);
@@ -104,7 +104,7 @@ test("logado no gratuito: a cota vem do servidor (rpc consumir_cota)", async () 
   assert.strictEqual($(app, "limiteModal").hidden, false);
 });
 
-test("doutrinas: gratuito vê o 1º tópico e um convite; pago carrega todos do Supabase", async () => {
+test("doutrinas: gratuito vê o 1º tópico e um convite; pago carrega todos do Neon", async () => {
   const app = carregarApp();
   ir(app, "doutrinas");
   await estabilizar(15);
