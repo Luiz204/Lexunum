@@ -86,7 +86,7 @@ python scripts\questoes\build.py
 python scripts\doutrinas\build.py
 python scripts\pecas\build.py
 python scripts\questoes\gerar_revisao.py
-python scripts\praticauild.py
+python scripts\pratica\build.py
 ```
 
 Toda questão precisa de um **tema** da lista fechada da matéria (`scripts/questoes/temas.py`); a atribuição fica em
