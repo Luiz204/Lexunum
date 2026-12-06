@@ -26,7 +26,7 @@ identificadas só pelo id da conta (nunca pelo e-mail).
 |---|---|---|
 | `cadastro` | Conta criada (e-mail ou Google) | `metodo` |
 | `login` | Login feito | `metodo` |
-| `questao_respondida` | Resposta no banco de questões ou no treino | `materia`, `nivel`, `acertou`, `origem` |
+| `questao_respondida` | Resposta no banco, no treino, na revisão ou na demonstração da página inicial | `materia`, `nivel`, `acertou`, `origem` |
 | `simulado_iniciado` | Início de simulado | `modo` (oab, demo, erros, treino), `questoes` |
 | `simulado_concluido` | Fim de simulado | `modo`, `acertos`, `total`, `tempo` |
 | `limite_atingido` | Aviso de limite do plano gratuito | `recurso` |
@@ -35,12 +35,16 @@ identificadas só pelo id da conta (nunca pelo e-mail).
 | `assinatura_ativa` | Pagamento confirmado na volta do Mercado Pago | `plano`, `status` |
 | `assinatura_cancelada` | Cancelamento em Minha assinatura | `plano`, `reembolso` |
 | `$pageview` | Troca de tela | `tela` |
+| `cta_simulado_gratis` | Clique em "Fazer simulado grátis" na página inicial | — |
+| `correcao_enviada` / `correcao_concluida` | Peça ou discursiva enviada e corrigida pela IA | `tipo`, `enunciado`, `nota` |
+| `plano_estudo_gerado` | Agenda do plano de estudo montada | `horas_dia`, `dias` |
 
 Todos os eventos levam também a propriedade `plano` (gratuito, estudante ou oab).
 
 ## Funis sugeridos
 
-- **Aquisição:** `$pageview` → `simulado_iniciado` (demo) → `simulado_concluido` → `cadastro`.
+- **Aquisição:** `$pageview` → `cta_simulado_gratis` → `simulado_iniciado` (demo) → `simulado_concluido` → `cadastro`.
+- **Valor do plano OAB:** `assinatura_ativa` → `correcao_concluida` / `plano_estudo_gerado` nas primeiras semanas.
 - **Conversão:** `limite_atingido` → `planos_visto` → `checkout_iniciado` → `assinatura_ativa`.
 - **Retenção:** pessoas com `questao_respondida` em semanas seguidas.
 

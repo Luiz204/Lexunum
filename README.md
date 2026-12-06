@@ -11,6 +11,11 @@ Da faculdade à aprovação na OAB, sem trocar de plataforma. Publicado em https
   Direito Financeiro), com explicação de cada alternativa, e questões discursivas de 2ª fase. Importação por PDF ou JSON.
 - **Simulado OAB** — 80 questões na distribuição da FGV, 5 horas, nota de corte de 40, resultado por matéria,
   revisão e refazer só os erros. Demonstração de 20 questões sem login. Treino por nível.
+- **Caderno de erros** — toda questão errada volta para revisão em 1, 7 e 30 dias (tela Revisar hoje).
+- **Desempenho por tema** — acerto por tema, evolução semanal e a estimativa "Hoje você faria X de 80".
+- **Correção de peças por IA** (plano OAB) — 21 enunciados de 2ª fase em 7 áreas e as discursivas, com espelho de
+  correção no estilo FGV, nota por item e fundamentos que faltaram; 10 por mês.
+- **Plano de estudo** (plano OAB) — agenda semanal até a data da prova, com peso pela distribuição e pelo desempenho.
 - **Planos** — Gratuito, Estudante e OAB, com assinatura pelo Mercado Pago (Pix e cartão).
 - **Notícias do Direito** — manchetes de Migalhas, Conjur, JOTA, STF e STJ.
 
@@ -24,8 +29,11 @@ Da faculdade à aprovação na OAB, sem trocar de plataforma. Publicado em https
 | Questões de 1ª fase | 10/dia (amostra) | ilimitadas | ilimitadas |
 | Simulado oficial (80 questões) | 1 de demonstração | 1/mês | ilimitados |
 | Peças | ver o modelo | ver e copiar | ver e copiar |
+| Correção de peça e discursiva por IA | não | não | 10/mês |
+| Plano de estudo | não | não | sim |
+| Caderno de erros, desempenho por tema | sim | sim | sim |
 
-O conteúdo pago **não está no código do site**. O `index.html` (238 KB) só traz o código; a amostra
+O conteúdo pago **não está no código do site**. O `index.html` (cerca de 220 KB) só traz o código; a amostra
 grátis fica em `dados/` e o conteúdo completo fica nas tabelas `questoes` e `doutrinas` do Supabase,
 liberadas pelas regras de acesso (RLS) para quem tem plano vigente. As cotas do plano gratuito são
 contadas no servidor (`consumir_cota`).
@@ -37,6 +45,9 @@ R$ 119 por 6 meses. Ficam em `PLANOS` (`index.html`) e `PRECOS` (`supabase/funct
 
 ```
 index.html                 aplicação (JavaScript puro, sem build; navegação por state.view)
+estilos.css                estilos do index.html
+js/                        telas carregadas sob demanda (plano-estudo.js)
+og-imagem.png              imagem de compartilhamento (Open Graph)
 dados/                     conteúdo grátis carregado sob demanda (amostra de questões, 1º tópico das doutrinas, peças)
 termos.html, privacidade.html, legal.css   Termos de uso e Política de privacidade (rascunhos)
 api/noticias.js            função serverless da Vercel: RSS do Google Notícias com cache de 30 min
@@ -75,7 +86,12 @@ python scripts\questoes\build.py
 python scripts\doutrinas\build.py
 python scripts\pecas\build.py
 python scripts\questoes\gerar_revisao.py
+python scripts\praticauild.py
 ```
+
+Toda questão precisa de um **tema** da lista fechada da matéria (`scripts/questoes/temas.py`); a atribuição fica em
+`scripts/questoes/temas_atribuidos.json`. Para questões novas, rode `python scripts\questoes\sugerir_temas.py` e
+revise as sugestões. Enunciados e espelhos da correção por IA ficam em `scripts/pratica/enunciados.py`.
 
 - `exportar_indice.py` baixa do Neon o índice de leis e artigos usado pelo validador.
 - `validar.py` confere estrutura, gabarito, duplicatas e se os artigos citados existem no acervo.
@@ -113,8 +129,9 @@ A importação é idempotente. Não commite a connection string.
 
 - Autenticação por e-mail e senha (com confirmação), redefinição de senha e Google.
 - Tabelas: `respostas_usuario`, `resultados_simulado`, `questoes_importadas`, `perfis`, `assinaturas`,
-  `eventos_pagamento`, `uso_cotas`, `questoes`, `doutrinas`.
-- Edge Functions: `peca-assistant` (IA das peças), `mp-assinar`, `mp-webhook`, `mp-cancelar`.
+  `eventos_pagamento`, `uso_cotas`, `questoes`, `doutrinas`, `pratica_enunciados`, `pratica_espelhos`, `correcoes`,
+  `revisoes`, `planos_estudo`.
+- Edge Functions: `peca-assistant` (IA das peças), `mp-assinar`, `mp-webhook`, `mp-cancelar`, `corrigir-peca`.
 - A chave usada no front-end é a **publicável**. Segredos (Mercado Pago, IA, service_role) ficam só nas
   variáveis de ambiente do Supabase.
 
@@ -124,9 +141,12 @@ A importação é idempotente. Não commite a connection string.
 2. Autenticação: URLs, confirmação de e-mail, SMTP e Google OAuth — `docs/configurar-autenticacao.md`.
 3. Mercado Pago: aplicação, webhook, segredos e teste no sandbox — `docs/configurar-pagamentos.md`.
 4. PostHog: chave pública em `ANALISE` — `docs/configurar-analise.md`.
-5. Revisar por advogado `termos.html` e `privacidade.html` e preencher os campos destacados.
-6. Revisão jurídica das questões: `scripts/questoes/revisao.csv`.
-7. Segurança: rodar a consulta de diagnóstico — `docs/seguranca-supabase.md`.
+5. Correção por IA: chave da Anthropic como segredo e publicação da função — `docs/configurar-correcao-ia.md`.
+6. Página inicial: data do próximo Exame em `PROXIMA_PROVA` (contagem regressiva) e, quando houver, depoimentos
+   reais e autorizados em `DEPOIMENTOS`.
+7. Revisar por advogado `termos.html` e `privacidade.html` e preencher os campos destacados.
+8. Revisão jurídica das questões e dos espelhos de correção: `scripts/questoes/revisao.csv`.
+9. Segurança: rodar a consulta de diagnóstico — `docs/seguranca-supabase.md`.
 
 ---
 
