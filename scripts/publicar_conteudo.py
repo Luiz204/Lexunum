@@ -5,12 +5,12 @@ Rode antes os build.py (eles geram scripts/*/saida/*.json). Duas formas de publi
 1) Direto pela API (recomendado). No cmd do Windows:
      set SUPABASE_URL=https://xqlloqquxwyrrkeduzkx.supabase.co
      set SUPABASE_SERVICE_ROLE_KEY=cole-aqui-a-chave-service_role
-     python scripts\publicar_supabase.py
+     python scripts\publicar_conteudo.py
    A chave service_role fica em Supabase > Project Settings > API Keys. Nunca coloque essa chave no
    index.html nem no Git: ela ignora as regras de acesso (RLS).
 
 2) Gerando um arquivo SQL para colar no SQL Editor do Supabase:
-     python scripts\publicar_supabase.py --sql conteudo.sql
+     python scripts\publicar_conteudo.py --sql conteudo.sql
 
 Opções: --so questoes | doutrinas | pratica_enunciados | pratica_espelhos ; --remover-antigos (apaga linhas que não existem mais no build).
 """
