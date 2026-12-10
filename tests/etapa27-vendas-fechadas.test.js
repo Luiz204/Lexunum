@@ -16,7 +16,7 @@ test("vendas fechadas: página inicial e Planos mostram 'Em breve' e nenhum bot�
   await estabilizar();
   assert.strictEqual(botoesDeVenda($(app, "lpPlanosLista")), 0);
   assert.match($(app, "lpPlanosLista").textContent, /Em breve/);
-  assert.match($(app, "lpPlanosLista").textContent, /Começar grátis/);
+  assert.doesNotMatch($(app, "lpPlanosLista").textContent, /Gratuito/);
   ir(app, "planos");
   await estabilizar();
   assert.strictEqual(botoesDeVenda($(app, "viewRoot")), 0);

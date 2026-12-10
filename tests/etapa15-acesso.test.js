@@ -156,7 +156,7 @@ test("página Planos: comparação, preços e oferta de 7 dias", async () => {
   const app = carregarApp();
   ir(app, "planos");
   const t = texto(app);
-  for (const s of ["Gratuito", "Estudante", "OAB", "R$ 19,90/mês", "R$ 149/ano", "R$ 39,90/mês", "R$ 119 por 6 meses", "Experimentar 7 dias grátis", "20 consultas/dia", "art. 49"]) assert.ok(t.includes(s), s);
+  for (const s of ["Estudante", "OAB", "R$ 19,90/mês", "R$ 149/ano", "R$ 39,90/mês", "R$ 238/ano", "Experimentar 7 dias grátis", "Jurisprudência ilimitada", "art. 49"]) assert.ok(t.includes(s), s);
   assert.strictEqual(app.doc.querySelectorAll("[data-assinar]").length, 5);
 });
 

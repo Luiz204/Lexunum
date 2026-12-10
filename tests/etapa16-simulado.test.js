@@ -181,6 +181,27 @@ test("prova em andamento sobrevive a recarregar a página", async () => {
   assert.ok(app2.doc.querySelector(".q-opt.marcada"));
 });
 
+test("treino por nível no estilo OAB: 80 questões, 5 horas, corte 40 e tempo esgotado finaliza", async () => {
+  const app0 = carregarApp();
+  const app = carregarApp({ usuario: USUARIO, db: { assinaturas: [OAB], questoes: bancoCompleto(app0) }, rpc: cotaOk });
+  await estabilizar(15);
+  ir(app, "simulado");
+  await estabilizar(15);
+  clicar(app.w, $(app, "simTreino"));
+  assert.match($(app, "iniciarSimulado").textContent, /80 questões · 5h · corte 40/);
+  clicar(app.w, $(app, "iniciarSimulado"));
+  assert.strictEqual(app.w.eval("state.simuladoQuestoes.length"), 80);
+  assert.strictEqual(app.w.eval("state.simuladoDuracao"), 5 * 3600);
+  assert.strictEqual($(app, "timerLabel").textContent, "5:00:00");
+  clicar(app.w, app.doc.querySelector("#simOpt0"));
+  app.w.eval("state.simuladoTempo = state.simuladoDuracao - 1");
+  await new Promise((r) => setTimeout(r, 1200));
+  assert.match(texto(app), /1\/80/);
+  assert.match(texto(app), /tempo esgotado, 79 sem resposta/);
+  assert.match(texto(app), /Faltaram 39 acertos para a nota de corte de 40/);
+  assert.strictEqual(app.w.eval("corteTreino(20)"), 10);
+});
+
 test("treino por nível continua funcionando", async () => {
   const app = carregarApp();
   ir(app, "simulado");

@@ -7,7 +7,7 @@ export const PRECOS = {
   estudante_mensal: { plano: "estudante", valor: 19.9, meses: 1, tipo: "recorrente", titulo: "Lex Unum — Plano Estudante (mensal)" },
   estudante_anual: { plano: "estudante", valor: 149, meses: 12, tipo: "avulsa", titulo: "Lex Unum — Plano Estudante (12 meses)" },
   oab_mensal: { plano: "oab", valor: 39.9, meses: 1, tipo: "recorrente", titulo: "Lex Unum — Plano OAB (mensal)", teste_dias: 7 },
-  oab_semestral: { plano: "oab", valor: 119, meses: 6, tipo: "avulsa", titulo: "Lex Unum — Plano OAB (6 meses)" },
+  oab_anual: { plano: "oab", valor: 238, meses: 12, tipo: "avulsa", titulo: "Lex Unum — Plano OAB (12 meses)" },
 };
 
 export const DIAS_ARREPENDIMENTO = 7; // CDC, art. 49
@@ -78,7 +78,7 @@ export function estadoDePreapproval(pre, atual, agora = Date.now()) {
   }
 }
 
-/* Pagamento único (Checkout Pro: Pix ou cartão) do plano semestral/anual. */
+/* Pagamento único (Checkout Pro: Pix ou cartão) do plano anual. */
 export function estadoDePagamentoAvulso(pag, atual, agora = Date.now()) {
   const ref = lerReferencia(pag.external_reference);
   if (!ref) throw new Error("external_reference inválida: " + pag.external_reference);

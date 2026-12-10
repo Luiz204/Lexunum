@@ -337,6 +337,7 @@ const state = {
   simuladoIndex: 0,
   simuladoRespostas: [],
   simuladoTempo: 0,
+  simuladoDuracao: 0,
   simuladoTimerId: null,
   questoesImportadas: [],
   usuario: null,
@@ -2610,7 +2611,7 @@ function renderEscolhaSimulado(){
       </div>
       <div class="sim-modo">
         <h2>Treino por nível</h2>
-        <p>Questões do banco por nível de dificuldade, com o tempo correndo e sugestão do próximo nível.</p>
+        <p>No formato da prova: até 80 questões do nível escolhido, 5 horas e nota de corte de ${CORTE_OAB} acertos, com sugestão do próximo nível.</p>
         <button class="btn ghost" id="simTreino">Treinar por nível</button>
       </div>
     </div>
@@ -2631,6 +2632,7 @@ function renderTreinoConfig(){
     {id:"dificil", nome:"Difícil"}
   ];
   const filtradas = questoesPorNivel(state.simuladoNivel);
+  const qtd = Math.min(filtradas.length, TREINO_QUESTOES);
   return `
     <h2 class="dt-h2" id="treinoTitulo">Treino por nível</h2>
     <div class="code-tabs">
@@ -2638,19 +2640,24 @@ function renderTreinoConfig(){
     </div>
     <div class="panel" style="max-width:520px;">
       <h2>Configurar simulado</h2>
-      <p style="font-size:13.5px; color:var(--text-soft); margin-bottom:18px;">Ao final, você verá sua nota e o comentário de cada alternativa.</p>
-      <button class="btn primary" id="iniciarSimulado" ${filtradas.length===0?'disabled':''}>Iniciar simulado (${filtradas.length} questões · ${filtradas.length*1.5|0} min)</button>
+      <p style="font-size:13.5px; color:var(--text-soft); margin-bottom:18px;">Estilo OAB: ${TREINO_QUESTOES} questões em 5 horas, e você precisa acertar ${CORTE_OAB}. Se o nível tiver menos questões, o tempo e a nota de corte são proporcionais. Ao final, você verá sua nota e o comentário de cada alternativa.</p>
+      <button class="btn primary" id="iniciarSimulado" ${filtradas.length===0?'disabled':''}>Iniciar simulado (${qtd} questões · ${formatarDuracao(duracaoTreino(qtd))} · corte ${corteTreino(qtd)})</button>
       ${filtradas.length===0 ? `<p style="font-size:12.5px; color:var(--burgundy); margin-top:10px;">Nenhuma questão cadastrada nesse nível ainda.</p>` : ""}
     </div>
   `;
 }
+/* Treino por nível no estilo OAB: 80 questões, 5 horas, corte de 40 (proporcional se o nível tiver menos questões). */
+const TREINO_QUESTOES = 80;
+function duracaoTreino(n){ return Math.round(DURACAO_OAB * n / TREINO_QUESTOES); }
+function corteTreino(n){ return n >= TREINO_QUESTOES ? CORTE_OAB : Math.ceil(n * CORTE_OAB / TREINO_QUESTOES); }
+function formatarDuracao(seg){ const h = Math.floor(seg/3600), m = Math.round(seg%3600/60); return h ? (m ? `${h}h${String(m).padStart(2,"0")}` : `${h}h`) : `${m} min`; }
 function renderSimuladoAtivo(){
   if(state.simuladoIndex >= state.simuladoQuestoes.length) return renderResultadoSimulado();
   const q = state.simuladoQuestoes[state.simuladoIndex];
   return `
     <div class="quiz-toolbar">
       <span style="font-size:13.5px; color:var(--text-soft);">Questão ${state.simuladoIndex+1} de ${state.simuladoQuestoes.length}</span>
-      <div class="timer-pill" id="timerPill" style="display:inline-flex;">⏱ <span id="timerLabel">00:00</span></div>
+      <div class="timer-pill" id="timerPill" style="display:inline-flex;">⏱ <span id="timerLabel">${formatarTempo(state.simuladoDuracao - state.simuladoTempo)}</span></div>
     </div>
     <div class="q-card">
       <div class="q-meta">${q.materia} · 1ª FASE</div>
@@ -2667,7 +2674,8 @@ function renderResultadoSimulado(){
   clearInterval(state.simuladoTimerId);
   const acertos = state.simuladoRespostas.filter(r=>r.correta).length;
   const total = state.simuladoQuestoes.length;
-  const min = Math.floor(state.simuladoTempo/60), sec = state.simuladoTempo%60;
+  const corte = corteTreino(total);
+  const respondidas = state.simuladoRespostas.length;
   if(state.usuario && !state._resultadoSalvo){
     state._resultadoSalvo = true;
     salvarResultadoSimulado(acertos, total, state.simuladoTempo, { modo:"treino" });
@@ -2676,7 +2684,8 @@ function renderResultadoSimulado(){
   return `
     <div class="result-panel">
       <div class="score">${acertos}/${total}</div>
-      <div class="score-label">questões corretas · tempo total ${String(min).padStart(2,'0')}:${String(sec).padStart(2,'0')}</div>
+      <div class="score-label">questões corretas · tempo total ${formatarTempo(state.simuladoTempo)}${respondidas < total ? ` · tempo esgotado, ${total - respondidas} sem resposta` : ""}</div>
+      <p style="margin-top:12px;">${acertos >= corte ? `Você atingiu a nota de corte de ${corte} acertos.` : `Faltaram ${corte - acertos} acertos para a nota de corte de ${corte}.`}</p>
       <button class="btn primary" id="revisarSimulado" style="margin-top:22px;">Revisar respostas comentadas</button>
       <button class="btn ghost" id="novoSimulado" style="margin-top:22px; margin-left:10px;">Configurar novo simulado</button>
     </div>
@@ -2725,20 +2734,25 @@ function attachSimuladoEvents(){
   const iniciarComNivel = (nivel)=>{
     state.simuladoNivel = nivel;
     state.simuladoAtivo = true;
-    state.simuladoQuestoes = embaralhar(questoesPorNivel(nivel));
+    state.simuladoQuestoes = embaralhar(questoesPorNivel(nivel)).slice(0, TREINO_QUESTOES);
+    state.simuladoDuracao = duracaoTreino(state.simuladoQuestoes.length);
     state.simuladoIndex = 0;
     state.simuladoRespostas = [];
     state.simuladoTempo = 0;
     state._resultadoSalvo = false;
     rastrear("simulado_iniciado", { modo:"treino", nivel, questoes: state.simuladoQuestoes.length });
+    clearInterval(state.simuladoTimerId);
     render();
     state.simuladoTimerId = setInterval(()=>{
       state.simuladoTempo++;
-      const lbl = document.getElementById("timerLabel");
-      if(lbl){
-        const m = Math.floor(state.simuladoTempo/60), s = state.simuladoTempo%60;
-        lbl.textContent = String(m).padStart(2,'0')+":"+String(s).padStart(2,'0');
+      if(state.simuladoTempo >= state.simuladoDuracao){
+        clearInterval(state.simuladoTimerId);
+        state.simuladoIndex = state.simuladoQuestoes.length; // tempo esgotado: as que faltam contam como erradas
+        if(state.view === "simulado") render();
+        return;
       }
+      const lbl = document.getElementById("timerLabel");
+      if(lbl) lbl.textContent = formatarTempo(state.simuladoDuracao - state.simuladoTempo);
     },1000);
   };
 
@@ -2787,26 +2801,27 @@ function attachSimuladoEvents(){
 /* ============================= PLANOS ============================= */
 /* Preços A CONFIRMAR com o dono antes de divulgar — edite só aqui. */
 const PRECOS_A_CONFIRMAR = true;
+/* Só os planos pagos aparecem nas vitrines; o acesso gratuito continua existindo (planoAtual() === "gratuito")
+   e o que ele oferece está incluído no Estudante e no OAB. */
 const PLANOS = [
-  {id:"gratuito", nome:"Gratuito", precos:[], destaque:false},
   {id:"estudante", nome:"Estudante", precos:[{id:"estudante_mensal", rotulo:"R$ 19,90/mês", valor:19.90, meses:1}, {id:"estudante_anual", rotulo:"R$ 149/ano", valor:149, meses:12}], destaque:false},
-  {id:"oab", nome:"OAB", precos:[{id:"oab_mensal", rotulo:"R$ 39,90/mês", valor:39.90, meses:1}, {id:"oab_semestral", rotulo:"R$ 119 por 6 meses", valor:119, meses:6}], destaque:true}
+  {id:"oab", nome:"OAB", precos:[{id:"oab_mensal", rotulo:"R$ 39,90/mês", valor:39.90, meses:1}, {id:"oab_anual", rotulo:"R$ 238/ano", valor:238, meses:12}], destaque:true}
 ];
 const RECURSOS_PLANOS = [
-  ["Vade Mecum e busca", "livre", "livre", "livre"],
-  ["Jurisprudência", "20 consultas/dia", "ilimitada", "ilimitada"],
-  ["Doutrinas", "1º tópico de cada matéria", "todas", "todas"],
-  ["Questões de 1ª fase", "10/dia", "ilimitadas", "ilimitadas"],
-  ["Simulado oficial (80 questões)", "1 de demonstração", "1/mês", "ilimitados"],
-  ["Peças processuais", "ver o modelo", "ver e copiar", "ver e copiar"],
-  ["Correção de peça e discursiva por IA", "—", "—", "10 por mês"],
-  ["Plano de estudo com agenda semanal", "—", "—", "sim"],
-  ["Caderno de erros e revisão espaçada", "sim", "sim", "sim"],
-  ["Desempenho por tema e estimativa da prova", "sim", "sim", "sim"]
+  ["Vade Mecum e busca", "livre", "livre"],
+  ["Jurisprudência", "ilimitada", "ilimitada"],
+  ["Doutrinas", "todas", "todas"],
+  ["Questões de 1ª fase", "ilimitadas", "ilimitadas"],
+  ["Simulado oficial (80 questões)", "1/mês", "ilimitados"],
+  ["Simulado de demonstração e treino por nível", "sim", "sim"],
+  ["Peças processuais", "ver e copiar", "ver e copiar"],
+  ["Correção de peça e discursiva por IA", "—", "10 por mês"],
+  ["Plano de estudo com agenda semanal", "—", "sim"],
+  ["Caderno de erros e revisão espaçada", "sim", "sim"],
+  ["Desempenho por tema e estimativa da prova", "sim", "sim"]
 ];
 const RESUMO_PLANOS = {
-  gratuito: ["Vade Mecum e busca livres", "20 consultas de jurisprudência por dia", "1º tópico de doutrina de cada matéria", "10 questões por dia", "Simulado de demonstração", "Ver os modelos de peças"],
-  estudante: ["Tudo do gratuito, sem limites diários", "Banco completo de questões", "Todas as doutrinas", "1 simulado oficial (80 questões) por mês", "Ver e copiar os modelos de peças"],
+  estudante: ["Vade Mecum e busca livres", "Jurisprudência ilimitada", "Todas as doutrinas", "Banco completo de questões, sem limite diário", "1 simulado oficial (80 questões) por mês", "Simulado de demonstração e treino por nível", "Ver e copiar os modelos de peças", "Caderno de erros e desempenho por tema"],
   oab: ["Tudo do Estudante", "Simulados oficiais ilimitados", "Correção de peças e discursivas por IA (10 por mês)", "Plano de estudo com agenda até a prova"]
 };
 function renderPlanos(){
@@ -2824,8 +2839,7 @@ function renderPlanos(){
           <h2>${esc(p.nome)} ${p.id===atual ? `<span class="selo-atual">seu plano</span>` : ""}</h2>
           <div class="preco">${p.precos.length ? p.precos.map(x=>esc(x.rotulo)).join(" <span class='nota'>ou</span> ") : "R$ 0"}</div>
           <ul>${RESUMO_PLANOS[p.id].map(r=>`<li>${esc(r)}</li>`).join("")}</ul>
-          ${p.id==="gratuito" ? `<p class="nota">Sem cartão. ${state.usuario ? "" : "Crie sua conta para salvar seu progresso."}</p>` :
-            p.id===atual ? `<button class="btn ghost" data-ir="assinatura">Minha assinatura</button>` :
+          ${p.id===atual ? `<button class="btn ghost" data-ir="assinatura">Minha assinatura</button>` :
             !VENDAS_ABERTAS ? `<p class="nota em-breve">Em breve</p>` :
             `${p.id==="oab" && podeTestar ? `<button class="btn primary" data-assinar="oab_mensal" data-teste="1">Experimentar 7 dias grátis</button>` : ""}
              ${p.precos.map(x=>`<button class="btn ${p.id==="oab" && podeTestar ? "ghost" : "primary"}" data-assinar="${x.id}">Assinar · ${esc(x.rotulo)}</button>`).join("")}
@@ -3293,8 +3307,7 @@ function renderLandingPlanos(){
       <h3>${esc(p.nome)}</h3>
       <div class="lp-preco">${p.precos.length ? p.precos.map(x=>esc(x.rotulo)).join("<br><small>ou</small> ") : "R$ 0"}</div>
       <ul>${RESUMO_PLANOS[p.id].map(r=>`<li>${esc(r)}</li>`).join("")}</ul>
-      ${p.id === "gratuito" ? `<button class="alt" data-lp="simulado" type="button">Começar grátis</button>`
-        : !VENDAS_ABERTAS ? `<p class="lp-em-breve">Em breve</p>`
+      ${!VENDAS_ABERTAS ? `<p class="lp-em-breve">Em breve</p>`
         : p.id === "oab" ? `<button class="go" data-lp-assinar="oab_mensal" data-teste="1" type="button">Experimentar 7 dias grátis</button>`
         : `<button class="alt" data-lp-assinar="${esc(p.precos[0].id)}" type="button">Assinar o ${esc(p.nome)}</button>`}
     </div>`).join("") + (!VENDAS_ABERTAS ? `<p class="lp-nota">${esc(TEXTO_EM_BREVE)}</p>` : PRECOS_A_CONFIRMAR ? `<p class="lp-nota">Preços em revisão: podem mudar antes do lançamento.</p>` : "");

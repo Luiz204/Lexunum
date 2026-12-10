@@ -79,22 +79,22 @@ test("cobrança recorrente aprovada é idempotente e registra o primeiro pagamen
   assert.ok(deps.estado.linha.primeiro_pagamento_em);
 });
 
-test("pagamento avulso (Pix) do semestral soma 6 meses e não duplica no reenvio", async () => {
+test("pagamento avulso (Pix) do anual soma 12 meses e não duplica no reenvio", async () => {
   const { processarNotificacao } = await nucleo();
-  const objs = { "/v1/payments/55": { id: 55, status: "approved", external_reference: `${U}:oab_semestral`, date_approved: new Date(AGORA).toISOString() } };
+  const objs = { "/v1/payments/55": { id: 55, status: "approved", external_reference: `${U}:oab_anual`, date_approved: new Date(AGORA).toISOString() } };
   const deps = fakeDeps(objs);
   await processarNotificacao({ tipo: "payment", dataId: "55" }, deps);
   await processarNotificacao({ tipo: "payment", dataId: "55" }, deps);
   const fim = new Date(deps.estado.linha.periodo_fim);
   assert.strictEqual(deps.estado.salvos, 1);
-  assert.strictEqual(fim.toISOString().slice(0, 10), "2027-06-10");
+  assert.strictEqual(fim.toISOString().slice(0, 10), "2027-12-10");
   assert.strictEqual(deps.estado.linha.status, "ativa");
 });
 
 test("estorno do pagamento avulso encerra o acesso", async () => {
   const { processarNotificacao } = await nucleo();
-  const objs = { "/v1/payments/55": { id: 55, status: "refunded", external_reference: `${U}:oab_semestral` } };
-  const deps = fakeDeps(objs, { user_id: U, plano: "oab", status: "ativa", periodo_fim: "2027-06-10T00:00:00Z", ultimo_pagamento_id: "55", tipo: "avulsa" });
+  const objs = { "/v1/payments/55": { id: 55, status: "refunded", external_reference: `${U}:oab_anual` } };
+  const deps = fakeDeps(objs, { user_id: U, plano: "oab", status: "ativa", periodo_fim: "2027-12-10T00:00:00Z", ultimo_pagamento_id: "55", tipo: "avulsa" });
   await processarNotificacao({ tipo: "payment", dataId: "55" }, deps);
   assert.strictEqual(deps.estado.linha.status, "expirada");
 });
@@ -129,15 +129,15 @@ test("cancelar em até 7 dias do pagamento é arrependimento: estorna e encerra 
   assert.ok(Date.parse(deps.estado.linha.periodo_fim) <= AGORA);
 });
 
-test("checkout: mensal vira preapproval com teste; semestral vira Checkout Pro (Pix)", async () => {
+test("checkout: mensal vira preapproval com teste; anual vira Checkout Pro (Pix)", async () => {
   const { corpoCheckout } = await nucleo();
   const a = corpoCheckout({ userId: U, email: "a@b.com", precoId: "oab_mensal", teste: true, siteUrl: "https://lexunum.vercel.app", webhookUrl: "https://x/functions/v1/mp-webhook" });
   assert.strictEqual(a.caminho, "/preapproval");
   assert.deepStrictEqual(a.corpo.auto_recurring.free_trial, { frequency: 7, frequency_type: "days" });
   assert.strictEqual(a.corpo.back_url, "https://lexunum.vercel.app/?assinatura=retorno");
-  const b = corpoCheckout({ userId: U, email: "a@b.com", precoId: "oab_semestral", siteUrl: "https://lexunum.vercel.app", webhookUrl: "https://x/functions/v1/mp-webhook" });
+  const b = corpoCheckout({ userId: U, email: "a@b.com", precoId: "oab_anual", siteUrl: "https://lexunum.vercel.app", webhookUrl: "https://x/functions/v1/mp-webhook" });
   assert.strictEqual(b.caminho, "/checkout/preferences");
-  assert.strictEqual(b.corpo.items[0].unit_price, 119);
+  assert.strictEqual(b.corpo.items[0].unit_price, 238);
   assert.strictEqual(b.corpo.notification_url, "https://x/functions/v1/mp-webhook");
   assert.throws(() => corpoCheckout({ userId: U, email: "a", precoId: "inventado", siteUrl: "x" }));
 });

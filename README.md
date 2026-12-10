@@ -17,7 +17,7 @@ Da faculdade à aprovação na OAB, sem trocar de plataforma. Publicado em https
 - **Correção de peças por IA** (plano OAB) — 21 enunciados de 2ª fase em 7 áreas e as discursivas, com espelho de
   correção no estilo FGV, nota por item e fundamentos que faltaram; 10 por mês.
 - **Plano de estudo** (plano OAB) — agenda semanal até a data da prova, com peso pela distribuição e pelo desempenho.
-- **Planos** — Gratuito, Estudante e OAB, com assinatura pelo Mercado Pago (Pix e cartão).
+- **Planos** — Estudante e OAB (o acesso gratuito continua, sem card próprio na vitrine), com assinatura pelo Mercado Pago (Pix e cartão).
 - **Notícias do Direito** — manchetes de Migalhas, Conjur, JOTA, STF e STJ.
 
 ## Planos e controle de acesso
@@ -40,7 +40,7 @@ do Neon, liberadas pelas regras de acesso (RLS) para quem tem plano vigente. As 
 (`consumir_cota`).
 
 Preços (a confirmar): Estudante R$ 19,90/mês ou R$ 149/ano; OAB R$ 39,90/mês (com 7 dias grátis) ou
-R$ 119 por 6 meses. Ficam em `PLANOS` (`index.html`) e `PRECOS` (`api/_lib/assinatura.mjs`).
+R$ 238/ano. Ficam em `PLANOS` (`index.html`) e `PRECOS` (`api/_lib/assinatura.mjs`).
 
 ## Estrutura
 

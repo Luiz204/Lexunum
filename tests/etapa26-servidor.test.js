@@ -62,7 +62,7 @@ test("mp-assinar: exige login, recusa plano inválido e cria o checkout com o we
   assert.deepStrictEqual(await r.json(), { url: "https://mp.test/pagar", teste: true });
   assert.strictEqual(e.mp[0].c, "/preapproval");
   assert.strictEqual(e.salvas.length, 1, "assinatura pendente gravada");
-  await assinar(req({ preco_id: "oab_semestral" }), deps(e));
+  await assinar(req({ preco_id: "oab_anual" }), deps(e));
   assert.strictEqual(e.mp[1].c, "/checkout/preferences");
   assert.strictEqual(e.mp[1].b.notification_url, "https://lexunum.vercel.app/api/mp-webhook");
 });

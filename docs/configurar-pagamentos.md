@@ -15,7 +15,7 @@ Falta: (1) criar a aplicação no Mercado Pago, (2) colocar os segredos na Verce
 | Estudante mensal (R$ 19,90) | Assinatura recorrente (renova todo mês) | Cartão |
 | OAB mensal (R$ 39,90) | Assinatura recorrente, com 7 dias grátis na primeira vez | Cartão |
 | Estudante anual (R$ 149) | Pagamento único, vale 12 meses | Pix ou cartão |
-| OAB semestral (R$ 119) | Pagamento único, vale 6 meses | Pix ou cartão |
+| OAB anual (R$ 238) | Pagamento único, vale 12 meses | Pix ou cartão |
 
 > **Preços a confirmar.** Os valores ficam em dois lugares que precisam bater (há um teste que confere):
 > `PLANOS` no `index.html` e `PRECOS` em `api/_lib/assinatura.mjs`.
@@ -84,7 +84,7 @@ conta com o **mesmo e-mail** do comprador de teste.
    Recarregue o site: o plano volta a **gratuito** e as questões pagas deixam de ser entregues pelo
    banco (a regra é aplicada no banco, não só na tela).
 5. **Teste grátis do OAB e Pix.** Repita com **Experimentar 7 dias grátis** (situação "Em teste
-   grátis") e com o plano semestral (Checkout Pro, Pix ou cartão).
+   grátis") e com o plano anual (Checkout Pro, Pix ou cartão).
 
 ## 4. Ir para produção
 

@@ -42,7 +42,7 @@ test("demonstração: uma questão respondível com o comentário de cada altern
 test("planos com preço, garantia de 7 dias e perguntas frequentes obrigatórias", () => {
   const app = carregarApp();
   const t = landing(app);
-  for (const s of ["R$ 19,90/mês", "R$ 149/ano", "R$ 39,90/mês", "R$ 119 por 6 meses", "Experimentar 7 dias grátis", "devolvemos o valor pago", "art. 49"]) assert.ok(t.includes(s), s);
+  for (const s of ["R$ 19,90/mês", "R$ 149/ano", "R$ 39,90/mês", "R$ 238/ano", "Experimentar 7 dias grátis", "devolvemos o valor pago", "art. 49"]) assert.ok(t.includes(s), s);
   const faq = [...app.doc.querySelectorAll(".lp-faq summary")].map((s) => s.textContent);
   assert.ok(faq.some((q) => /cancelar/i.test(q)));
   assert.ok(faq.some((q) => /pagamento/i.test(q)));
